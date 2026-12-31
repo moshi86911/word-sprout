@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>设计文档 v2.0 · 芽芽岛 WordSprout</title>
+<style>
+:root{
+  --paper:#FFF6E5; --surface:#FFFDF8; --ink:#3D322C; --ink-2:#5F5148; --muted:#7C6E61;
+  --coral:#FF8B78; --coral-strong:#D94A3A; --coral-soft:#FFE4DD; --leaf:#4CAF7D; --leaf-strong:#227A55; --leaf-soft:#DFF4E7;
+  --sun:#FFD45E; --sun-soft:#FFF1C4; --sky-soft:#E3F5FB; --lilac-soft:#EFE9FF; --line:#EADDC8; --line-strong:#D8C7AC;
+  --code-bg:#352C27; --code-fg:#FFF6E5;
+  --font-display:"Arial Rounded MT Bold","Trebuchet MS","Microsoft YaHei","PingFang SC",sans-serif;
+  --font-body:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.8;background-color:var(--paper);background-image:radial-gradient(rgba(61,50,44,.05) 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-font-smoothing:antialiased}
+a{color:var(--coral-strong);text-underline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#D9C8AE;border-radius:99px;border:2px solid var(--paper)}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--coral-strong);z-index:99;transition:width .1s linear}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,246,229,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(216,199,172,.6)}
+.top-inner{max-width:1180px;height:64px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--leaf);color:#FFFDF8;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(22,73,50,.16);flex:none}
+.brand-name{font-family:var(--font-display);font-size:18px;line-height:1.05}
+.brand-sub{display:block;margin-top:2px;font-size:9px;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.doc-chip{margin-left:8px;padding:4px 11px;border-radius:999px;background:var(--coral-soft);color:#9C3527;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:800}
+.top-right a{color:var(--ink-2);text-decoration:none;padding:6px 10px;border-radius:999px}
+.top-right a:hover{background:rgba(255,255,255,.65)}
+.top-right a.primary-link{background:var(--coral-strong);color:#fff;padding:7px 14px;box-shadow:0 2px 0 #B03629}
+.layout{max-width:1180px;margin:0 auto;padding:26px 24px 60px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:88px;padding:16px 14px;border:1.5px solid var(--line);border-radius:20px;background:rgba(255,253,248,.82);backdrop-filter:blur(8px)}
+.toc-title{display:flex;align-items:center;gap:7px;margin:0 6px 8px;font-family:var(--font-display);font-size:13px;letter-spacing:.02em;color:var(--ink)}
+.toc-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+.toc a{display:block;padding:5px 8px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-size:12.5px;line-height:1.5;font-weight:700}
+.toc a:hover{background:#FFF3DB;color:var(--ink)}
+.toc a.active{background:var(--leaf-soft);color:var(--leaf-strong)}
+.doc-card{min-width:0;padding:42px 50px 46px;border:1.5px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:0 6px 0 rgba(93,81,72,.075)}
+.doc-kicker{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.15em;color:var(--coral-strong)}
+.doc-body h1{margin:0 0 18px;font-family:var(--font-display);font-size:35px;line-height:1.28;letter-spacing:.005em;color:var(--ink)}
+.doc-body h2{margin:38px 0 12px;padding-top:26px;border-top:1.5px solid var(--line);font-family:var(--font-display);font-size:23px;line-height:1.35;color:var(--ink)}
+.doc-body h3{margin:24px 0 8px;font-family:var(--font-display);font-size:17px;line-height:1.45;color:var(--ink)}
+.doc-body h4{margin:18px 0 6px;font-family:var(--font-display);font-size:15.5px;color:var(--ink)}
+.doc-body p{margin:0 0 12px;color:var(--ink-2)}
+.doc-body strong{color:var(--ink);font-weight:800}
+.doc-body em{color:var(--ink)}
+.doc-body ul,.doc-body ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2)}
+.doc-body li{margin:4px 0;padding-left:2px}
+.doc-body li::marker{color:var(--leaf-strong);font-weight:800}
+.doc-body a{font-weight:700}
+.doc-body hr{border:0;border-top:1.5px dashed var(--line);margin:26px 0}
+.doc-body blockquote{margin:16px 0;padding:14px 18px;border-left:5px solid var(--leaf);border-radius:0 16px 16px 0;background:var(--leaf-soft);color:var(--ink)}
+.doc-body blockquote p{margin:0;color:var(--ink)}
+.doc-body code{font-family:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.5px;padding:2px 6px;border-radius:6px;background:#FFF0DC;color:#914130;border:1px solid #F1DDC2;overflow-wrap:anywhere}
+.doc-body pre{margin:14px 0 18px;padding:17px 19px;border-radius:16px;background:var(--code-bg);color:var(--code-fg);overflow-x:auto;font-size:12.5px;line-height:1.65;box-shadow:0 4px 0 rgba(61,50,44,.12)}
+.doc-body pre code{padding:0;border:0;background:transparent;color:inherit;font-size:12.5px;white-space:pre}
+.table-wrap{margin:14px 0 20px;border:1.5px solid var(--line);border-radius:15px;overflow-x:auto;background:var(--surface)}
+.doc-body table{border-collapse:collapse;width:100%;min-width:540px;font-size:13px;line-height:1.65}
+.doc-body th{padding:10px 12px;background:#FFF4E1;color:var(--ink);font-weight:800;text-align:left;border-bottom:1.5px solid var(--line);white-space:nowrap;font-size:12.5px}
+.doc-body td{padding:9px 12px;vertical-align:top;color:var(--ink-2);border-bottom:1px solid #F1E7D7}
+.doc-body tr:last-child td{border-bottom:0}
+.doc-body tr:nth-child(even) td{background:#FFFBF4}
+.doc-body td strong{color:var(--ink)}
+.doc-body code{white-space:normal}
+.doc-foot{margin-top:34px;padding-top:18px;border-top:1.5px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted)}
+.doc-foot a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none}
+.doc-foot a:hover{background:#FFF7EA}
+@media (max-width:960px){
+  .layout{display:block;padding:18px 16px 46px}
+  .toc{position:static;margin-bottom:16px;padding:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .toc-title{width:100%;margin:0 4px 4px}
+  .toc a{font-size:12px;padding:4px 9px;background:#FFF7EA}
+  .doc-card{padding:28px 24px 32px;border-radius:24px}
+  .doc-body h1{font-size:29px}
+  .doc-body h2{font-size:21px;margin-top:30px;padding-top:22px}
+  .doc-body h3{font-size:16px}
+  .top-right .top-text{display:none}
+  .doc-chip{display:none}
+}
+@media (max-width:520px){
+  body{font-size:14.5px}
+  .top-inner{padding:0 14px;height:58px;gap:8px}
+  .brand-name{font-size:17px}
+  .top-right{gap:6px}
+  .top-right a{padding:6px 8px;font-size:11.5px}
+  .top-right a.primary-link{padding:7px 11px}
+  .doc-card{padding:22px 16px 26px}
+  .doc-body h1{font-size:26px}
+  .doc-body h2{font-size:20px}
+  .doc-body pre{padding:14px;font-size:11.5px}
+  .doc-body table{font-size:12px;min-width:500px}
+  .doc-body th,.doc-body td{padding:8px 9px}
+}
+@media print{
+  body{background:#fff}
+  .progress,.top,.toc,.doc-foot{display:none!important}
+  .layout{display:block;max-width:none;padding:0}
+  .doc-card{border:0;box-shadow:none;border-radius:0;padding:0}
+  .table-wrap{overflow:visible}
+  .doc-body pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../magic-isle.html" aria-label="打开阶段 1 垂直切片">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 14c0-4 2.5-7 7-7.5.5 4.5-2 7.5-7 7.5Z" fill="currentColor" stroke="none" opacity=".95"/><path d="M12 16C12 12.5 9.8 10 6 9.6 5.6 13.2 7.8 15.7 12 16Z" fill="currentColor" stroke="none" opacity=".72"/></svg></span>
+      <span><span class="brand-name">芽芽岛</span><span class="brand-sub">WORDSPROUT</span></span>
+    </a>
+    <span class="doc-chip">设计文档 v2.0</span>
+    <div class="top-right">
+      <span class="top-text"><a href="requirements-v2.html">需求文档 v2.0</a> · <a href="concept-board.html">概念图板</a></span>
+      <a class="primary-link" href="../magic-isle.html">打开阶段 1 切片 →</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <a href="#sec-1">1. 设计摘要</a><a href="#sec-2">2. 设计原则</a><a href="#sec-3">3. 世界与地图设计</a><a href="#sec-4">4. 视觉系统</a><a href="#sec-5">5. 核心流程与页面设计</a><a href="#sec-6">6. 词库体验与内容设计</a><a href="#sec-7">7. 积分、徽章与进度设计</a><a href="#sec-8">8. 技术架构设计</a><a href="#sec-9">9. 动效与声音</a><a href="#sec-10">10. 移动端与可访问性</a><a href="#sec-11">11. 概念图板说明与边界</a><a href="#sec-12">12. 设计决策记录</a><a href="#sec-13">13. 评审检查表</a>
+  </aside>
+  <main class="doc-card">
+    <p class="doc-kicker">DESIGN SPECIFICATION · V2.0</p>
+    <article class="doc-body"><h1>芽芽岛：魔法生态岛 设计文档（v2.0 · 大游戏方向）</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文档版本</td>
+<td>v2.0（阶段 1–2 实现对应设计）</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>2026-12-25</td>
+</tr>
+<tr>
+<td>关联需求</td>
+<td><a href="requirements-v2.html">产品需求文档 v2.0</a></td>
+</tr>
+<tr>
+<td>配套概念图</td>
+<td><a href="concept-board.html">可交互概念图板</a>（静态图：<code>concept-map.png</code>、<code>concept-economy.png</code>）</td>
+</tr>
+<tr>
+<td>现有原型</td>
+<td><a href="../index.html"><code>index.html</code></a>（v1 学习微循环，继续作为实现基础）</td>
+</tr>
+<tr>
+<td>设计关键词</td>
+<td>魔法生态岛、学习驱动、分区探索、低压力养成、故事书地图</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-1">1. 设计摘要</h2>
+<p>v1 的核心是“把单词种成花”；v2 把这件事放大成一座岛：<strong>孩子在地图上的每一次学习，都会让一个分区重新有生命。</strong></p>
+<p>地图是首页，也是整个产品的“叙事容器”。七个分区用不同的地貌、色彩与动作节奏区分：魔法学校负责输入与奖励，玩家之家负责收纳与陪伴，花园区教孩子第一次照顾生命，草地区、森林区、海洋区逐步扩大照顾的规模与复杂度，保留区则把目标从“拥有”转向“观察与守护”。</p>
+<p>概念图板（见 <a href="concept-board.html">concept-board.html</a>）确定的是视觉与空间关系，不是最终游戏画面。它重点回答三个问题：</p>
+<ol>
+<li>玩家一眼能否认出“我现在在哪里、下一步能去哪里”？</li>
+<li>学习和养成如何在同一张地图上被理解为一条完整的路？</li>
+<li>哪些设计边界必须从第一版就守住（无付费、无抽卡、无死亡、学习产出积分）？</li>
+</ol>
+<h2 id="sec-2">2. 设计原则</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原则</th>
+<th>含义</th>
+<th>设计表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>地图即目录</td>
+<td>首页不再是一排按钮，而是一张可读的世界</td>
+<td>分区地标 + 标签药丸 + 右侧情报面板；所有区域既是场景也是入口</td>
+</tr>
+<tr>
+<td>学习是发动机</td>
+<td>资源来自知识，而不是挂机或付费</td>
+<td>学校在地图中央；积分来源只有答题、通关、章节与每日目标</td>
+</tr>
+<tr>
+<td>养成不内卷</td>
+<td>分区不生产货币，不制造 FOMO</td>
+<td>没有出售、交易、排行榜、枯萎、饥饿、限时折扣；照顾只推进成长</td>
+</tr>
+<tr>
+<td>低压力，高反馈</td>
+<td>每次操作都能看见变化</td>
+<td>答对 → 加分与音效；首次通关 → 徽章与资源；种下 → 瞬间长出小芽</td>
+</tr>
+<tr>
+<td>年龄跨度友好</td>
+<td>8 岁与 12 岁都能找到目标</td>
+<td>同一循环可深可浅：低龄玩家种花养兔，高年级玩家研究词书、冲五星与保留区</td>
+</tr>
+<tr>
+<td>从简到繁</td>
+<td>不让七个分区同时压在新玩家面前</td>
+<td>阶段 1 只开放学校和花园区；其他分区在地图上可见但锁定，以“天际线”制造期待</td>
+</tr>
+<tr>
+<td>许可透明</td>
+<td>词书是学习内容，不是黑箱</td>
+<td>词书卡片展示来源与许可，详情页可跳转来源仓库与许可全文</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-3">3. 世界与地图设计</h2>
+<h3>3.1 岛屿空间叙事</h3>
+<p>地图采用“斜俯视故事书绘本”视角：一座漂浮在浅青绿色海面上的奶油绿小岛，所有地标都在同一条视觉地平线上。岛的形状像一片圆润的叶子，外围是海与云，内部由一条米色虚线小路串联。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>分区</th>
+<th>视觉母题</th>
+<th>色彩倾向</th>
+<th>视觉重量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>中上</td>
+<td>魔法学校</td>
+<td>双塔教学楼、圆钟、绿色小芽校徽、紫色尖顶、星形窗</td>
+<td>蜜桃 + 淡紫 + 奶油</td>
+<td>最大，全图视觉锚点</td>
+</tr>
+<tr>
+<td>左侧</td>
+<td>花园区</td>
+<td>白栅栏、两条花圃、郁金香 / 雏菊 / 向日葵、小兔、喷壶</td>
+<td>粉 + 黄 + 草绿</td>
+<td>中等</td>
+</tr>
+<tr>
+<td>左下</td>
+<td>玩家之家</td>
+<td>圆门小屋、红屋顶、烟囱、信箱、小树</td>
+<td>暖黄 + 陶土红</td>
+<td>中等偏小</td>
+</tr>
+<tr>
+<td>中下</td>
+<td>草地区</td>
+<td>藤架拱门、绵羊、奶牛、小马、干草垛</td>
+<td>黄绿 + 奶油</td>
+<td>较大</td>
+</tr>
+<tr>
+<td>右上</td>
+<td>森林区</td>
+<td>圆冠树与松树、浆果丛、小熊、狐狸、鹿</td>
+<td>鼠尾草绿 + 深绿</td>
+<td>较大</td>
+</tr>
+<tr>
+<td>右下</td>
+<td>海洋区</td>
+<td>月牙海湾、珊瑚、海草、海龟、海豚、海獭、小鱼</td>
+<td>湖水蓝 + 亮珊瑚</td>
+<td>较大</td>
+</tr>
+<tr>
+<td>顶部偏右</td>
+<td>保留区</td>
+<td>雾气高地、远古巨树、化石弧、发光石阵、长颈恐龙</td>
+<td>灰紫 + 青灰 + 微光黄</td>
+<td>独立高地，由木桥连接</td>
+</tr>
+</tbody></table></div>
+<h3>3.2 路径与解锁叙事</h3>
+<ul>
+<li>米色小路连接：学校 → 花园 → 家；学校 → 草地；花园 → 草地；草地 → 森林；草地 → 海洋；森林 → 海洋；森林 → 木桥 → 保留区。</li>
+<li><strong>视觉路径先于功能可达</strong>：即使草地区、森林区尚未开放，地图上也完整画出来，并用状态药丸说明“完成什么可以开放”。这能制造远期目标，而不是把未知区域藏在雾里。</li>
+<li>保留区使用独立的灰紫高地、雾气与木桥，物理上与其他区域隔开，暗示“只观察，不打扰”。它没有商店入口，也没有采集类图标。</li>
+<li>总主路呈环形，不设计“必经单线”；玩家可以从花园区直接到草地区，也可以从草地到海洋，减少“必须按唯一顺序点击”的机械感。</li>
+</ul>
+<h3>3.3 地图上的可交互层</h3>
+<p>地图由三层组成：</p>
+<ol>
+<li><strong>插画底图</strong>：分区、建筑、植物、动物与路径，负责氛围与识别。</li>
+<li><strong>可点击标签</strong>：每个分区一个药丸标签（图标 + 名称），锚定在地标附近。标签可点击，不能拖拽。</li>
+<li><strong>情报侧栏</strong>：点击任意分区后，右侧（桌面）或下方（手机）显示该分区“在这里做什么 / 关键产出与投入 / 开放条件”的卡片。标签与侧栏是两个入口，同一份状态。</li>
+</ol>
+<p><strong>设计理由</strong>：地图插画细节多，若每个小物件都可点击，8–12 岁儿童容易误触或迷失；把交互收敛到 7 个标签与侧栏按钮，保证“看得懂、点得中、找得到”。</p>
+<h3>3.4 地图 HUD</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>元素</th>
+<th>内容</th>
+<th>交互</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>当前词书胶囊</td>
+<td>“当前词书：CET-4 体验词书 · 54 词” + “切换 ›”</td>
+<td>点击打开词书选择页 / 弹层</td>
+</tr>
+<tr>
+<td>星叶积分</td>
+<td>叶子图标 + 数值</td>
+<td>点击查看积分来源与今日已获得 / 上限</td>
+</tr>
+<tr>
+<td>生态星</td>
+<td>星星图标 + “5 / 20”</td>
+<td>点击展开四区生态星总览</td>
+</tr>
+<tr>
+<td>设置</td>
+<td>声音、休息提醒、家长说明、重置</td>
+<td>顶部右侧齿轮（在成品中放入全局导航）</td>
+</tr>
+</tbody></table></div>
+<p>移动端 HUD 换行排列，当前词书占满一行；地图本身放在可横向滚动的视口内（最小宽度约 820px），页面本身不横向滚动。</p>
+<h2 id="sec-4">4. 视觉系统</h2>
+<h3>4.1 延续 v1 的品牌资产</h3>
+<ul>
+<li>奶油底 <code>#FFF6E5</code> + 点阵肌理、深可可文字 <code>#3D322C</code>、珊瑚红主行动、叶子绿成功、阳光黄奖励、浅蓝 / 淡紫辅助。</li>
+<li>圆润粗描边 + 向下厚阴影 + 胶囊按钮 + 略微倾斜的贴纸标签。</li>
+<li>圆润展示字体 + 系统中文无衬线；不依赖外部字体。</li>
+<li>“芽芽”仍是品牌吉祥物与情绪反馈主角：学校校徽、加载页、空状态、结算页都会出现；地图里不站人形主角，避免与地标抢焦点（随行伙伴功能上线后再在路径上出现小动物）。</li>
+</ul>
+<h3>4.2 分区色彩与材质</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分区</th>
+<th>主色</th>
+<th>辅助色</th>
+<th>材质与轮廓</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>魔法学校</td>
+<td>蜜桃红 <code>#F28B77</code></td>
+<td>淡紫 <code>#9A83E8</code>、奶油 <code>#FFF4DE</code></td>
+<td>圆角建筑 + 深可可 5–6px 描边 + 柔光窗</td>
+</tr>
+<tr>
+<td>花园区</td>
+<td>花圃棕 <code>#C69A70</code></td>
+<td>樱花粉 / 阳光黄 / 淡紫花瓣</td>
+<td>白栅栏 + 圆角花床 + 扁平小花</td>
+</tr>
+<tr>
+<td>玩家之家</td>
+<td>陶土红 <code>#EF7E69</code></td>
+<td>奶油墙 <code>#FFF1D8</code>、鼠尾草绿</td>
+<td>圆门小屋 + 烟囱 + 信箱</td>
+</tr>
+<tr>
+<td>草地区</td>
+<td>草地绿 <code>#A7D994</code></td>
+<td>藤架木色 <code>#E0B079</code>、干草黄 <code>#F2D284</code></td>
+<td>连续草坡 + 大圆角动物</td>
+</tr>
+<tr>
+<td>森林区</td>
+<td>深林绿 <code>#5EAD84</code></td>
+<td>鼠尾草绿 <code>#B9DDB6</code>、莓果红</td>
+<td>多层树冠 + 小浆果 + 粗描边动物</td>
+</tr>
+<tr>
+<td>海洋区</td>
+<td>湖水蓝 <code>#4BAECF</code></td>
+<td>珊瑚粉 <code>#FF9E9E</code>、海草绿 <code>#2F8A68</code></td>
+<td>海湾曲线 + 波纹 + 珊瑚枝</td>
+</tr>
+<tr>
+<td>保留区</td>
+<td>雾青 <code>#A3BDC6</code></td>
+<td>古树紫灰 <code>#6F9E9B</code>、发光黄 <code>#FFE08A</code></td>
+<td>独立高地 + 薄雾 + 化石弧 + 木桥</td>
+</tr>
+</tbody></table></div>
+<p><strong>统一的插画语法</strong>：所有自然物与动物使用 3.5–5.5px 深可可描边、两到三层同色系明暗、一个白色高光、圆润转角；禁止真实照片纹理与锐利尖角，避免恐怖或攻击性表情。保留区的长颈恐龙是温和的食草形象，不出现追逐、咆哮或战斗。</p>
+<h3>4.3 地图风格规则</h3>
+<ul>
+<li>岛屿外圈是海，不是空白；海面上有 2–3 条白色手绘波纹与云朵，维持“漂浮岛”的完整世界感。</li>
+<li>每个分区有一块略深或不同的地面色块，确保一眼分辨功能区域。</li>
+<li>分区标签使用统一药丸（背景 <code>rgba(255,253,248,.95)</code>、1.5px 描边、24px 图标圆底），选中时变为珊瑚描边与珊瑚文字；锁定标签使用虚线边框。</li>
+<li>图标体系为“系统 emoji + 自绘 SVG 场景”，与 v1 一致；不同系统 emoji 的画风差异由统一的圆底与描边承托，后续美术升级时可整体替换为自有插画。</li>
+</ul>
+<h3>4.4 地图信息层级</h3>
+<ol>
+<li>第一层：分区地标与标签（我在哪里？还有什么地方？）</li>
+<li>第二层：HUD（我在学什么？我有多少积分与生态星？）</li>
+<li>第三层：循环条（下一步做什么？）</li>
+<li>第四层：侧栏情报（这个分区具体能做什么？）</li>
+</ol>
+<p>当空间不足时，按 4 → 3 → 1（改为列表）逐级收起；HUD 与当前词书永远保留。</p>
+<h2 id="sec-5">5. 核心流程与页面设计</h2>
+<h3>5.1 首次进入（0–10 分钟）</h3>
+<ol>
+<li>打开即进入地图；学校和花园区有柔和高亮，HUD 显示“当前词书：芽芽启蒙 · 18 词”，星叶 0、生态星 0/20。</li>
+<li>侧栏默认展示“魔法学校”情报卡：做什么、首批词书、开放条件，主按钮“去上课”。</li>
+<li>点击“去上课”进入藏书馆 / 当前词书首页，看到第 1 章第 1 节“动物园大冒险”。</li>
+<li>完成认词 → 6 题闯关 → 结算：+12 星叶（全对另加），第 1 枚学识徽章，第 1 章固定掉落包（花种 ×2、洒水壶、小兔）。</li>
+<li>结算页“回地图看看”提示：玩家之家与花园区已开放。</li>
+<li>地图点击花园区 → 分区面板“开始种花” → 选择花圃 → 花种 → 浇水 → 小芽出现。第一次体验在 10 分钟内完成完整闭环。</li>
+</ol>
+<h3>5.2 日常循环（约 10 分钟）</h3>
+<pre><code class="language-text">地图 → 魔法学校 → 继续当前词书
+     → 1–2 节 6 词小关（约 4–6 分钟）
+     → 结算：星叶积分、徽章、掉落、错词
+     → 工坊兑换（可选）
+     → 进入任一已开放分区：种植 / 照顾 / 观察
+     → 生态星目标推进 → 新分区或新地块解锁
+</code></pre>
+<h3>5.3 词书选择流程</h3>
+<pre><code class="language-text">地图 HUD「当前词书 · 切换」
+或 魔法学校 → 藏书馆
+→ 词书列表（分类 + 当前词书置顶）
+→ 点击词书卡 → 详情页（简介 / 适合人群 / 词量 / 章节 / 题型 / 来源与许可 / 当前进度）
+→ “设为当前词书”
+→ 如存在未完成小关：弹窗“继续本关 / 保存并切换”
+→ 返回地图，HUD 与学校内容同步更新
+</code></pre>
+<p><strong>信息设计要点</strong></p>
+<ul>
+<li>词书卡的首要信息是“难度 + 词量 + 进度”，而不是来源。来源与许可放在详情页的“内容来源”区块，用可识别但不过度抢占的样式呈现。</li>
+<li>每本体验词书明确显示“体验词书 · 54 词”，不把样本包装成完整词表。</li>
+<li>切换词书不会重置积分、学识徽章、生态星、分区与花园；这些是跨词书的岛级进度。</li>
+<li>若孩子当前水平不确定，藏书馆顶部提供一句温和建议：“第一次玩？先从芽芽启蒙开始；想挑战新词，再试试体验词书。”</li>
+</ul>
+<h3>5.4 魔法学校页面</h3>
+<ul>
+<li><strong>学校总览</strong>：当前词书封面卡 + 进度（章节 x/y）+ 主按钮“继续学习”；下方是章节列表。</li>
+<li><strong>章节卡</strong>：章节标题、3 节小关状态（新 / 学习中 / 已学成）、章节奖励（+20 星叶 + 固定资源包）、是否已领。</li>
+<li><strong>小关入口</strong>：6 个单词预览；点击进入认词页（L2/L3 可改为“词表 + 例句”一行式速览，避免抽象词配 emoji）。</li>
+<li><strong>L2/L3 题型</strong>：保留 v1 的答题卡骨架；语境填空把“emoji + 中文”主体替换为带空格的英文句子，搭配选择用“动词 + ___”形式；选项仍为 4 个，支持键盘 1–4。</li>
+<li><strong>结算页</strong>：在 v1 三列统计（答对 / XP / 新开花）基础上增加“徽章”“固定掉落”“星叶积分”展示；主按钮为“回地图”和“去工坊”。</li>
+</ul>
+<h3>5.5 星叶工坊</h3>
+<ul>
+<li>顶部显示当前星叶余额、今日已获得 / 上限。</li>
+<li>分类 Tab：种子 / 工具 / 幼崽 / 装饰 / 扩建。</li>
+<li>商品卡：小插画、名称、一句话用途、价格、持有数量、购买按钮。幼崽卡还要写明“领养后住在哪个分区”。</li>
+<li>购买交互：点击购买 → 底部确认条（“确认用 40 星叶领养小兔吗？”）→ 确认 → 积分扣除、仓库入库、按钮变“已拥有”。</li>
+<li>余额不足：按钮禁用并显示“还差 N 星叶”；不弹充值或广告。</li>
+<li>固定商品页，不做倒计时、限时礼包、神秘盒子或概率抽取。</li>
+</ul>
+<h3>5.6 分区概览与照顾交互</h3>
+<p><strong>统一结构（以花园区为例）</strong></p>
+<ul>
+<li>分区头图：与地图同一插画语言的近景场景；顶部显示分区名、星级（5 颗星星图标，点亮几颗即几星）、返回地图。</li>
+<li>目标面板：“恢复目标”清单，每条显示已完成 / 未完成与对应星级；完成时立刻点亮星星并播放小庆祝。</li>
+<li>行动区：地块 / 栖息位以圆角插画卡片排列；空位显示“＋ 种下”或“＋ 领养”；已占用显示成长阶段与状态。</li>
+<li>底部资源条：该分区可用种子 / 工具 / 幼崽数量；点击某个地块后弹出“可用资源抽屉”。</li>
+</ul>
+<p><strong>照顾交互节奏</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>交互</th>
+<th>反馈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>种下 / 领养</td>
+<td>选资源 + 确认，消耗 1 个种子 / 幼崽</td>
+<td>土坑 / 小窝出现，立即进入第 1 阶段；轻量音效</td>
+</tr>
+<tr>
+<td>照顾</td>
+<td>浇水 / 喂草 / 梳毛 / 清理 / 陪伴（每次 1 个按钮，30 秒内不重复计分）</td>
+<td>植物或动物弹跳、表情变化；成长进度 +1；不消耗付费资源（饲料除外）</td>
+</tr>
+<tr>
+<td>成熟 / 开花</td>
+<td>达到成长阈值自动进入，不需要等待真实时间</td>
+<td>花瓣绽放 / 动物成年动画；图鉴条目加入；星级目标更新</td>
+</tr>
+<tr>
+<td>布置（可选）</td>
+<td>从装饰仓库拖放或点选摆放</td>
+<td>实时保存；可随时调整，不扣资源</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>植物阶段：种子 → 小芽 → 花苞 / 抽藤 / 展叶 → 开花 / 结果 / 成树（4 阶段，照顾 2–4 次）。</li>
+<li>动物阶段：幼崽 → 成长期 → 成年（3 阶段，照顾 3–5 次）。</li>
+<li><strong>不照顾不会有负面结果</strong>：只会少推进成长；再次进入时动物会用“想你啦”的气泡打招呼。</li>
+</ul>
+<h3>5.7 玩家之家</h3>
+<ul>
+<li>布局：左侧小屋外观与环境；中间陈列墙（学识徽章数、章节证书、分区星星）；右侧图鉴柜与仓库入口。</li>
+<li>随行伙伴位：选择一个已拥有的动物显示在屋子旁（P1 可在路径上跟随玩家）。</li>
+<li>这里不放“可领取积分”的红点，避免把家变成第二个任务中心；章节与奖励信件的红点由学校产生。</li>
+</ul>
+<h3>5.8 图鉴与观察日志</h3>
+<ul>
+<li>图鉴按分区 / 植物 / 动物分类；已收集条目展示名称、插画、首次成熟时间、来源（在哪个词书 / 章节获得）与一句童趣描述。</li>
+<li>未收集条目显示剪影与获取提示，不显示无法达成的限时条件。</li>
+<li>森林与海洋的“观察日志”在照顾 3 次后解锁一条；保留区只收集观察日志，不产生奖励货币。</li>
+</ul>
+<h3>5.9 休息提醒与家长说明</h3>
+<ul>
+<li>连续游玩 20 分钟弹出全屏柔和提示：“眼睛也需要看看远方。休息一下，小岛会等你回来。”按钮：“休息一下”（回到地图 / 暂停）、“再玩 5 分钟”（关闭 5 分钟后再次提醒）。</li>
+<li>不打断答题过程的当前题：提醒排队到当前小关结算后展示。</li>
+<li>设置内提供“给家长的一页”静态说明：积分来源、每日上限、词书来源、无充值无广告、如何清空本地数据。</li>
+</ul>
+<h2 id="sec-6">6. 词库体验与内容设计</h2>
+<h3>6.1 开源词库的选择与展示</h3>
+<p>首批只采用许可清晰的来源，具体评估见 PRD 第 5 节：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>词书</th>
+<th>数据来源</th>
+<th>许可</th>
+<th>展示要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>芽芽启蒙 18 词</td>
+<td>自编词表与例句</td>
+<td>项目自有</td>
+<td>原 v1 内容直接迁移</td>
+</tr>
+<tr>
+<td>CET-4 体验 54 词</td>
+<td>KyleBing/english-vocabulary 抽样 + ECDICT 补全</td>
+<td>BSD-3-Clause + MIT</td>
+<td>词书详情注明“体验词书 · 54 词”，附仓库链接与声明</td>
+</tr>
+<tr>
+<td>IELTS 学术体验 54 词</td>
+<td>ECDICT 标签 + 词频筛选，人工编选语境</td>
+<td>MIT</td>
+<td>标注“根据社区考试标签生成，非官方考纲”</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>不直接使用 <code>RealKai42/qwerty-learner</code> 的数据：仓库为 GPL-3.0，且其词库来源与例句 / 发音授权链复杂，适合作为交互参考。</li>
+<li>不使用没有明确许可的仓库与《新概念英语》教材内容；如未来要做“经典教材进阶”，须使用原创词表与例句，或取得授权。</li>
+<li>每本词书的数据文件都带来源元数据与版本号，页面底部“关于词库”列出全部声明。</li>
+</ul>
+<h3>6.2 内容与题型匹配</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>单词示例</th>
+<th>出题方式</th>
+<th>避免</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L1 启蒙</td>
+<td>tiger, apple, schoolbag</td>
+<td>emoji 看图、听音、缺字母拼写、词义辨认</td>
+<td>长释义、抽象词</td>
+</tr>
+<tr>
+<td>L2 考试</td>
+<td>abandon, benefit, maintain</td>
+<td>词义辨认、听音、拼写、语境填空、搭配选择</td>
+<td>没有例句仍出语境题；一个词堆 6 个释义</td>
+</tr>
+<tr>
+<td>L3 学术</td>
+<td>hypothesis, significant, analyze</td>
+<td>语境填空、同义替换、搭配、听例句选词义</td>
+<td>用生僻义项挖空；未标注词性导致多解</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>每道选择题必须只有一个无争议答案；干扰项优先同词性、同章节，且不能也填入语境空位。</li>
+<li>中文释义限制在 1–2 个最常用义项，过长时按词性拆分；词义辨认题只考当前章节所教义项。</li>
+<li>例句为原创或已确认许可的来源；未取得许可的例句不进入产品。</li>
+</ul>
+<h3>6.3 词书导入与 QA 流程</h3>
+<ol>
+<li>固定 commit / release 拉取，记录仓库、版本、许可与抓取时间。</li>
+<li>规范化字段并去重（同词不同大小写、英美拼写合并策略由书配置）。</li>
+<li>机器检查：敏感词、冒犯性内容、非单词短语、空释义、异常长度。</li>
+<li>人工抽样：每本体验词书全量检查 54 词及全部题目；完整词书按 10–20% 抽检并建立用户反馈入口。</li>
+<li>生成章节与小关，跑一遍自动答题脚本（每道题只能有一个正确选项、无重复选项、不出现空题）。</li>
+<li>通过后才进入词书清单；失败词书在藏书馆不可见，不影响其他词书。</li>
+</ol>
+<h2 id="sec-7">7. 积分、徽章与进度设计</h2>
+<h3>7.1 数值起点</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>行为</th>
+<th>星叶积分</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>答对 1 题</td>
+<td>+2</td>
+<td>答错不扣分；复习答对同样 +2</td>
+</tr>
+<tr>
+<td>完成 1 节小关（6 题）</td>
+<td>+12</td>
+<td>无论正确率；首次完成再 +1 学识徽章</td>
+</tr>
+<tr>
+<td>完成 1 个章节（3 节）且首通</td>
+<td>+20 + 固定资源包</td>
+<td>章节三节均完成即可，不要求满分</td>
+</tr>
+<tr>
+<td>完成每日 10 个不同单词目标</td>
+<td>+15</td>
+<td>每日本地日期一次；跨词书共享去重</td>
+</tr>
+<tr>
+<td>每日学习积分上限</td>
+<td>160</td>
+<td>达到后仍可学习，不再加积分</td>
+</tr>
+</tbody></table></div>
+<p><strong>兑换价格起点</strong>：种子 8–20；工具 30–80；幼崽 40–120；装饰 15–60；扩建 50–120。按 10 分钟完成 2 节小关（约 48 分 + 每日奖励 15）估算，约 2–3 天可攒到 1 只基础幼崽，具体需试玩校准。</p>
+<h3>7.2 徽章与解锁规则</h3>
+<ul>
+<li><strong>学识徽章 = 首次完成的小关数量</strong>。重复完成同一小关不再发徽章；不同词书的同一单词仍按各自小关计算。</li>
+<li><strong>章节学成</strong>：同一词书同一章节的 3 节小关均首次完成。</li>
+<li><strong>分区解锁</strong>：<ul>
+<li>玩家之家 + 花园区：1 枚学识徽章。</li>
+<li>草地区：花园区 1 星 + 2 枚学识徽章。</li>
+<li>森林区：草地区 1 星 + 3 枚学识徽章。</li>
+<li>海洋区：森林区 1 星 + 任意词书完成 1 个章节。</li>
+<li>保留区：四区各 4 星 + 完成任意 3 个章节 + 通过学业试炼。</li>
+</ul>
+</li>
+<li><strong>生态星</strong>：每个主分区 5 颗（花园、草地、森林、海洋合计 20 颗）。目标由内容表配置，每个目标对应 1 颗星：<ol>
+<li>第 1 星：完成最基础的 1–2 次种植 / 领养 / 修复。</li>
+<li>第 2 星：收集 2 个不同物种。</li>
+<li>第 3 星：完成一定数量的照顾动作或使 1 个植物开花 / 1 只动物成年。</li>
+<li>第 4 星：使用该分区的特色工具 / 完成观察日志或布置。</li>
+<li>第 5 星：填满主要地块并完成该分区的全部核心收集。</li>
+</ol>
+</li>
+<li><strong>防刷规则</strong>：星星只升不降；已获得生态星不因改布局而丢失目标进度（只看历史最大完成量）；章节奖励只发首次。</li>
+</ul>
+<h3>7.3 需要避免的经济反模式</h3>
+<ul>
+<li>不允许“卖出花朵 / 动物换积分”；不允许“看广告换积分”；不允许“邀请好友得积分”。</li>
+<li>不做每日登录签到强制奖励；连续学习天数仅作为记录，断签不清零花园或徽章。</li>
+<li>不做随机掉落；所有章节与每日奖励均为明示的固定内容。</li>
+<li>不让动物 / 植物有死亡、枯萎、逃跑或饥饿倒计时。</li>
+</ul>
+<h2 id="sec-8">8. 技术架构设计</h2>
+<h3>8.1 形态与边界</h3>
+<ul>
+<li><strong>阶段 1 垂直切片</strong>：延续单文件 HTML 的快速验证优势，把概念图中 P0 范围做成可走通的交互原型；词书数据可内嵌为 JSON 数据块，也可拆成 <code>data/*.json</code> 以验证按需加载。</li>
+<li><strong>阶段 2+</strong>：拆分为静态前端工程：<ul>
+<li><code>data/wordbooks/</code>：词书清单与按章节切分的 JSON；</li>
+<li><code>scripts/import-wordbooks/</code>：从固定 commit 的开源词库生成词书、题目、许可清单；</li>
+<li><code>src/</code>：地图、学校、工坊、分区、图鉴等模块；</li>
+<li><code>docs/</code>：需求、设计、概念图与第三方声明。</li>
+</ul>
+</li>
+<li>不引入后端作为阶段 1 前置条件；账号与云同步仅在验证留存后评估。</li>
+</ul>
+<h3>8.2 数据流</h3>
+<pre><code class="language-text">词书数据（静态 JSON） ──加载──▶ 词书清单 / 词条 / 题目素材
+                                      │
+用户操作 ──▶ 更新状态（wallet / badges / books / zones / inventory / session）
+                                      │
+                                      ├─▶ 即时反馈（UI 重绘、音效、动效）
+                                      ├─▶ 自动保存（localStorage，逐次同步写入）
+                                      └─▶ 解锁推导（徽章 + 生态星 + 章节）
+</code></pre>
+<ul>
+<li><strong>词书内容与进度分离</strong>：<code>data/wordbooks/*.json</code> 是只读内容，<code>localStorage</code> 仅保存引用与进度。54 词体验词书数据约几十 KB；完整数千词词书按章节懒加载，避免首屏过大。</li>
+<li><strong>题目生成</strong>：在会话开始时根据词书 / 章节 / 小关生成题目数组并存入会话，刷新后可原样恢复，避免选项变化。</li>
+<li><strong>状态驱动渲染</strong>：沿用 v1 的 <code>state + ui → render()</code> 方式；新增地图与分区视图同样通过 <code>data-action</code> 事件委托处理。</li>
+</ul>
+<h3>8.3 v2 状态结构（精简）</h3>
+<pre><code class="language-json">{
+  &quot;version&quot;: 2,
+  &quot;activeBookId&quot;: &quot;starter&quot;,
+  &quot;wallet&quot;: { &quot;starleaf&quot;: 128, &quot;dailyEarned&quot;: 36, &quot;dailyDate&quot;: &quot;2026-12-25&quot; },
+  &quot;badges&quot;: { &quot;total&quot;: 2, &quot;lessonFirstClears&quot;: [&quot;starter-zoo-u1&quot;, &quot;cet4-trial-c1-l1&quot;] },
+  &quot;daily&quot;: { &quot;date&quot;: &quot;2026-12-25&quot;, &quot;words&quot;: [&quot;starter:tiger&quot;, &quot;cet4-trial:abandon&quot;], &quot;goal&quot;: 10 },
+  &quot;streak&quot;: { &quot;count&quot;: 4, &quot;lastGoalDate&quot;: &quot;2026-12-25&quot; },
+  &quot;books&quot;: {
+    &quot;cet4-trial&quot;: {
+      &quot;chapters&quot;: { &quot;c1&quot;: { &quot;lessons&quot;: { &quot;l1&quot;: &quot;cleared&quot;, &quot;l2&quot;: &quot;learning&quot;, &quot;l3&quot;: &quot;new&quot; }, &quot;rewardClaimed&quot;: false } },
+      &quot;words&quot;: { &quot;abandon&quot;: { &quot;status&quot;: &quot;review&quot;, &quot;correct&quot;: 1, &quot;wrong&quot;: 1, &quot;lastSeen&quot;: 1798000000000 } }
+    }
+  },
+  &quot;zones&quot;: {
+    &quot;garden&quot;: {
+      &quot;unlocked&quot;: true, &quot;stars&quot;: 1,
+      &quot;plots&quot;: [{ &quot;slot&quot;: 1, &quot;species&quot;: &quot;daisy&quot;, &quot;stage&quot;: 2, &quot;care&quot;: 4 }],
+      &quot;pets&quot;: [{ &quot;id&quot;: &quot;bunny-1&quot;, &quot;species&quot;: &quot;bunny&quot;, &quot;stage&quot;: 1 }],
+      &quot;missions&quot;: { &quot;plant2&quot;: true, &quot;twoSpecies&quot;: false, &quot;bloom&quot;: false, &quot;pet&quot;: true, &quot;decor&quot;: false }
+    },
+    &quot;grassland&quot;: { &quot;unlocked&quot;: false, &quot;stars&quot;: 0 }
+  },
+  &quot;inventory&quot;: { &quot;seeds&quot;: { &quot;daisy&quot;: 2 }, &quot;tools&quot;: { &quot;watering_can&quot;: 1 }, &quot;cubs&quot;: { &quot;bunny&quot;: 1 }, &quot;decor&quot;: {}, &quot;feed&quot;: {} },
+  &quot;collection&quot;: { &quot;plants&quot;: [&quot;daisy&quot;], &quot;animals&quot;: [&quot;bunny&quot;], &quot;logs&quot;: [] },
+  &quot;session&quot;: { &quot;bookId&quot;: &quot;cet4-trial&quot;, &quot;lessonId&quot;: &quot;c1-l2&quot;, &quot;index&quot;: 2, &quot;answers&quot;: [], &quot;paused&quot;: false },
+  &quot;settings&quot;: { &quot;sound&quot;: true, &quot;restReminder&quot;: true, &quot;lastReminderAt&quot;: 1798000000000 },
+  &quot;meta&quot;: { &quot;savedAt&quot;: 1798000000000 }
+}
+</code></pre>
+<h3>8.4 自动保存与迁移</h3>
+<ul>
+<li>保存键升级为 <code>wordsprout.state.v2</code>；每次状态变化同步写入；旧 <code>wordsprout.state.v1</code> 保留只读备份。</li>
+<li><strong>迁移规则</strong>：v1 的 <code>words</code> 18 词进度迁入 <code>books.starter.words</code>；<code>xp</code> 折算为 <code>wallet.starleaf</code> 初始值（上限 160，避免旧演示数据破坏新经济）；<code>daily</code>、<code>streak</code>、<code>settings</code> 原样保留并改为按“词书 + 单词”去重；v1 的 <code>session</code> 若未完成则丢弃并提示，避免不兼容题型。</li>
+<li><strong>保存失败</strong>：沿用 v1 的内存降级与提示；若 <code>localStorage</code> 配额不足，优先保留进度，清理已完成词书的题目缓存（若未来缓存了会话）。</li>
+<li><strong>重置 / 清空</strong>：在设置中二次确认；清空后保留第三方许可声明不涉及的数据全部移除。</li>
+</ul>
+<h3>8.5 性能策略</h3>
+<ul>
+<li>地图插画使用内联 SVG + <code>&lt;defs&gt;</code> 复用（如本概念图板的实现方式），或构建期生成雪碧图，避免大量位图。</li>
+<li>词书清单元数据很小，首屏就绪后再按需加载章节词条；<code>54</code> 词体验词书可一次性加载。</li>
+<li>地图下方只预渲染当前选中分区的面板，其他分区的详细信息按需生成；动画只使用 transform / opacity，并遵守 <code>prefers-reduced-motion</code>。</li>
+<li>词书导入在构建期完成，运行时不做 CSV / JSONL 解析。</li>
+</ul>
+<h3>8.6 旧原型复用清单</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>v1 能力</th>
+<th>v2 处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6 题小关、选项、反馈、错题盒</td>
+<td>保留，抽离为学习引擎</td>
+</tr>
+<tr>
+<td>花园三种状态与植物视觉</td>
+<td>扩展为 5 阶段成长 + 分区地块</td>
+</tr>
+<tr>
+<td>徽章 / 连续天数 / 每日目标</td>
+<td>保留每日目标与连续天数；新增学识徽章与生态星</td>
+</tr>
+<tr>
+<td>单文件 <code>localStorage</code> 保存</td>
+<td>升级为 v2 状态并增加迁移</td>
+</tr>
+<tr>
+<td>顶部导航 / 底部导航</td>
+<td>由地图与分区内导航替代；设置、返回地图保留</td>
+</tr>
+<tr>
+<td>芽芽吉祥物、音效、彩带</td>
+<td>保留并用于结算 / 解锁 / 成熟反馈</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-9">9. 动效与声音</h2>
+<ul>
+<li><strong>地图</strong>：标签悬停上浮 2px；选中描边；解锁时分区地标出现一圈柔光 + 小彩带；没有持续呼吸灯式打扰。</li>
+<li><strong>种植 / 照顾</strong>：种下时土坑冒出 2 片小芽；浇水出现 3 滴蓝色水滴；成长阶段升级时轻轻弹跳；开花时花瓣由中心向外展开。</li>
+<li><strong>学校</strong>：保留 v1 的答对双音、答错柔和下行、结算琶音与彩带；音效开关集中到全局设置。</li>
+<li><strong>语言</strong>：继续使用浏览器 TTS 读单词；L2/L3 句子朗读作为可点击辅助，不作为唯一信息通道。</li>
+<li>动效时长控制在 150–450ms，除结算彩带（约 3 秒）外不阻塞操作；减少动态偏好下禁用彩带和大幅位移。</li>
+</ul>
+<h2 id="sec-10">10. 移动端与可访问性</h2>
+<ul>
+<li><strong>地图</strong>：桌面 16:10–5:3 比例展示全岛与侧栏；≤ 940px 改为上下布局，地图可横向滚动；≤ 600px HUD 词书胶囊单独一行。</li>
+<li><strong>替代入口</strong>：在地图下方或侧栏提供“全部分区列表”，键盘与读屏用户无需精确点击地图标签即可进入分区。</li>
+<li><strong>触控目标</strong>：地图标签高度 ≥ 32px（视觉）且外扩点击区 ≥ 44px；分区按钮、照顾按钮、购买按钮最小 44px。</li>
+<li><strong>键盘</strong>：分区标签可 Tab 聚焦，Enter 打开；答题保留 1–4 选答案；模态框 Esc 关闭。</li>
+<li><strong>语义</strong>：地图标签使用真实 <code>&lt;button&gt;</code> 与 <code>aria-pressed</code>；侧栏更新有 <code>aria-live</code> 提示；SVG 作为装饰 <code>aria-hidden</code>，主说明由标签与侧栏文本提供。</li>
+<li><strong>对比度</strong>：延续 v1 的深可可文字与暖色底组合；状态不能只靠颜色，锁 / 解锁同时用图标与文案。</li>
+</ul>
+<h2 id="sec-11">11. 概念图板说明与边界</h2>
+<ul>
+<li>本文件配套的 <a href="concept-board.html">concept-board.html</a> 是一张可交互概念图板：SVG 全岛地图 + 7 个分区标签 + 右侧分区情报 / 词库与经济页签；点击任一标签可查看该分区的功能与开放条件。</li>
+<li>图板中 HUD 的词书、积分、生态星为示例数值；地图插画与动物造型为概念方向，不是最终美术资产。</li>
+<li>图板不提供学习、兑换、种花等可玩交互；这些功能属于后续垂直切片。图板用于评审：世界空间是否正确、分区是否看得懂、经济与学习关系是否表达清楚。</li>
+<li>静态概念图：<code>concept-map.png</code>（分区情报页）与 <code>concept-economy.png</code>（词库与经济页），便于放入汇报材料。</li>
+</ul>
+<h2 id="sec-12">12. 设计决策记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>决策</th>
+<th>备选</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D2-01</td>
+<td>首页改为全岛地图，学习入口集中到魔法学校</td>
+<td>保留首页卡片 + 新增分区列表</td>
+<td>地图更能承载世界感与长线目标；把资源产出集中在学校，避免注意力分散</td>
+</tr>
+<tr>
+<td>D2-02</td>
+<td>学习是积分的唯一来源，分区不返积分</td>
+<td>种植 / 收获也能换积分</td>
+<td>守护“学习驱动”；避免孩子为了刷积分反复做低价值操作</td>
+</tr>
+<tr>
+<td>D2-03</td>
+<td>不设宠物死亡、枯萎、饥饿与限时惩罚</td>
+<td>模拟经营式真实照料</td>
+<td>8–12 岁儿童产品要低压力；离线几天回来不应受罚</td>
+</tr>
+<tr>
+<td>D2-04</td>
+<td>徽章来自每个 6 词小关；分区解锁按徽章 + 星级</td>
+<td>按单一词书章节解锁</td>
+<td>让只用入门词书的孩子也能一路恢复岛屿，不被四六级拦路</td>
+</tr>
+<tr>
+<td>D2-05</td>
+<td>首批只用 ECDICT（MIT）与 KyleBing（BSD-3-Clause）</td>
+<td>直接使用 qwerty-learner 或 kajweb</td>
+<td>许可相对明确；后两者 GPL / 无许可，风险不适合作为首批数据</td>
+</tr>
+<tr>
+<td>D2-06</td>
+<td>不做官方“新概念英语”词书</td>
+<td>引入现成 NCE 词表</td>
+<td>版权与商标不清晰；不把合规风险带进产品</td>
+</tr>
+<tr>
+<td>D2-07</td>
+<td>进阶词书不用 emoji 看图题</td>
+<td>给抽象词硬配 emoji</td>
+<td>抽象词配图牵强；改用语境、搭配、同义替换</td>
+</tr>
+<tr>
+<td>D2-08</td>
+<td>地图交互收敛到 7 个标签 + 侧栏</td>
+<td>每个地标与动物都可点击</td>
+<td>降低儿童误触与认知负担，地图仍然是“可读的世界”</td>
+</tr>
+<tr>
+<td>D2-09</td>
+<td>保留区只观察不采集、不产积分</td>
+<td>稀有资源采集区</td>
+<td>把终局从“更多资源”转向“守护与记录”，与生态主题一致</td>
+</tr>
+<tr>
+<td>D2-10</td>
+<td>先做垂直切片：地图 + 学校 + 工坊 + 仓库 + 家 + 花园</td>
+<td>一次做全七个分区与完整词书</td>
+<td>控制范围，先验证“学习 → 积分 → 兑换 → 种花 → 1 星”的闭环</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-13">13. 评审检查表</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 世界地图是否包含全部七个分区，且与开放条件一致？</li>
+<li><input disabled="" type="checkbox"> 是否认可“学习 → 星叶积分 → 工坊兑换 → 分区养成 → 生态星解锁新区域”的循环？</li>
+<li><input disabled="" type="checkbox"> 是否认可“分区不返积分、无付费、无抽卡、无死亡、无倒计时”的护栏？</li>
+<li><input disabled="" type="checkbox"> 是否批准首批 3 本词书（18 + 54 + 54 词）与 ECDICT / KyleBing 来源？</li>
+<li><input disabled="" type="checkbox"> 是否同意暂不做官方“新概念英语”，待授权后再评估？</li>
+<li><input disabled="" type="checkbox"> 是否认可保留区“只观察不采集”的定位？</li>
+<li><input disabled="" type="checkbox"> 是否批准阶段 1 垂直切片范围，其余分区先以锁定状态出现？</li>
+<li><input disabled="" type="checkbox"> 概念图的空间、配色与插画气质是否需要调整（更偏低龄 / 更偏高级）？</li>
+</ul>
+</article>
+    <div class="doc-foot">
+      <span>芽芽岛：魔法生态岛 · v2.0 · 阶段 1–2 已实现 · 2026-12-25</span>
+      <a href="concept-board.html">查看概念图板 →</a>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + '%';
+    var idx = 0;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i] && targets[i].getBoundingClientRect().top <= 120) idx = i;
+    }
+    for (var j = 0; j < links.length; j++) links[j].classList.toggle('active', j === idx);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

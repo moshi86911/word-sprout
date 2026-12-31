@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>产品需求文档 v1.0 · 芽芽岛 WordSprout</title>
+<style>
+:root{
+  --paper:#FFF6E5; --surface:#FFFDF8; --ink:#3D322C; --ink-2:#5F5148; --muted:#7C6E61;
+  --coral:#FF8B78; --coral-strong:#D94A3A; --coral-soft:#FFE4DD; --leaf:#4CAF7D; --leaf-strong:#227A55; --leaf-soft:#DFF4E7;
+  --sun:#FFD45E; --sun-soft:#FFF1C4; --sky-soft:#E3F5FB; --lilac-soft:#EFE9FF; --line:#EADDC8; --line-strong:#D8C7AC;
+  --code-bg:#352C27; --code-fg:#FFF6E5;
+  --font-display:"Arial Rounded MT Bold","Trebuchet MS","Microsoft YaHei","PingFang SC",sans-serif;
+  --font-body:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.8;background-color:var(--paper);background-image:radial-gradient(rgba(61,50,44,.05) 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-font-smoothing:antialiased}
+a{color:var(--coral-strong);text-underline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#D9C8AE;border-radius:99px;border:2px solid var(--paper)}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--coral-strong);z-index:99;transition:width .1s linear}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,246,229,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(216,199,172,.6)}
+.top-inner{max-width:1180px;height:64px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--leaf);color:#FFFDF8;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(22,73,50,.16);flex:none}
+.brand-name{font-family:var(--font-display);font-size:18px;line-height:1.05}
+.brand-sub{display:block;margin-top:2px;font-size:9px;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.doc-chip{margin-left:8px;padding:4px 11px;border-radius:999px;background:var(--coral-soft);color:#9C3527;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:800}
+.top-right a{color:var(--ink-2);text-decoration:none;padding:6px 10px;border-radius:999px}
+.top-right a:hover{background:rgba(255,255,255,.65)}
+.top-right a.primary-link{background:var(--coral-strong);color:#fff;padding:7px 14px;box-shadow:0 2px 0 #B03629}
+.layout{max-width:1180px;margin:0 auto;padding:26px 24px 60px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:88px;padding:16px 14px;border:1.5px solid var(--line);border-radius:20px;background:rgba(255,253,248,.82);backdrop-filter:blur(8px)}
+.toc-title{display:flex;align-items:center;gap:7px;margin:0 6px 8px;font-family:var(--font-display);font-size:13px;letter-spacing:.02em;color:var(--ink)}
+.toc-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+.toc a{display:block;padding:5px 8px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-size:12.5px;line-height:1.5;font-weight:700}
+.toc a:hover{background:#FFF3DB;color:var(--ink)}
+.toc a.active{background:var(--leaf-soft);color:var(--leaf-strong)}
+.doc-card{min-width:0;padding:42px 50px 46px;border:1.5px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:0 6px 0 rgba(93,81,72,.075)}
+.doc-kicker{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.15em;color:var(--coral-strong)}
+.doc-body h1{margin:0 0 18px;font-family:var(--font-display);font-size:35px;line-height:1.28;letter-spacing:.005em;color:var(--ink)}
+.doc-body h2{margin:38px 0 12px;padding-top:26px;border-top:1.5px solid var(--line);font-family:var(--font-display);font-size:23px;line-height:1.35;color:var(--ink)}
+.doc-body h3{margin:24px 0 8px;font-family:var(--font-display);font-size:17px;line-height:1.45;color:var(--ink)}
+.doc-body h4{margin:18px 0 6px;font-family:var(--font-display);font-size:15.5px;color:var(--ink)}
+.doc-body p{margin:0 0 12px;color:var(--ink-2)}
+.doc-body strong{color:var(--ink);font-weight:800}
+.doc-body em{color:var(--ink)}
+.doc-body ul,.doc-body ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2)}
+.doc-body li{margin:4px 0;padding-left:2px}
+.doc-body li::marker{color:var(--leaf-strong);font-weight:800}
+.doc-body a{font-weight:700}
+.doc-body hr{border:0;border-top:1.5px dashed var(--line);margin:26px 0}
+.doc-body blockquote{margin:16px 0;padding:14px 18px;border-left:5px solid var(--leaf);border-radius:0 16px 16px 0;background:var(--leaf-soft);color:var(--ink)}
+.doc-body blockquote p{margin:0;color:var(--ink)}
+.doc-body code{font-family:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:12.5px;padding:2px 6px;border-radius:6px;background:#FFF0DC;color:#914130;border:1px solid #F1DDC2;overflow-wrap:anywhere}
+.doc-body pre{margin:14px 0 18px;padding:17px 19px;border-radius:16px;background:var(--code-bg);color:var(--code-fg);overflow-x:auto;font-size:12.5px;line-height:1.65;box-shadow:0 4px 0 rgba(61,50,44,.12)}
+.doc-body pre code{padding:0;border:0;background:transparent;color:inherit;font-size:12.5px;white-space:pre}
+.table-wrap{margin:14px 0 20px;border:1.5px solid var(--line);border-radius:15px;overflow-x:auto;background:var(--surface)}
+.doc-body table{border-collapse:collapse;width:100%;min-width:540px;font-size:13px;line-height:1.65}
+.doc-body th{padding:10px 12px;background:#FFF4E1;color:var(--ink);font-weight:800;text-align:left;border-bottom:1.5px solid var(--line);white-space:nowrap;font-size:12.5px}
+.doc-body td{padding:9px 12px;vertical-align:top;color:var(--ink-2);border-bottom:1px solid #F1E7D7}
+.doc-body tr:last-child td{border-bottom:0}
+.doc-body tr:nth-child(even) td{background:#FFFBF4}
+.doc-body td strong{color:var(--ink)}
+.doc-body code{white-space:normal}
+.doc-foot{margin-top:34px;padding-top:18px;border-top:1.5px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted)}
+.doc-foot a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none}
+.doc-foot a:hover{background:#FFF7EA}
+@media (max-width:960px){
+  .layout{display:block;padding:18px 16px 46px}
+  .toc{position:static;margin-bottom:16px;padding:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .toc-title{width:100%;margin:0 4px 4px}
+  .toc a{font-size:12px;padding:4px 9px;background:#FFF7EA}
+  .doc-card{padding:28px 24px 32px;border-radius:24px}
+  .doc-body h1{font-size:29px}
+  .doc-body h2{font-size:21px;margin-top:30px;padding-top:22px}
+  .doc-body h3{font-size:16px}
+  .top-right .top-text{display:none}
+  .doc-chip{display:none}
+}
+@media (max-width:520px){
+  body{font-size:14.5px}
+  .top-inner{padding:0 14px;height:58px;gap:8px}
+  .brand-name{font-size:17px}
+  .top-right{gap:6px}
+  .top-right a{padding:6px 8px;font-size:11.5px}
+  .top-right a.primary-link{padding:7px 11px}
+  .doc-card{padding:22px 16px 26px}
+  .doc-body h1{font-size:26px}
+  .doc-body h2{font-size:20px}
+  .doc-body pre{padding:14px;font-size:11.5px}
+  .doc-body table{font-size:12px;min-width:500px}
+  .doc-body th,.doc-body td{padding:8px 9px}
+}
+@media print{
+  body{background:#fff}
+  .progress,.top,.toc,.doc-foot{display:none!important}
+  .layout{display:block;max-width:none;padding:0}
+  .doc-card{border:0;box-shadow:none;border-radius:0;padding:0}
+  .table-wrap{overflow:visible}
+  .doc-body pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../index.html" aria-label="打开芽芽岛原型">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 14c0-4 2.5-7 7-7.5.5 4.5-2 7.5-7 7.5Z" fill="currentColor" stroke="none" opacity=".95"/><path d="M12 16C12 12.5 9.8 10 6 9.6 5.6 13.2 7.8 15.7 12 16Z" fill="currentColor" stroke="none" opacity=".72"/></svg></span>
+      <span><span class="brand-name">芽芽岛</span><span class="brand-sub">WORDSPROUT</span></span>
+    </a>
+    <span class="doc-chip">产品需求文档 v1.0</span>
+    <div class="top-right">
+      <span class="top-text"><a href="design.html">设计文档 v1.0</a></span>
+      <a class="primary-link" href="../index.html">打开原型 →</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <a href="#sec-1">1. 产品概述</a><a href="#sec-2">2. 用户与使用场景</a><a href="#sec-3">3. 设计原则</a><a href="#sec-4">4. 产品范围与核心循环</a><a href="#sec-5">5. 功能需求</a><a href="#sec-6">6. 内容规划</a><a href="#sec-7">7. 业务规则与状态说明</a><a href="#sec-8">8. 数据模型（本地存储）</a><a href="#sec-9">9. 非功能需求</a><a href="#sec-10">10. 验收标准（端到端）</a><a href="#sec-11">11. 风险与应对</a><a href="#sec-12">12. 成功指标与验证计划</a><a href="#sec-13">13. 里程碑</a><a href="#sec-14">14. 待确认问题</a>
+  </aside>
+  <main class="doc-card">
+    <p class="doc-kicker">PRODUCT REQUIREMENTS · V1.0</p>
+    <article class="doc-body"><h1>芽芽岛 WordSprout 产品需求文档（PRD）</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文档版本</td>
+<td>v1.0（原型评审稿）</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td>产品形态</td>
+<td>单文件、可离线运行的 HTML 网页游戏</td>
+</tr>
+<tr>
+<td>目标用户</td>
+<td>8–12 岁英语初学者及其家长 / 老师</td>
+</tr>
+<tr>
+<td>文档目的</td>
+<td>明确产品目标、用户场景、功能范围、业务规则与验收标准，作为设计、开发和验收的共同依据</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-1">1. 产品概述</h2>
+<h3>1.1 一句话定位</h3>
+<p><strong>芽芽岛 WordSprout 是一个把“背单词”变成“种花园”的儿童英语单词游戏</strong>：孩子在 3–5 分钟内完成一组小关卡，通过看图选词、听音选词、拼写补全和词义辨认掌握基础词汇；每答对一个新词，就在自己的小花园里开出一朵花，所有进度实时保存在本机浏览器中。</p>
+<h3>1.2 要解决的问题</h3>
+<ul>
+<li><strong>背词枯燥、容易挫败</strong>：传统单词表缺少即时反馈和情境线索，8–12 岁初学者容易因为“记不住、怕答错”而放弃。</li>
+<li><strong>练习时间碎片化</strong>：课后 5 分钟即可完成一小关，降低开始学习的心理门槛。</li>
+<li><strong>进步不可见</strong>：孩子需要直观看到“我学会了什么”；家长需要无需注册、无需上传数据的简单方案。</li>
+<li><strong>学习工具容易打断</strong>：刷新页面、临时离开或误关标签页后，进度不应丢失。</li>
+</ul>
+<h3>1.3 产品目标</h3>
+<ol>
+<li><strong>学习目标</strong>：让初学者在低压力环境中认读、听懂并初步拼写 18 个高频基础词（3 个主题单元 × 6 词）。</li>
+<li><strong>体验目标</strong>：一屏一个任务、没有倒计时、没有“游戏结束”；答错只提示、不惩罚，错词自动进入复习盒。</li>
+<li><strong>留存目标</strong>：通过每日 10 词小目标、连续学习天数、花园收集形成温和的每日回访动机。</li>
+<li><strong>数据目标</strong>：学习状态在每次操作后实时写入 <code>localStorage</code>；刷新后恢复，离开后可从上次位置继续。</li>
+</ol>
+<h3>1.4 非目标（MVP 不做）</h3>
+<ul>
+<li>账号体系、云端同步、排行榜、社交分享与付费。</li>
+<li>真人录音音频包与语音识别评分。</li>
+<li>家长端数据看板、教师班级管理。</li>
+<li>自适应难度算法与完整间隔重复系统（MVP 仅实现“错词进入复习盒 + 可重练”的轻量复习）。</li>
+<li>原生 iOS / Android 应用。</li>
+</ul>
+<h2 id="sec-2">2. 用户与使用场景</h2>
+<h3>2.1 目标用户画像</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>主要用户：小探险家（8–12 岁）</th>
+<th>次要用户：家长 / 老师</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>英语水平</td>
+<td>零基础或刚接触英语，认识少量字母与简单词</td>
+<td>不直接参与闯关，关注是否安全、是否有效、是否省心</td>
+</tr>
+<tr>
+<td>中文能力</td>
+<td>能读懂简单中文指令，喜欢具体、短小的表达</td>
+<td>—</td>
+</tr>
+<tr>
+<td>注意力</td>
+<td>单次专注约 10–15 分钟，适合 3–5 分钟小关卡</td>
+<td>希望孩子能独立操作，不需反复讲解</td>
+</tr>
+<tr>
+<td>设备</td>
+<td>桌面浏览器或平板 / 手机浏览器</td>
+<td>自己的电脑或孩子共用的设备</td>
+</tr>
+<tr>
+<td>核心诉求</td>
+<td>好玩、不挨批评、能看到自己变厉害</td>
+<td>无广告、无社交风险、进度不丢、无需注册</td>
+</tr>
+</tbody></table></div>
+<h3>2.2 典型场景</h3>
+<ol>
+<li><strong>放学后 5 分钟</strong>：孩子打开页面，完成一个 6 词小关卡，看到新花开出来，达成或接近今日目标。</li>
+<li><strong>睡前复习</strong>：打开复习盒，把答错过的 1–3 个单词重新练一次，答对后回到花园。</li>
+<li><strong>亲子共学</strong>：家长在旁陪伴，孩子点击小喇叭听发音、跟读；家长不需要登录或查看后台。</li>
+<li><strong>临时中断</strong>：闯到第 3 题时被叫去吃饭，直接关掉页面；再次打开时回到第 3 题，之前答过的题保留。</li>
+<li><strong>查看成果</strong>：单元完成后，去花园看新开的花，点击花朵复习单词和例句。</li>
+</ol>
+<h2 id="sec-3">3. 设计原则</h2>
+<ol>
+<li><strong>学习优先于淘汰</strong>：没有生命值、倒计时和失败结算；答错只是“再记一次”的机会。</li>
+<li><strong>一屏只做一件事</strong>：地图、认词、答题、反馈、结果各自聚焦，避免儿童在同一屏处理多个决策。</li>
+<li><strong>先学后测</strong>：每个单元先展示 6 个词的“认识新朋友”卡片，再进入练习；题目选项均来自同一单元，难度递进平缓。</li>
+<li><strong>即时、具象的反馈</strong>：答对/答错、发音、例句、花园变化立刻发生；进度用可理解的“小花”“单词数”“连续天数”表达。</li>
+<li><strong>温和的挑战</strong>：错词进入复习盒而不是被扣分；复习成功后花朵重新开放，强调“可以再试一次”。</li>
+<li><strong>隐私与离线优先</strong>：原型不发起任何外部网络请求，不上传学习数据；直接打开 HTML 即可运行与保存。</li>
+</ol>
+<h2 id="sec-4">4. 产品范围与核心循环</h2>
+<h3>4.1 MVP 范围</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>包含内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>学习地图</td>
+<td>3 个主题单元、解锁规则、单元进度、主行动按钮</td>
+</tr>
+<tr>
+<td>单元导入</td>
+<td>每单元 6 张单词卡：表情图、英文、音标、中文、发音按钮</td>
+</tr>
+<tr>
+<td>单词闯关</td>
+<td>每个单词 1 题，共 6 题；4 类题型混排；即时反馈与例句</td>
+</tr>
+<tr>
+<td>结算页</td>
+<td>答对数、获得 XP、新开花数、今日目标进度、错词提示、彩带</td>
+</tr>
+<tr>
+<td>单词花园</td>
+<td>按单元查看花朵 / 花苞 / 空花盆；点开单词详情弹窗</td>
+</tr>
+<tr>
+<td>复习盒</td>
+<td>错词列表、错误次数、发音、开始复习、空状态</td>
+</tr>
+<tr>
+<td>激励系统</td>
+<td>每日 10 词目标、连续学习天数、XP、花园收集</td>
+</tr>
+<tr>
+<td>实时保存</td>
+<td>每次状态变化写入本地；保存状态指示；刷新续玩；重置演示</td>
+</tr>
+<tr>
+<td>设置与帮助</td>
+<td>音效/自动发音开关、重置演示进度、保存机制说明</td>
+</tr>
+<tr>
+<td>响应式与可访问性</td>
+<td>1280×800 桌面与 390×844 手机布局；键盘 1–4 选项；Esc 关闭/离开</td>
+</tr>
+</tbody></table></div>
+<h3>4.2 不包含在 MVP 内的内容</h3>
+<ul>
+<li>真实账号、跨设备同步、多人协作。</li>
+<li>真人录音、录音跟读评分、口语对话。</li>
+<li>社交、聊天、用户生成内容、广告。</li>
+<li>家长后台、学习报告导出（后续可基于本地数据扩展）。</li>
+<li>更多主题单元与完整课程体系。</li>
+</ul>
+<h3>4.3 核心学习循环</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>孩子看到什么</th>
+<th>孩子做什么</th>
+<th>系统做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 进入地图</td>
+<td>问候、今日进度、三个站点</td>
+<td>点击“开始今日学习”或某个单元</td>
+<td>选择单元并创建会话</td>
+</tr>
+<tr>
+<td>2. 认识新词</td>
+<td>6 张带图、音标、中文的单词卡</td>
+<td>点小喇叭听发音，读一读</td>
+<td>播放浏览器合成发音</td>
+</tr>
+<tr>
+<td>3. 单词闯关</td>
+<td>一次一题，4 个选项，无倒计时</td>
+<td>点击选项或按数字键 1–4</td>
+<td>判定正误，更新 XP、每日进度与单词状态</td>
+</tr>
+<tr>
+<td>4. 即时反馈</td>
+<td>正误配色、单词、音标、中文、例句、发音</td>
+<td>看反馈，点“下一题”</td>
+<td>答错自动加入复习盒；答对计入今日单词</td>
+</tr>
+<tr>
+<td>5. 结算</td>
+<td>吉祥物、答对数、XP、新开花数、今日进度</td>
+<td>回到地图或去花园</td>
+<td>生成会话摘要并保存</td>
+</tr>
+<tr>
+<td>6. 花园 / 复习</td>
+<td>花朵、花苞、空花盆；待复习词列表</td>
+<td>查看单词详情或再练错词</td>
+<td>更新收集与掌握状态</td>
+</tr>
+</tbody></table></div>
+<p><strong>单次时长</strong>：认识新词约 1 分钟 + 6 题练习约 2–3 分钟；每天完成 1 个单元可新增 6 个今日单词，通常配合一次短复习即可达到 10 词目标。</p>
+<h2 id="sec-5">5. 功能需求</h2>
+<p>优先级说明：<strong>P0</strong> 为原型必须实现并通过验收；<strong>P1</strong> 为后续版本候选。以下均为 P0，另有标注的除外。</p>
+<h3>FR-01 学习地图与单元解锁</h3>
+<ul>
+<li>首页展示 3 个单元，按固定顺序排列：<code>动物园大冒险</code> → <code>我的教室</code> → <code>周末野餐</code>。</li>
+<li>第 1 站默认解锁；第 N 站（N ≥ 2）在上一站已掌握 ≥ 4 个单词时解锁。</li>
+<li>单元卡展示：站点序号、主题表情、标题、副标题、已掌握数 / 总数、进度条、状态标签、行动按钮。</li>
+<li>已掌握全部 6 词时，按钮文案为“复习本单元”；尚未完成时为“开始闯关”或“继续收集”；锁定状态为“完成上一站后解锁”。</li>
+<li>点击锁定单元不报错、不跳转，只显示温和解释：“先完成上一站的 4 个单词，就能解锁这里啦。”</li>
+<li>首页主按钮：存在未完成会话时为“继续闯关 / 继续认识新单词 / 查看闯关成果”；否则为“开始今日学习 / 今天再练一组”。</li>
+</ul>
+<p><strong>验收标准</strong></p>
+<ul>
+<li>初始演示状态下：第 1 站 4/6、第 2 站 0/6 且已解锁、第 3 站未解锁。</li>
+<li>玩完第 2 站并掌握 ≥ 4 个词后，第 3 站自动解锁（无需刷新页面）。</li>
+<li>锁定按钮点击后出现提示，页面不滚动、不出现控制台错误。</li>
+</ul>
+<h3>FR-02 单元导入（认识新词）</h3>
+<ul>
+<li>显示本单元 6 张单词卡：emoji 图示、英文单词、简化音标、中文释义、发音按钮。</li>
+<li>点击发音按钮朗读英文；在小喇叭旁提供清晰的可点击区域和 <code>aria-label</code>。</li>
+<li>底部提示：“先听一听、跟着读一读，记得更牢。”主按钮为“我记住了，开始挑战”。</li>
+<li>导入阶段点击“先离开”会保存当前会话；回到首页后可从“继续认识单词”返回。</li>
+</ul>
+<h3>FR-03 单词闯关</h3>
+<ul>
+<li>每个单元生成 6 道题，每个单词恰好出现 1 次；复习模式每个待复习词 1 题，每次最多 6 题。</li>
+<li>题型与顺序（默认）：<code>看图选词 → 听音选词 → 拼写补全 → 词义辨认 → 看图选词 → 词义辨认</code>。</li>
+<li>每题 4 个选项，干扰项来自同一单元的其他单词；选项顺序随机。</li>
+<li>题型定义：<ul>
+<li><strong>看图选词</strong>（zh2en）：展示 emoji 与中文，选择对应英文单词。</li>
+<li><strong>听音选词</strong>（listen）：展示大喇叭按钮，自动朗读并允许反复点击，选择听到的英文单词。</li>
+<li><strong>拼写补全</strong>（spell）：展示 emoji、中文与缺失一个字母的单词格子，选择缺少的字母（4 个大写字母选项）。</li>
+<li><strong>词义辨认</strong>（en2zh）：展示英文单词、音标与发音按钮，选择正确中文释义。</li>
+</ul>
+</li>
+<li>练习过程没有倒计时，不限制修改答案次数（每题仅判定一次，查看反馈后进入下一题）。</li>
+<li>浏览器不支持语音合成时，自动把“听音选词”替换为“词义辨认”或“看图选词”，不阻塞流程。</li>
+<li>顶部进度条显示当前题号 / 总题数；按 <code>1</code>–<code>4</code> 可直接选择对应选项。</li>
+</ul>
+<p><strong>验收标准</strong></p>
+<ul>
+<li>每道题的正确答案唯一，4 个选项不重复。</li>
+<li>支持语音时，听力题进入后自动播放一次，点击喇叭可重播；手动点击喇叭总能发音（即使自动发音开关关闭）。</li>
+<li>不支持语音时，6 道题仍然可以全部作答并完成结算。</li>
+<li>答题后选项禁用，正确项高亮绿色，错误选择高亮红色。</li>
+</ul>
+<h3>FR-04 即时反馈</h3>
+<ul>
+<li><strong>答对</strong>：选项绿色 + 对勾；播放轻快双音提示；反馈标题“答对啦！+10 XP”；展示单词、音标、中文、英文例句与中文翻译；约 0.23 秒后朗读单词。</li>
+<li><strong>答错</strong>：选项红色 + 叉号，同时绿色高亮正确答案；播放柔和低音提示；反馈标题“没关系，再记一次就好”；不扣 XP、不清空已有进度；展示同样的单词信息并朗读正确单词。</li>
+<li>反馈区提供“下一题”或“查看成果”按钮。</li>
+<li>错误单词立刻转为 <code>review</code> 状态并进入复习盒。</li>
+</ul>
+<p><strong>验收标准</strong></p>
+<ul>
+<li>答对时 XP 增加 10，且今日单词集合加入该单词 ID（已存在则不重复计数）。</li>
+<li>答错时不增加 XP；该单词 <code>wrong + 1</code>，状态变为 <code>review</code>。</li>
+<li>反馈区包含发音按钮，点击可再次朗读。</li>
+</ul>
+<h3>FR-05 结算页</h3>
+<ul>
+<li>展示吉祥物（欢呼姿态）、结果标题、说明、三项统计：答对题目、收获 XP、新开小花。</li>
+<li>标题与说明按正确率分三档：<ul>
+<li>100%：“满分开花！”；</li>
+<li>60%–99%：“闯关成功！”；</li>
+<li>&lt; 60%：“坚持完成啦！”。</li>
+</ul>
+</li>
+<li>若有答错单词，展示“再认识一下：word1、word2…”。</li>
+<li>展示今日单词进度条与连续学习天数（连续天数 &gt; 0 时）。</li>
+<li>提供“回到学习地图”和“去花园看看”两个按钮；完成时播放彩带与完成音效（减少动态偏好下自动关闭彩带）。</li>
+<li>离开结算页后清空当前会话，但保留所有学习成果。</li>
+</ul>
+<h3>FR-06 掌握规则与单词花园</h3>
+<ul>
+<li>单词状态：<ul>
+<li><code>new</code>：未学习；</li>
+<li><code>mastered</code>：已掌握（答对过且当前未进入复习盒）；</li>
+<li><code>review</code>：待复习（答错过且尚未在复习中答对）。</li>
+</ul>
+</li>
+<li>花园按单元分 Tab 展示本单元 6 个位置：<ul>
+<li><code>mastered</code>：大花 + 花心显示该词 emoji，标签“已开花”；</li>
+<li><code>review</code>：花苞 + 虚线圆，标签“待复习”，提示“再练一次就开花”；</li>
+<li><code>new</code>：虚线空花盆 + 问号，标签“待种下”，不可打开详情，点击提示如何解锁。</li>
+</ul>
+</li>
+<li>已开花 / 待复习卡片可点击，打开单词详情弹窗：emoji、英文、音标、中文、英文例句、中文翻译、“听发音”按钮；待复习词额外提供“去复习盒”主按钮。</li>
+<li>花园顶部显示总收集数 <code>已开花 X / 18</code>；每个单元 Tab 显示 <code>已掌握 / 6</code>。</li>
+</ul>
+<p><strong>验收标准</strong></p>
+<ul>
+<li>答对一个 <code>new</code> 或 <code>review</code> 单词后，花园对应位置在返回时变为已开花，总数 +1。</li>
+<li>已在花园开花的词若之后答错，花朵变回花苞，总数 -1，直到复习答对后重新开花。</li>
+<li>点击“已开花”卡片弹出详情；按 Esc、点击关闭按钮或遮罩均可关闭。</li>
+</ul>
+<h3>FR-07 复习盒</h3>
+<ul>
+<li>汇总所有 <code>review</code> 状态单词，按列表展示：emoji、英文、音标、中文、答错次数、发音按钮。</li>
+<li>开始复习时取前 6 个待复习词，生成对应题目；复习会话直接进入答题，不显示导入页。</li>
+<li>复习中答对：状态变为 <code>mastered</code>，花园重新开花；答错：保持 <code>review</code>，错误次数继续累加。</li>
+<li>复习盒为空时显示空状态：吉祥物、文案“复习盒空空的！”和“去学习地图”按钮。</li>
+<li>顶部导航与底部导航显示待复习数量徽标（存在待复习词时）。</li>
+</ul>
+<h3>FR-08 每日目标、XP 与连续学习</h3>
+<ul>
+<li>每日目标为 <strong>10 个不同单词</strong>；今日进度等于 <code>daily.words</code> 中去重后的单词数。</li>
+<li>同一天重复答对同一个词不重复累计今日单词，但每次答对仍可获得 10 XP。</li>
+<li>日期按设备本地日期计算；跨天后 <code>daily.words</code> 清空、目标保持 10。</li>
+<li>当某次答对让今日不同单词数首次达到 10 时：<ul>
+<li>若上次达标日期为昨天，<code>streak.count + 1</code>；</li>
+<li>若昨天未达标或从无记录，<code>streak.count = 1</code>，当天重新开始；</li>
+<li>记录 <code>lastGoalDate = 今天</code>，同一天内不重复增加。</li>
+</ul>
+</li>
+<li>若 <code>lastGoalDate</code> 既不是今天也不是昨天，加载时连续天数归零。</li>
+<li>XP 仅作为累计成就感展示，不设消费与排行榜。</li>
+<li>演示初始状态：连续 3 天（上次达标为昨天）、XP 240、今日 4 个单词、剩余 6 个待收集。</li>
+</ul>
+<p><strong>验收标准</strong></p>
+<ul>
+<li>初始状态答对 6 个新词后今日进度为 10/10，连续天数从 3 变为 4，并提示“今日目标达成”。</li>
+<li>再次答对已计入今日的单词，不增加今日单词数，XP 仍 +10。</li>
+<li>将系统日期改到次日后刷新，今日单词清零，连续天数暂不变；若再跨一天且昨天未达标，则连续天数归零。</li>
+</ul>
+<h3>FR-09 实时保存与恢复（P0，核心要求）</h3>
+<ul>
+<li><strong>触发时机</strong>：任何影响进度的状态变化（开始会话、进入下一题、作答、完成、复习、重置、切换声音、离开会话）立即写入 <code>localStorage</code>，键名为 <code>wordsprout.state.v1</code>。</li>
+<li><strong>保存字段</strong>：单词进度、XP、今日单词、连续天数、设置、当前会话（题目、作答、当前题号、步骤、开始时间）、元数据（创建 / 保存时间）。</li>
+<li><strong>状态指示</strong>：顶部“已保存 HH:mm”胶囊；保存瞬间切换为“正在保存…”并带黄色脉冲，约 260ms 后回到“已保存 HH:mm”；点击可手动保存并提示。</li>
+<li><strong>恢复规则</strong>：<ul>
+<li>在答题或导入过程中直接刷新 / 重开页面：自动恢复到同一题、同一位置，已选答案与反馈保留；</li>
+<li>点击“先离开”后：会话标记为暂停，回到首页，不自动跳入；首页按钮显示“继续闯关 · 第 N 题”；</li>
+<li>结算页会话保留至用户点击“回到地图”或“去花园看看”，刷新可重新看到成果。</li>
+</ul>
+</li>
+<li><strong>失败降级</strong>：若浏览器禁用本地存储（如受限 iframe），所有功能仍在内存中可用，保存指示显示“本次会话已保存”，并提示“直接打开 HTML 文件即可长期自动保存”；不得抛出未捕获异常。</li>
+<li><strong>重置</strong>：设置 → “重置演示进度” → 二次确认后恢复初始演示状态并保存。</li>
+<li><strong>会话冲突</strong>：已有未完成会话时开始其他单元或复习，弹出对话框选择“继续上次”或“开始新的”；确认后才替换。</li>
+<li>原型不发送任何网络请求，不收集个人信息；清除浏览器站点数据会清空进度（在文档中明确告知）。</li>
+</ul>
+<p><strong>验收标准</strong></p>
+<ul>
+<li>第 1 题答完后刷新，仍显示第 2 题，且第 1 题的 XPath 不再重复判定、进度计数正确。</li>
+<li>关闭浏览器标签再打开，首页显示上次的 XP、顺序与花园状态。</li>
+<li>在禁用存储的环境中，作答与通关不中断，控制台无未捕获错误。</li>
+<li>重置确认后，数据库 XP、花园、复习盒回到初始演示值。</li>
+</ul>
+<h3>FR-10 声音与发音</h3>
+<ul>
+<li>英文发音使用浏览器 Web Speech API（<code>SpeechSynthesisUtterance</code>，<code>lang = en-US</code>，<code>rate = 0.82</code>，<code>pitch = 1.08</code>）。</li>
+<li>答对 / 答错 / 完成提示音使用 Web Audio API 合成，不加载外部音频文件。</li>
+<li>设置中的“音效与自动发音”开关控制自动朗读与提示音；关闭后，手动点击小喇叭仍可发音。</li>
+<li>当语音合成不可用，手动发音点击会看到温和提示，不影响答题。</li>
+</ul>
+<h3>FR-11 布局、导航与响应式</h3>
+<ul>
+<li>桌面端：顶部品牌、三项主导航、连续天数、保存胶囊、设置入口；主内容最大宽度 1180px。</li>
+<li>移动端（≤ 900px）：隐藏主导航，保留品牌 + 保存 + 设置；底部出现“地图 / 花园 / 复习盒”固定导航；进入闯关时隐藏底部导航以聚焦。</li>
+<li>支持 1280×800 桌面与 390×844 手机视口；页面不得出现横向滚动；内容在窄屏自然换行。</li>
+<li>首页主视觉、卡片、题目区均不允许文字溢出或被遮挡。</li>
+</ul>
+<h3>FR-12 可访问性与键盘操作</h3>
+<ul>
+<li>全部交互使用原生 <code>&lt;button&gt;</code> / <code>&lt;nav&gt;</code> / <code>&lt;main&gt;</code>；弹窗使用 <code>role=&quot;dialog&quot;</code>、<code>aria-modal=&quot;true&quot;</code>、<code>aria-labelledby</code>。</li>
+<li>可见焦点环；弹窗打开后焦点移入主按钮；Esc 可关闭弹窗、收起设置，或在闯关中触发“先离开”。</li>
+<li>答题页按 <code>1</code>–<code>4</code> 选择选项；答题反馈出现后焦点移至“下一题”。</li>
+<li>进度条使用 <code>role=&quot;progressbar&quot;</code> 并同步 <code>aria-valuenow</code>；音频按钮、导航徽标、花园卡片均带可读的 <code>aria-label</code>。</li>
+<li>颜色不是唯一信息来源：正确 / 错误同时用对勾 / 叉号、边框与背景色区分。</li>
+<li>尊重 <code>prefers-reduced-motion: reduce</code>：关闭彩带并尽量缩短动画。</li>
+</ul>
+<h3>FR-13 设置与帮助</h3>
+<ul>
+<li>设置浮层包含：声音开关与说明、重置演示进度按钮、存储说明（随可用性变化）。</li>
+<li>顶部连续天数胶囊点击后解释规则；保存胶囊点击后立即保存并反馈。</li>
+</ul>
+<h3>FR-14 内容与文案</h3>
+<ul>
+<li>全部界面文案使用简体中文，英文仅用于目标词汇、音标与例句；语气亲切、不责备、不制造焦虑。</li>
+<li>停止使用“失败 / 错误 / 淘汰”等词；用“再记一次”“复习盒”“先离开”等表达。</li>
+<li>目标词汇为 18 个初学者高频具体名词，配简单句与翻译，避免复杂语法。</li>
+</ul>
+<p>（P1 候选：家长本地报告、单词详情页连续播放、每天自动推荐复习、语音跟读打分、可切换美音/英音、更多主题单元、云同步。）</p>
+<h2 id="sec-6">6. 内容规划</h2>
+<h3>6.1 词汇总表（18 词）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>单元</th>
+<th>单词</th>
+<th>音标</th>
+<th>中文</th>
+<th>示例句</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>动物园</td>
+<td>tiger</td>
+<td>/ˈtaɪɡər/</td>
+<td>老虎</td>
+<td>The tiger is big and orange.</td>
+</tr>
+<tr>
+<td>动物园</td>
+<td>panda</td>
+<td>/ˈpændə/</td>
+<td>熊猫</td>
+<td>The panda likes bamboo.</td>
+</tr>
+<tr>
+<td>动物园</td>
+<td>monkey</td>
+<td>/ˈmʌŋki/</td>
+<td>猴子</td>
+<td>The monkey can jump high.</td>
+</tr>
+<tr>
+<td>动物园</td>
+<td>elephant</td>
+<td>/ˈelɪfənt/</td>
+<td>大象</td>
+<td>The elephant has big ears.</td>
+</tr>
+<tr>
+<td>动物园</td>
+<td>giraffe</td>
+<td>/dʒəˈrɑːf/</td>
+<td>长颈鹿</td>
+<td>The giraffe has a long neck.</td>
+</tr>
+<tr>
+<td>动物园</td>
+<td>lion</td>
+<td>/ˈlaɪən/</td>
+<td>狮子</td>
+<td>The lion has a golden mane.</td>
+</tr>
+<tr>
+<td>我的教室</td>
+<td>book</td>
+<td>/bʊk/</td>
+<td>书</td>
+<td>I read a book every day.</td>
+</tr>
+<tr>
+<td>我的教室</td>
+<td>pencil</td>
+<td>/ˈpensəl/</td>
+<td>铅笔</td>
+<td>I write with a pencil.</td>
+</tr>
+<tr>
+<td>我的教室</td>
+<td>ruler</td>
+<td>/ˈruːlər/</td>
+<td>尺子</td>
+<td>May I borrow your ruler?</td>
+</tr>
+<tr>
+<td>我的教室</td>
+<td>crayon</td>
+<td>/ˈkreɪən/</td>
+<td>蜡笔</td>
+<td>I draw a sun with a red crayon.</td>
+</tr>
+<tr>
+<td>我的教室</td>
+<td>schoolbag</td>
+<td>/ˈskuːlbæɡ/</td>
+<td>书包</td>
+<td>My schoolbag is light and blue.</td>
+</tr>
+<tr>
+<td>我的教室</td>
+<td>chair</td>
+<td>/tʃer/</td>
+<td>椅子</td>
+<td>Please sit on this chair.</td>
+</tr>
+<tr>
+<td>周末野餐</td>
+<td>apple</td>
+<td>/ˈæpəl/</td>
+<td>苹果</td>
+<td>I eat a red apple.</td>
+</tr>
+<tr>
+<td>周末野餐</td>
+<td>banana</td>
+<td>/bəˈnɑːnə/</td>
+<td>香蕉</td>
+<td>The banana is yellow and sweet.</td>
+</tr>
+<tr>
+<td>周末野餐</td>
+<td>cake</td>
+<td>/keɪk/</td>
+<td>蛋糕</td>
+<td>We share a strawberry cake.</td>
+</tr>
+<tr>
+<td>周末野餐</td>
+<td>milk</td>
+<td>/mɪlk/</td>
+<td>牛奶</td>
+<td>I drink warm milk in the morning.</td>
+</tr>
+<tr>
+<td>周末野餐</td>
+<td>bread</td>
+<td>/bred/</td>
+<td>面包</td>
+<td>This bread is soft and fresh.</td>
+</tr>
+<tr>
+<td>周末野餐</td>
+<td>juice</td>
+<td>/dʒuːs/</td>
+<td>果汁</td>
+<td>I like orange juice.</td>
+</tr>
+</tbody></table></div>
+<h3>6.2 内容规则</h3>
+<ul>
+<li>每个单元 6 词，主题统一、全部为具体名词，便于用 emoji 与简单场景建立意义联系。</li>
+<li>音标采用适合初学者阅读的简化写法；不标注重音变体。</li>
+<li>例句长度 4–9 词，以一般现在时为主；中文翻译与英文一一对应。</li>
+<li>干扰项来自同一单元，确保题目有区分度但不过难；拼写题只挖空一个元音字母，选项限定为 5 个元音中的 4 个。</li>
+</ul>
+<h2 id="sec-7">7. 业务规则与状态说明</h2>
+<h3>7.1 单词状态机</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>事件</th>
+<th>新状态</th>
+<th>其他变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>new</td>
+<td>答对</td>
+<td>mastered</td>
+<td>correct+1，+10 XP，加入今日单词，花园开花</td>
+</tr>
+<tr>
+<td>new</td>
+<td>答错</td>
+<td>review</td>
+<td>wrong+1，进入复习盒，花园变花苞</td>
+</tr>
+<tr>
+<td>mastered</td>
+<td>答对</td>
+<td>mastered</td>
+<td>correct+1，+10 XP，不重复计今日单词</td>
+</tr>
+<tr>
+<td>mastered</td>
+<td>答错</td>
+<td>review</td>
+<td>wrong+1，进入复习盒，花园由花变花苞</td>
+</tr>
+<tr>
+<td>review</td>
+<td>答对</td>
+<td>mastered</td>
+<td>correct+1，+10 XP，花园重新开花</td>
+</tr>
+<tr>
+<td>review</td>
+<td>答错</td>
+<td>review</td>
+<td>wrong+1，保持在复习盒</td>
+</tr>
+</tbody></table></div>
+<h3>7.2 解锁与完成</h3>
+<ul>
+<li>解锁条件：第一站始终解锁；后续站点检查“上一站已掌握数 ≥ 4”。</li>
+<li>单元完成：该单元 6 个词全部为 <code>mastered</code>；完成后按钮变为“复习本单元”，仍可反复进入完整 6 题。</li>
+<li>复习本单元不会减少已开的花；若复习时答错，对应词会回到花苞并进入复习盒。</li>
+</ul>
+<h3>7.3 会话结构</h3>
+<ul>
+<li>会话类型：<code>unit</code>（单元学习）或 <code>review</code>（复习盒）。</li>
+<li>会话阶段：<code>intro</code>（仅单元学习）→ <code>quiz</code> → <code>result</code>。</li>
+<li>保存内容：单元 ID / 标题 / 单词列表 / 初始已掌握集合 / 题目数组 / 当前题号 / 已作答题数组 / 步骤 / 暂停标记 / 开始时间 / 结算摘要。</li>
+<li>暂停与恢复：点击“先离开”或 Esc 设 <code>paused = true</code> 并返回首页；直接刷新时若 <code>paused = false</code> 则自动进入会话。</li>
+<li>完成：最后一道题点击“查看成果”后写入 <code>summary</code>（答对数、总题数、新开花数、获得 XP），并进入 <code>result</code>。离开结算页时清空会话。</li>
+</ul>
+<h3>7.4 边界与异常</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浏览器不支持语音合成</td>
+<td>题目生成时移除听音题型；手动发音给出温和提示</td>
+</tr>
+<tr>
+<td>存储被禁用或配额已满</td>
+<td>自动降级为内存保存；顶部显示“本次会话已保存”；首次提示用户直接打开文件</td>
+</tr>
+<tr>
+<td>跨天继续未完成会话</td>
+<td>保留会话原题；<code>daily.words</code> 按新日期清空，连续天数按最近达标日检查</td>
+</tr>
+<tr>
+<td>同一单词已掌握后又在复习中答错</td>
+<td>状态回退为 <code>review</code>，花园由花变花苞，已获得的 XP 不扣除</td>
+</tr>
+<tr>
+<td>重复答对今日已计过的词</td>
+<td>今日单词不重复增加；XP 照常 +10</td>
+</tr>
+<tr>
+<td>用户快速连点选项</td>
+<td>作答后按钮禁用，第二次点击不生效</td>
+</tr>
+<tr>
+<td>多标签页同时打开</td>
+<td>MVP 不处理跨标签实时同步，采用“后写入覆盖”；后续可监听 <code>storage</code> 事件</td>
+</tr>
+<tr>
+<td>用户清除站点数据</td>
+<td>进度清空；属于本地存储方案的已知限制，需在帮助中说明</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-8">8. 数据模型（本地存储）</h2>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;xp&quot;: 240,
+  &quot;words&quot;: {
+    &quot;tiger&quot;: { &quot;status&quot;: &quot;mastered&quot;, &quot;correct&quot;: 3, &quot;wrong&quot;: 0, &quot;lastSeen&quot;: 1798080000000 },
+    &quot;giraffe&quot;: { &quot;status&quot;: &quot;review&quot;, &quot;correct&quot;: 1, &quot;wrong&quot;: 1, &quot;lastSeen&quot;: 1798083600000 }
+  },
+  &quot;daily&quot;: { &quot;date&quot;: &quot;2026-12-24&quot;, &quot;words&quot;: [&quot;tiger&quot;, &quot;panda&quot;, &quot;monkey&quot;, &quot;elephant&quot;], &quot;goal&quot;: 10 },
+  &quot;streak&quot;: { &quot;count&quot;: 3, &quot;lastGoalDate&quot;: &quot;2026-12-23&quot; },
+  &quot;settings&quot;: { &quot;sound&quot;: true },
+  &quot;session&quot;: {
+    &quot;mode&quot;: &quot;unit&quot;,
+    &quot;unitId&quot;: &quot;zoo&quot;,
+    &quot;title&quot;: &quot;动物园大冒险&quot;,
+    &quot;words&quot;: [&quot;tiger&quot;, &quot;panda&quot;, &quot;monkey&quot;, &quot;elephant&quot;, &quot;giraffe&quot;, &quot;lion&quot;],
+    &quot;startMastered&quot;: [&quot;tiger&quot;, &quot;panda&quot;, &quot;monkey&quot;, &quot;elephant&quot;],
+    &quot;questions&quot;: [],
+    &quot;index&quot;: 2,
+    &quot;answers&quot;: [{ &quot;wordId&quot;: &quot;tiger&quot;, &quot;correct&quot;: true, &quot;chosen&quot;: &quot;tiger&quot;, &quot;xp&quot;: 10 }],
+    &quot;step&quot;: &quot;quiz&quot;,
+    &quot;paused&quot;: false,
+    &quot;startedAt&quot;: 1798085000000,
+    &quot;summary&quot;: null
+  },
+  &quot;meta&quot;: { &quot;createdAt&quot;: 1798000000000, &quot;savedAt&quot;: 1798085100000 }
+}
+</code></pre>
+<p><strong>说明</strong>：<code>questions</code> 在真实存储中包含每题的 <code>wordId / type / options / answer</code>（拼写题还包含 <code>mask</code>）；加载时会根据当前词表校验单词 ID 并合并默认值，避免旧数据字段缺失导致崩溃。</p>
+<h2 id="sec-9">9. 非功能需求</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>性能</td>
+<td>单文件加载，无网络依赖；首屏渲染在普通设备上 &lt; 1 秒；动画以 CSS transform / opacity 为主，不阻塞交互</td>
+</tr>
+<tr>
+<td>兼容性</td>
+<td>支持近两年版本的 Chrome、Edge、Safari、Firefox 及 iOS Safari / Android Chrome；不依赖构建工具</td>
+</tr>
+<tr>
+<td>隐私与安全</td>
+<td>无账号、无埋点、无外部请求、无用户生成内容；所有学习数据仅存于本机 <code>localStorage</code>；重置可一键清除</td>
+</tr>
+<tr>
+<td>可访问性</td>
+<td>语义化标签、键盘操作、可见焦点、对话框语义、颜色对比度满足 WCAG AA 目标；尊重减少动态偏好</td>
+</tr>
+<tr>
+<td>内容安全</td>
+<td>词汇与例句适合 8–12 岁；不包含暴力、恐怖、成人或商业推广内容</td>
+</tr>
+<tr>
+<td>可维护性</td>
+<td>词库、题型、规则集中在数据与少量函数中；单文件内保持分块清晰，便于后续拆分为工程</td>
+</tr>
+<tr>
+<td>可靠性</td>
+<td>任何存储或语音 API 异常都不能中断答题；核心流程在断网状态下完全可用</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-10">10. 验收标准（端到端）</h2>
+<ol>
+<li><strong>首次打开</strong>：页面直接进入首页，看到今日 4/10、3 天连续学习、第 1 站 4/6、第 2 站已解锁、第 3 站锁定；控制台无错误。</li>
+<li><strong>完整闯关</strong>：从首页开始“动物园大冒险”，听完 6 张单词卡后依次完成 4 类题型，6 题全对时显示“满分开花！”，答对 6/6、+60 XP、新开花数正确。</li>
+<li><strong>错题闭环</strong>：任意答错 1 题后，结算显示该词在“再认识一下”；进入复习盒可看到该词；复习答对后，花园对应位置重新开花、复习盒移除该词。</li>
+<li><strong>实时保存</strong>：答完第 1 题刷新，自动回到第 2 题；关闭浏览器后重新打开，首页数据保持上次结果。</li>
+<li><strong>暂停续玩</strong>：答题中点击“先离开”，回到首页按钮变为“继续闯关 · 第 N 题”；点击其他单元弹出冲突对话框，选择“继续上次”可回到原题。</li>
+<li><strong>锁定与解锁</strong>：点击第 3 站显示解释提示；完成第 2 站并掌握至少 4 词后，第 3 站可进入。</li>
+<li><strong>目标与连续天数</strong>：从初始状态再答对 6 个不同新词，使今日达到 10/10，连续天数 +1 并出现达成提示。</li>
+<li><strong>降级</strong>：禁用存储或语音 API 时，核心答题、结算、花园流程仍可完成，且无未捕获异常。</li>
+<li><strong>响应式</strong>：在 1280×800 与 390×844 下无横向溢出；移动端底部导航可切换三个主页面；闯关时底部导航隐藏。</li>
+<li><strong>重置</strong>：设置 → 重置演示进度 → 确认后回到初始演示状态；取消则不改变数据。</li>
+</ol>
+<h2 id="sec-11">11. 风险与应对</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浏览器语音合成音色不同或不可用</td>
+<td>听力题体验不稳定</td>
+<td>自动检测并替换题型；提供音标与手动重播；后续引入自有音频包</td>
+</tr>
+<tr>
+<td>本地存储被清理或浏览器限制</td>
+<td>进度丢失</td>
+<td>明确说明本地保存属性；提供手动保存提示与重置；后续可增加导出/云同步</td>
+</tr>
+<tr>
+<td>演示初始进度让用户误以为“已经学过”</td>
+<td>认知混淆</td>
+<td>在 README 与设置中说明“演示进度”；重置可恢复；正式版从空状态开始</td>
+</tr>
+<tr>
+<td>emoji 在不同系统外观差异</td>
+<td>视觉一致性下降</td>
+<td>用中性底色容器承托；后续替换为自有插画集</td>
+</tr>
+<tr>
+<td>关卡太短或重复游玩乏味</td>
+<td>留存下降</td>
+<td>通过花园、复习盒、后续更多单元与题型扩展；当前先验证核心循环</td>
+</tr>
+<tr>
+<td>8–12 岁跨度较大，低龄用户读长句困难</td>
+<td>理解门槛</td>
+<td>使用短句、图标与音频；用户测试中观察独立完成率</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-12">12. 成功指标与验证计划</h2>
+<p>以下为<strong>待验证的假设指标</strong>，不是已测得数据；建议在 5–8 名 8–12 岁初学者中做一次可用性测试后回填：</p>
+<ul>
+<li>≥ 80% 的孩子无需成人帮助即可完成一次 6 题闯关。</li>
+<li>单元平均用时 3–6 分钟；答题正确率处于 60%–85% 的“有挑战但不挫败”区间。</li>
+<li>刷新页面后，100% 的测试者能回到原题且不丢失已答内容。</li>
+<li>≥ 70% 的孩子能主动说出“花园里多了一朵花 / 我的单词变多了”等成长反馈。</li>
+<li>收集“是否愿意再玩一关”“哪个环节最好玩 / 最难懂”的定性反馈。</li>
+</ul>
+<h2 id="sec-13">13. 里程碑</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>交付物</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需求分析</td>
+<td>本 PRD</td>
+<td>已完成（评审稿）</td>
+</tr>
+<tr>
+<td>设计</td>
+<td>设计文档、设计原型</td>
+<td>已完成</td>
+</tr>
+<tr>
+<td>原型验证</td>
+<td>单文件高保真原型 + 浏览器流程验证</td>
+<td>已完成</td>
+</tr>
+<tr>
+<td>用户测试</td>
+<td>5–8 名儿童测试记录与问题清单</td>
+<td>待开展</td>
+</tr>
+<tr>
+<td>MVP 迭代</td>
+<td>根据测试修订规则、文案与题型；补充更多词汇单元</td>
+<td>待排期</td>
+</tr>
+<tr>
+<td>后续版本（P1）</td>
+<td>音频包、跟读、家长报告、云同步等</td>
+<td>待评估</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-14">14. 待确认问题</h2>
+<ol>
+<li>词汇是否需要与特定教材 / 课标词表对齐？当前 18 词为通用基础词。</li>
+<li>是否需要在正式版提供真人录音音频包？当前使用浏览器语音合成。</li>
+<li>是否接受“仅本地保存”的正式方案，还是需要账号与跨设备同步？</li>
+<li>家长端最希望看到哪些信息：学习时长、正确率、错词清单，还是仅看花园成果？</li>
+<li>是否计划将内容扩展到更多学科或更多语种？</li>
+</ol>
+</article>
+    <div class="doc-foot">
+      <span>芽芽岛 WordSprout · v1.0 原型评审稿 · 2026-12-24</span>
+      <a href="../index.html">回到可交互原型 →</a>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + '%';
+    var idx = 0;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i] && targets[i].getBoundingClientRect().top <= 120) idx = i;
+    }
+    for (var j = 0; j < links.length; j++) links[j].classList.toggle('active', j === idx);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3878 @@
+{
+  "generatedAt": "2026-12-25",
+  "sources": [
+    {
+      "id": "kylebing",
+      "name": "KyleBing/english-vocabulary",
+      "url": "https://github.com/KyleBing/english-vocabulary",
+      "license": "BSD-3-Clause",
+      "note": "词条、音标、释义、短语与例句来自该仓库的 full_line_jsonl/sentence/正序/四级.jsonl 与 雅思.jsonl；仓库声明 BSD-3-Clause，其 README 说明数据由 kajweb/dict fork 简化而来。"
+    },
+    {
+      "id": "ecdict",
+      "name": "skywind3000/ECDICT",
+      "url": "https://github.com/skywind3000/ECDICT",
+      "license": "MIT",
+      "note": "作为词库评估与后续补全的词典底座（音标、中文释义、考试标签与词频）；本切片未直接嵌入 ECDICT 词条数据。"
+    }
+  ],
+  "books": [
+    {
+      "id": "starter",
+      "level": "L1",
+      "levelLabel": "启蒙",
+      "category": "启蒙",
+      "title": "芽芽启蒙",
+      "subtitle": "18 个生活基础词，第一次玩就从这里开始。",
+      "description": "三个熟悉的小场景：动物园、我的教室、周末野餐。每关 6 个词，配 emoji 图示、音标、中文与短例句。",
+      "badge": "A1 入门",
+      "wordCount": 18,
+      "lessonCount": 3,
+      "chapterCount": 1,
+      "tts": true,
+      "source": {
+        "name": "芽芽岛自编词表",
+        "url": "",
+        "license": "项目自有",
+        "note": "词表与例句为芽芽岛原创内容。"
+      },
+      "chapters": [
+        {
+          "id": "starter-c1",
+          "title": "芽芽启蒙 · 第一章",
+          "subtitle": "三个小场景，学会 18 个生活词",
+          "reward": {
+            "points": 20,
+            "items": {
+              "daisy": 2,
+              "bunny": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "starter-c1-l1",
+              "title": "动物园大冒险",
+              "emoji": "🦁",
+              "words": [
+                {
+                  "id": "tiger",
+                  "word": "tiger",
+                  "ipa": "/ˈtaɪɡər/",
+                  "pos": "n.",
+                  "cn": "n. 老虎",
+                  "exampleEn": "The tiger is big and orange.",
+                  "exampleZh": "这只老虎又大又橙。",
+                  "emoji": "🐯",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "panda",
+                  "word": "panda",
+                  "ipa": "/ˈpændə/",
+                  "pos": "n.",
+                  "cn": "n. 熊猫",
+                  "exampleEn": "The panda likes bamboo.",
+                  "exampleZh": "熊猫喜欢竹子。",
+                  "emoji": "🐼",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "monkey",
+                  "word": "monkey",
+                  "ipa": "/ˈmʌŋki/",
+                  "pos": "n.",
+                  "cn": "n. 猴子",
+                  "exampleEn": "The monkey can jump high.",
+                  "exampleZh": "猴子能跳得很高。",
+                  "emoji": "🐵",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "elephant",
+                  "word": "elephant",
+                  "ipa": "/ˈelɪfənt/",
+                  "pos": "n.",
+                  "cn": "n. 大象",
+                  "exampleEn": "The elephant has big ears.",
+                  "exampleZh": "大象有一对大耳朵。",
+                  "emoji": "🐘",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "giraffe",
+                  "word": "giraffe",
+                  "ipa": "/dʒəˈrɑːf/",
+                  "pos": "n.",
+                  "cn": "n. 长颈鹿",
+                  "exampleEn": "The giraffe has a long neck.",
+                  "exampleZh": "长颈鹿有长长的脖子。",
+                  "emoji": "🦒",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "lion",
+                  "word": "lion",
+                  "ipa": "/ˈlaɪən/",
+                  "pos": "n.",
+                  "cn": "n. 狮子",
+                  "exampleEn": "The lion has a golden mane.",
+                  "exampleZh": "狮子有一圈金色的鬃毛。",
+                  "emoji": "🦁",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            },
+            {
+              "id": "starter-c1-l2",
+              "title": "我的教室",
+              "emoji": "✏️",
+              "words": [
+                {
+                  "id": "book",
+                  "word": "book",
+                  "ipa": "/bʊk/",
+                  "pos": "n.",
+                  "cn": "n. 书",
+                  "exampleEn": "I read a book every day.",
+                  "exampleZh": "我每天都读书。",
+                  "emoji": "📚",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "pencil",
+                  "word": "pencil",
+                  "ipa": "/ˈpensəl/",
+                  "pos": "n.",
+                  "cn": "n. 铅笔",
+                  "exampleEn": "I write with a pencil.",
+                  "exampleZh": "我用铅笔写字。",
+                  "emoji": "✏️",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "ruler",
+                  "word": "ruler",
+                  "ipa": "/ˈruːlər/",
+                  "pos": "n.",
+                  "cn": "n. 尺子",
+                  "exampleEn": "May I borrow your ruler?",
+                  "exampleZh": "我可以借你的尺子吗？",
+                  "emoji": "📏",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "crayon",
+                  "word": "crayon",
+                  "ipa": "/ˈkreɪən/",
+                  "pos": "n.",
+                  "cn": "n. 蜡笔",
+                  "exampleEn": "I draw a sun with a red crayon.",
+                  "exampleZh": "我用红蜡笔画了一个太阳。",
+                  "emoji": "🖍️",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "schoolbag",
+                  "word": "schoolbag",
+                  "ipa": "/ˈskuːlbæɡ/",
+                  "pos": "n.",
+                  "cn": "n. 书包",
+                  "exampleEn": "My schoolbag is light and blue.",
+                  "exampleZh": "我的书包又轻又蓝。",
+                  "emoji": "🎒",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "chair",
+                  "word": "chair",
+                  "ipa": "/tʃer/",
+                  "pos": "n.",
+                  "cn": "n. 椅子",
+                  "exampleEn": "Please sit on this chair.",
+                  "exampleZh": "请坐在这把椅子上。",
+                  "emoji": "🪑",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            },
+            {
+              "id": "starter-c1-l3",
+              "title": "周末野餐",
+              "emoji": "🧺",
+              "words": [
+                {
+                  "id": "apple",
+                  "word": "apple",
+                  "ipa": "/ˈæpəl/",
+                  "pos": "n.",
+                  "cn": "n. 苹果",
+                  "exampleEn": "I eat a red apple.",
+                  "exampleZh": "我吃一个红苹果。",
+                  "emoji": "🍎",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "banana",
+                  "word": "banana",
+                  "ipa": "/bəˈnɑːnə/",
+                  "pos": "n.",
+                  "cn": "n. 香蕉",
+                  "exampleEn": "The banana is yellow and sweet.",
+                  "exampleZh": "香蕉又黄又甜。",
+                  "emoji": "🍌",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "cake",
+                  "word": "cake",
+                  "ipa": "/keɪk/",
+                  "pos": "n.",
+                  "cn": "n. 蛋糕",
+                  "exampleEn": "We share a strawberry cake.",
+                  "exampleZh": "我们分享一个草莓蛋糕。",
+                  "emoji": "🍰",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "milk",
+                  "word": "milk",
+                  "ipa": "/mɪlk/",
+                  "pos": "n.",
+                  "cn": "n. 牛奶",
+                  "exampleEn": "I drink warm milk in the morning.",
+                  "exampleZh": "我早上喝温牛奶。",
+                  "emoji": "🥛",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "bread",
+                  "word": "bread",
+                  "ipa": "/bred/",
+                  "pos": "n.",
+                  "cn": "n. 面包",
+                  "exampleEn": "This bread is soft and fresh.",
+                  "exampleZh": "这个面包又软又新鲜。",
+                  "emoji": "🍞",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "juice",
+                  "word": "juice",
+                  "ipa": "/dʒuːs/",
+                  "pos": "n.",
+                  "cn": "n. 果汁",
+                  "exampleEn": "I like orange juice.",
+                  "exampleZh": "我喜欢橙汁。",
+                  "emoji": "🧃",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus",
+      "level": "L2",
+      "levelLabel": "进阶",
+      "category": "校园",
+      "title": "校园生活体验",
+      "subtitle": "54 个校园与自然高频词，适合完成启蒙后的下一步。",
+      "description": "三个主题章节：校园日常、自然与城市、兴趣与未来。每关 6 个词，练语境、搭配、拼写、听力与句子理解。",
+      "badge": "A2 进阶",
+      "wordCount": 54,
+      "lessonCount": 9,
+      "chapterCount": 3,
+      "tts": true,
+      "source": {
+        "name": "芽芽岛自编词表",
+        "url": "",
+        "license": "项目自有",
+        "note": "词表、音标、例句与短语为芽芽岛原创内容，面向 8–12 岁学习者。"
+      },
+      "chapters": [
+        {
+          "id": "campus-c1",
+          "title": "校园生活 · 第一章",
+          "subtitle": "校园、日常与性格，18 个熟悉的词",
+          "reward": {
+            "points": 20,
+            "items": {
+              "feed": 2,
+              "grape": 2,
+              "lamb": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "campus-c1-l1",
+              "title": "校园生活",
+              "emoji": "🏫",
+              "words": [
+                {
+                  "id": "subject",
+                  "word": "subject",
+                  "ipa": "/ˈsʌbdʒɪkt/",
+                  "pos": "n.",
+                  "cn": "n. 学科；科目",
+                  "exampleEn": "Maths is my favourite subject.",
+                  "exampleZh": "数学是我最喜欢的学科。",
+                  "emoji": "📘",
+                  "phrase": "favourite subject",
+                  "phraseZh": "最喜欢的学科"
+                },
+                {
+                  "id": "classroom",
+                  "word": "classroom",
+                  "ipa": "/ˈklɑːsruːm/",
+                  "pos": "n.",
+                  "cn": "n. 教室",
+                  "exampleEn": "Our classroom is bright and clean.",
+                  "exampleZh": "我们的教室明亮又干净。",
+                  "emoji": "🏫",
+                  "phrase": "in the classroom",
+                  "phraseZh": "在教室里"
+                },
+                {
+                  "id": "library",
+                  "word": "library",
+                  "ipa": "/ˈlaɪbrəri/",
+                  "pos": "n.",
+                  "cn": "n. 图书馆",
+                  "exampleEn": "I borrow books from the library every week.",
+                  "exampleZh": "我每周都从图书馆借书。",
+                  "emoji": "📚",
+                  "phrase": "school library",
+                  "phraseZh": "学校图书馆"
+                },
+                {
+                  "id": "playground",
+                  "word": "playground",
+                  "ipa": "/ˈpleɪɡraʊnd/",
+                  "pos": "n.",
+                  "cn": "n. 操场；游乐场",
+                  "exampleEn": "We play football on the playground after class.",
+                  "exampleZh": "下课后我们在操场上踢足球。",
+                  "emoji": "⚽",
+                  "phrase": "on the playground",
+                  "phraseZh": "在操场上"
+                },
+                {
+                  "id": "homework",
+                  "word": "homework",
+                  "ipa": "/ˈhəʊmwɜːk/",
+                  "pos": "n.",
+                  "cn": "n. 家庭作业",
+                  "exampleEn": "I finish my homework before dinner.",
+                  "exampleZh": "我在晚饭前完成作业。",
+                  "emoji": "📝",
+                  "phrase": "do homework",
+                  "phraseZh": "做作业"
+                },
+                {
+                  "id": "lesson",
+                  "word": "lesson",
+                  "ipa": "/ˈlesn/",
+                  "pos": "n.",
+                  "cn": "n. 课；一节课",
+                  "exampleEn": "The English lesson starts at nine.",
+                  "exampleZh": "英语课九点开始。",
+                  "emoji": "🔔",
+                  "phrase": "have a lesson",
+                  "phraseZh": "上课"
+                }
+              ]
+            },
+            {
+              "id": "campus-c1-l2",
+              "title": "日常活动",
+              "emoji": "🎒",
+              "words": [
+                {
+                  "id": "brush",
+                  "word": "brush",
+                  "ipa": "/brʌʃ/",
+                  "pos": "v.",
+                  "cn": "v. 刷；梳理",
+                  "exampleEn": "Please brush your teeth before bed.",
+                  "exampleZh": "睡前请刷牙。",
+                  "emoji": "🪥",
+                  "phrase": "brush teeth",
+                  "phraseZh": "刷牙"
+                },
+                {
+                  "id": "arrive",
+                  "word": "arrive",
+                  "ipa": "/əˈraɪv/",
+                  "pos": "v.",
+                  "cn": "v. 到达；抵达",
+                  "exampleEn": "We arrive at school at eight every morning.",
+                  "exampleZh": "我们每天早上八点到校。",
+                  "emoji": "🚪",
+                  "phrase": "arrive at",
+                  "phraseZh": "到达（某地）"
+                },
+                {
+                  "id": "choose",
+                  "word": "choose",
+                  "ipa": "/tʃuːz/",
+                  "pos": "v.",
+                  "cn": "v. 选择；挑选",
+                  "exampleEn": "You can choose one book for the holiday.",
+                  "exampleZh": "你可以为假期选一本书。",
+                  "emoji": "✅",
+                  "phrase": "choose a book",
+                  "phraseZh": "选一本书"
+                },
+                {
+                  "id": "practice",
+                  "word": "practice",
+                  "ipa": "/ˈpræktɪs/",
+                  "pos": "v.",
+                  "cn": "v. 练习；训练",
+                  "exampleEn": "She likes to practice speaking English.",
+                  "exampleZh": "她喜欢练习说英语。",
+                  "emoji": "🎹",
+                  "phrase": "practice the piano",
+                  "phraseZh": "练钢琴"
+                },
+                {
+                  "id": "prepare",
+                  "word": "prepare",
+                  "ipa": "/prɪˈpeə(r)/",
+                  "pos": "v.",
+                  "cn": "v. 准备；预备",
+                  "exampleEn": "We prepare some fruit for the picnic.",
+                  "exampleZh": "我们为野餐准备了一些水果。",
+                  "emoji": "🧺",
+                  "phrase": "prepare for",
+                  "phraseZh": "为……做准备"
+                },
+                {
+                  "id": "return",
+                  "word": "return",
+                  "ipa": "/rɪˈtɜːn/",
+                  "pos": "v.",
+                  "cn": "v. 返回；回到",
+                  "exampleEn": "The children return home after school.",
+                  "exampleZh": "孩子们放学后回家。",
+                  "emoji": "🏠",
+                  "phrase": "return home",
+                  "phraseZh": "回家"
+                }
+              ]
+            },
+            {
+              "id": "campus-c1-l3",
+              "title": "情绪与性格",
+              "emoji": "🌈",
+              "words": [
+                {
+                  "id": "brave",
+                  "word": "brave",
+                  "ipa": "/breɪv/",
+                  "pos": "adj.",
+                  "cn": "adj. 勇敢的；无畏的",
+                  "exampleEn": "She is brave enough to speak on stage.",
+                  "exampleZh": "她足够勇敢，能在台上发言。",
+                  "emoji": "🦁",
+                  "phrase": "be brave",
+                  "phraseZh": "勇敢一点"
+                },
+                {
+                  "id": "careful",
+                  "word": "careful",
+                  "ipa": "/ˈkeəfl/",
+                  "pos": "adj.",
+                  "cn": "adj. 小心的；仔细的",
+                  "exampleEn": "Be careful when you cross the road.",
+                  "exampleZh": "过马路时要小心。",
+                  "emoji": "⚠️",
+                  "phrase": "be careful",
+                  "phraseZh": "小心；当心"
+                },
+                {
+                  "id": "curious",
+                  "word": "curious",
+                  "ipa": "/ˈkjʊəriəs/",
+                  "pos": "adj.",
+                  "cn": "adj. 好奇的；求知欲强的",
+                  "exampleEn": "The curious boy asks many questions.",
+                  "exampleZh": "那个好奇的男孩问了很多问题。",
+                  "emoji": "🔍",
+                  "phrase": "be curious about",
+                  "phraseZh": "对……好奇"
+                },
+                {
+                  "id": "friendly",
+                  "word": "friendly",
+                  "ipa": "/ˈfrendli/",
+                  "pos": "adj.",
+                  "cn": "adj. 友好的；亲切的",
+                  "exampleEn": "Our new classmate is friendly to everyone.",
+                  "exampleZh": "我们的新同学对每个人都很友好。",
+                  "emoji": "🤝",
+                  "phrase": "be friendly to",
+                  "phraseZh": "对……友好"
+                },
+                {
+                  "id": "patient",
+                  "word": "patient",
+                  "ipa": "/ˈpeɪʃnt/",
+                  "pos": "adj.",
+                  "cn": "adj. 有耐心的",
+                  "exampleEn": "My teacher is patient with all of us.",
+                  "exampleZh": "我的老师对我们都很有耐心。",
+                  "emoji": "🧘",
+                  "phrase": "be patient with",
+                  "phraseZh": "对……有耐心"
+                },
+                {
+                  "id": "proud",
+                  "word": "proud",
+                  "ipa": "/praʊd/",
+                  "pos": "adj.",
+                  "cn": "adj. 自豪的；骄傲的",
+                  "exampleEn": "I am proud of my little garden.",
+                  "exampleZh": "我为我的小花园感到骄傲。",
+                  "emoji": "🏅",
+                  "phrase": "be proud of",
+                  "phraseZh": "为……感到骄傲"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "campus-c2",
+          "title": "自然与城市 · 第二章",
+          "subtitle": "从城市到自然，学会描述身边的世界",
+          "reward": {
+            "points": 20,
+            "items": {
+              "berry_bush": 2,
+              "fawn": 1,
+              "kelp": 2
+            }
+          },
+          "lessons": [
+            {
+              "id": "campus-c2-l1",
+              "title": "城市地点",
+              "emoji": "🏙️",
+              "words": [
+                {
+                  "id": "museum",
+                  "word": "museum",
+                  "ipa": "/mjuˈziːəm/",
+                  "pos": "n.",
+                  "cn": "n. 博物馆",
+                  "exampleEn": "We visited a science museum last Saturday.",
+                  "exampleZh": "上周六我们参观了科学博物馆。",
+                  "emoji": "🏛️",
+                  "phrase": "science museum",
+                  "phraseZh": "科学博物馆"
+                },
+                {
+                  "id": "hospital",
+                  "word": "hospital",
+                  "ipa": "/ˈhɒspɪtl/",
+                  "pos": "n.",
+                  "cn": "n. 医院",
+                  "exampleEn": "Her mother works at a children's hospital.",
+                  "exampleZh": "她的妈妈在一家儿童医院工作。",
+                  "emoji": "🏥",
+                  "phrase": "go to hospital",
+                  "phraseZh": "去医院"
+                },
+                {
+                  "id": "station",
+                  "word": "station",
+                  "ipa": "/ˈsteɪʃn/",
+                  "pos": "n.",
+                  "cn": "n. 车站",
+                  "exampleEn": "The train station is near our school.",
+                  "exampleZh": "火车站在我们学校附近。",
+                  "emoji": "🚉",
+                  "phrase": "train station",
+                  "phraseZh": "火车站"
+                },
+                {
+                  "id": "market",
+                  "word": "market",
+                  "ipa": "/ˈmɑːkɪt/",
+                  "pos": "n.",
+                  "cn": "n. 市场；集市",
+                  "exampleEn": "We buy fresh fruit at the market.",
+                  "exampleZh": "我们在市场买新鲜水果。",
+                  "emoji": "🧺",
+                  "phrase": "at the market",
+                  "phraseZh": "在市场上"
+                },
+                {
+                  "id": "bridge",
+                  "word": "bridge",
+                  "ipa": "/brɪdʒ/",
+                  "pos": "n.",
+                  "cn": "n. 桥；桥梁",
+                  "exampleEn": "There is a small bridge over the river.",
+                  "exampleZh": "河上有一座小桥。",
+                  "emoji": "🌉",
+                  "phrase": "cross a bridge",
+                  "phraseZh": "过桥"
+                },
+                {
+                  "id": "village",
+                  "word": "village",
+                  "ipa": "/ˈvɪlɪdʒ/",
+                  "pos": "n.",
+                  "cn": "n. 村庄；乡村",
+                  "exampleEn": "My grandparents live in a quiet village.",
+                  "exampleZh": "我的祖父母住在一个安静的村庄里。",
+                  "emoji": "🏡",
+                  "phrase": "in the village",
+                  "phraseZh": "在村庄里"
+                }
+              ]
+            },
+            {
+              "id": "campus-c2-l2",
+              "title": "自然元素",
+              "emoji": "🏞️",
+              "words": [
+                {
+                  "id": "forest",
+                  "word": "forest",
+                  "ipa": "/ˈfɒrɪst/",
+                  "pos": "n.",
+                  "cn": "n. 森林",
+                  "exampleEn": "Many birds live in the forest.",
+                  "exampleZh": "许多鸟生活在森林里。",
+                  "emoji": "🌲",
+                  "phrase": "in the forest",
+                  "phraseZh": "在森林里"
+                },
+                {
+                  "id": "mountain",
+                  "word": "mountain",
+                  "ipa": "/ˈmaʊntən/",
+                  "pos": "n.",
+                  "cn": "n. 山；高山",
+                  "exampleEn": "We climbed a tall mountain on Sunday.",
+                  "exampleZh": "我们周日爬了一座高山。",
+                  "emoji": "⛰️",
+                  "phrase": "climb a mountain",
+                  "phraseZh": "爬山"
+                },
+                {
+                  "id": "river",
+                  "word": "river",
+                  "ipa": "/ˈrɪvə(r)/",
+                  "pos": "n.",
+                  "cn": "n. 河流",
+                  "exampleEn": "Fish swim happily in the river.",
+                  "exampleZh": "鱼儿在河里快乐地游。",
+                  "emoji": "🏞️",
+                  "phrase": "along the river",
+                  "phraseZh": "沿着河边"
+                },
+                {
+                  "id": "island",
+                  "word": "island",
+                  "ipa": "/ˈaɪlənd/",
+                  "pos": "n.",
+                  "cn": "n. 岛；岛屿",
+                  "exampleEn": "There are green trees on the island.",
+                  "exampleZh": "岛上长着绿树。",
+                  "emoji": "🏝️",
+                  "phrase": "on an island",
+                  "phraseZh": "在岛上"
+                },
+                {
+                  "id": "desert",
+                  "word": "desert",
+                  "ipa": "/ˈdezət/",
+                  "pos": "n.",
+                  "cn": "n. 沙漠",
+                  "exampleEn": "The desert is hot and dry during the day.",
+                  "exampleZh": "白天的沙漠又热又干。",
+                  "emoji": "🏜️",
+                  "phrase": "in the desert",
+                  "phraseZh": "在沙漠里"
+                },
+                {
+                  "id": "weather",
+                  "word": "weather",
+                  "ipa": "/ˈweðə(r)/",
+                  "pos": "n.",
+                  "cn": "n. 天气",
+                  "exampleEn": "The weather is cool and sunny today.",
+                  "exampleZh": "今天天气凉爽又晴朗。",
+                  "emoji": "🌤️",
+                  "phrase": "sunny weather",
+                  "phraseZh": "晴朗的天气"
+                }
+              ]
+            },
+            {
+              "id": "campus-c2-l3",
+              "title": "环保行动",
+              "emoji": "♻️",
+              "words": [
+                {
+                  "id": "protect",
+                  "word": "protect",
+                  "ipa": "/prəˈtekt/",
+                  "pos": "v.",
+                  "cn": "v. 保护；防护",
+                  "exampleEn": "We should protect the birds and their homes.",
+                  "exampleZh": "我们应该保护鸟类和它们的家。",
+                  "emoji": "🛡️",
+                  "phrase": "protect the earth",
+                  "phraseZh": "保护地球"
+                },
+                {
+                  "id": "recycle",
+                  "word": "recycle",
+                  "ipa": "/ˌriːˈsaɪkl/",
+                  "pos": "v.",
+                  "cn": "v. 回收利用；再利用",
+                  "exampleEn": "We recycle old paper at school.",
+                  "exampleZh": "我们在学校回收旧纸。",
+                  "emoji": "♻️",
+                  "phrase": "recycle paper",
+                  "phraseZh": "回收纸张"
+                },
+                {
+                  "id": "save",
+                  "word": "save",
+                  "ipa": "/seɪv/",
+                  "pos": "v.",
+                  "cn": "v. 节约；挽救",
+                  "exampleEn": "Please save water when you wash your hands.",
+                  "exampleZh": "洗手时请节约用水。",
+                  "emoji": "💧",
+                  "phrase": "save water",
+                  "phraseZh": "节约用水"
+                },
+                {
+                  "id": "environment",
+                  "word": "environment",
+                  "ipa": "/ɪnˈvaɪrənmənt/",
+                  "pos": "n.",
+                  "cn": "n. 环境；自然环境",
+                  "exampleEn": "Everyone can help the environment.",
+                  "exampleZh": "每个人都可以帮助环境。",
+                  "emoji": "🌍",
+                  "phrase": "protect the environment",
+                  "phraseZh": "保护环境"
+                },
+                {
+                  "id": "energy",
+                  "word": "energy",
+                  "ipa": "/ˈenədʒi/",
+                  "pos": "n.",
+                  "cn": "n. 能量；能源",
+                  "exampleEn": "Walking to school can save energy.",
+                  "exampleZh": "步行上学可以节约能源。",
+                  "emoji": "⚡",
+                  "phrase": "save energy",
+                  "phraseZh": "节约能源"
+                },
+                {
+                  "id": "pollute",
+                  "word": "pollute",
+                  "ipa": "/pəˈluːt/",
+                  "pos": "v.",
+                  "cn": "v. 污染；弄脏",
+                  "exampleEn": "Factories should not pollute the river.",
+                  "exampleZh": "工厂不应该污染河流。",
+                  "emoji": "🚯",
+                  "phrase": "pollute the air",
+                  "phraseZh": "污染空气"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "campus-c3",
+          "title": "兴趣与未来 · 第三章",
+          "subtitle": "爱好、职业与科技，聊聊长大后的梦想",
+          "reward": {
+            "points": 20,
+            "items": {
+              "coral": 2,
+              "turtle": 1,
+              "feed": 2
+            }
+          },
+          "lessons": [
+            {
+              "id": "campus-c3-l1",
+              "title": "运动与爱好",
+              "emoji": "⚽",
+              "words": [
+                {
+                  "id": "cycling",
+                  "word": "cycling",
+                  "ipa": "/ˈsaɪklɪŋ/",
+                  "pos": "n.",
+                  "cn": "n. 骑自行车运动",
+                  "exampleEn": "Cycling in the park is great fun.",
+                  "exampleZh": "在公园骑车很有趣。",
+                  "emoji": "🚲",
+                  "phrase": "go cycling",
+                  "phraseZh": "去骑车"
+                },
+                {
+                  "id": "swimming",
+                  "word": "swimming",
+                  "ipa": "/ˈswɪmɪŋ/",
+                  "pos": "n.",
+                  "cn": "n. 游泳",
+                  "exampleEn": "I go swimming with my sister every Saturday.",
+                  "exampleZh": "我每周六和姐姐去游泳。",
+                  "emoji": "🏊",
+                  "phrase": "go swimming",
+                  "phraseZh": "去游泳"
+                },
+                {
+                  "id": "painting",
+                  "word": "painting",
+                  "ipa": "/ˈpeɪntɪŋ/",
+                  "pos": "n.",
+                  "cn": "n. 绘画；油画",
+                  "exampleEn": "Painting makes me feel calm and happy.",
+                  "exampleZh": "画画让我感到平静又开心。",
+                  "emoji": "🎨",
+                  "phrase": "enjoy painting",
+                  "phraseZh": "喜欢画画"
+                },
+                {
+                  "id": "photography",
+                  "word": "photography",
+                  "ipa": "/fəˈtɒɡrəfi/",
+                  "pos": "n.",
+                  "cn": "n. 摄影",
+                  "exampleEn": "She joined the photography club at school.",
+                  "exampleZh": "她加入了学校的摄影社团。",
+                  "emoji": "📷",
+                  "phrase": "photography club",
+                  "phraseZh": "摄影社团"
+                },
+                {
+                  "id": "hiking",
+                  "word": "hiking",
+                  "ipa": "/ˈhaɪkɪŋ/",
+                  "pos": "n.",
+                  "cn": "n. 徒步；远足",
+                  "exampleEn": "Our family goes hiking in autumn.",
+                  "exampleZh": "我们一家秋天去徒步。",
+                  "emoji": "🥾",
+                  "phrase": "go hiking",
+                  "phraseZh": "去徒步"
+                },
+                {
+                  "id": "cooking",
+                  "word": "cooking",
+                  "ipa": "/ˈkʊkɪŋ/",
+                  "pos": "n.",
+                  "cn": "n. 烹饪；做饭",
+                  "exampleEn": "Cooking together is a lovely weekend activity.",
+                  "exampleZh": "一起做饭是美好的周末活动。",
+                  "emoji": "🍳",
+                  "phrase": "cooking class",
+                  "phraseZh": "烹饪课"
+                }
+              ]
+            },
+            {
+              "id": "campus-c3-l2",
+              "title": "职业梦想",
+              "emoji": "🚀",
+              "words": [
+                {
+                  "id": "engineer",
+                  "word": "engineer",
+                  "ipa": "/ˌendʒɪˈnɪə(r)/",
+                  "pos": "n.",
+                  "cn": "n. 工程师",
+                  "exampleEn": "My aunt is an engineer who builds bridges.",
+                  "exampleZh": "我的姑姑是一位建造桥梁的工程师。",
+                  "emoji": "👷",
+                  "phrase": "a software engineer",
+                  "phraseZh": "软件工程师"
+                },
+                {
+                  "id": "scientist",
+                  "word": "scientist",
+                  "ipa": "/ˈsaɪəntɪst/",
+                  "pos": "n.",
+                  "cn": "n. 科学家",
+                  "exampleEn": "The scientist studies plants in the forest.",
+                  "exampleZh": "这位科学家研究森林里的植物。",
+                  "emoji": "🔬",
+                  "phrase": "a young scientist",
+                  "phraseZh": "年轻的科学家"
+                },
+                {
+                  "id": "artist",
+                  "word": "artist",
+                  "ipa": "/ˈɑːtɪst/",
+                  "pos": "n.",
+                  "cn": "n. 艺术家；画家",
+                  "exampleEn": "The artist draws a big picture on the wall.",
+                  "exampleZh": "这位艺术家在墙上画了一幅大画。",
+                  "emoji": "🧑‍🎨",
+                  "phrase": "a famous artist",
+                  "phraseZh": "著名的艺术家"
+                },
+                {
+                  "id": "doctor",
+                  "word": "doctor",
+                  "ipa": "/ˈdɒktə(r)/",
+                  "pos": "n.",
+                  "cn": "n. 医生",
+                  "exampleEn": "The doctor listens to my heartbeat.",
+                  "exampleZh": "医生听我的心跳。",
+                  "emoji": "🩺",
+                  "phrase": "see a doctor",
+                  "phraseZh": "看医生"
+                },
+                {
+                  "id": "pilot",
+                  "word": "pilot",
+                  "ipa": "/ˈpaɪlət/",
+                  "pos": "n.",
+                  "cn": "n. 飞行员",
+                  "exampleEn": "The pilot flies the plane over the clouds.",
+                  "exampleZh": "飞行员驾驶飞机飞过云层。",
+                  "emoji": "✈️",
+                  "phrase": "a brave pilot",
+                  "phraseZh": "勇敢的飞行员"
+                },
+                {
+                  "id": "reporter",
+                  "word": "reporter",
+                  "ipa": "/rɪˈpɔːtə(r)/",
+                  "pos": "n.",
+                  "cn": "n. 记者",
+                  "exampleEn": "The reporter asks children about their dreams.",
+                  "exampleZh": "记者问孩子们他们的梦想。",
+                  "emoji": "🎤",
+                  "phrase": "a school reporter",
+                  "phraseZh": "校园记者"
+                }
+              ]
+            },
+            {
+              "id": "campus-c3-l3",
+              "title": "科技与交流",
+              "emoji": "🤖",
+              "words": [
+                {
+                  "id": "robot",
+                  "word": "robot",
+                  "ipa": "/ˈrəʊbɒt/",
+                  "pos": "n.",
+                  "cn": "n. 机器人",
+                  "exampleEn": "Our robot can clean the classroom floor.",
+                  "exampleZh": "我们的机器人能打扫教室地板。",
+                  "emoji": "🤖",
+                  "phrase": "a helpful robot",
+                  "phraseZh": "有用的机器人"
+                },
+                {
+                  "id": "internet",
+                  "word": "internet",
+                  "ipa": "/ˈɪntənet/",
+                  "pos": "n.",
+                  "cn": "n. 互联网；因特网",
+                  "exampleEn": "We use the internet to find pictures of animals.",
+                  "exampleZh": "我们用互联网查找动物图片。",
+                  "emoji": "🌐",
+                  "phrase": "on the internet",
+                  "phraseZh": "在网上"
+                },
+                {
+                  "id": "message",
+                  "word": "message",
+                  "ipa": "/ˈmesɪdʒ/",
+                  "pos": "n.",
+                  "cn": "n. 消息；信息",
+                  "exampleEn": "I sent a message to my friend this morning.",
+                  "exampleZh": "今天早上我给朋友发了一条消息。",
+                  "emoji": "💬",
+                  "phrase": "send a message",
+                  "phraseZh": "发消息"
+                },
+                {
+                  "id": "screen",
+                  "word": "screen",
+                  "ipa": "/skriːn/",
+                  "pos": "n.",
+                  "cn": "n. 屏幕；荧屏",
+                  "exampleEn": "Don't look at the screen for too long.",
+                  "exampleZh": "不要盯着屏幕看太久。",
+                  "emoji": "📱",
+                  "phrase": "look at the screen",
+                  "phraseZh": "看屏幕"
+                },
+                {
+                  "id": "digital",
+                  "word": "digital",
+                  "ipa": "/ˈdɪdʒɪtl/",
+                  "pos": "adj.",
+                  "cn": "adj. 数字的；数码的",
+                  "exampleEn": "A digital camera stores photos inside.",
+                  "exampleZh": "数码相机把照片储存在里面。",
+                  "emoji": "💾",
+                  "phrase": "digital camera",
+                  "phraseZh": "数码相机"
+                },
+                {
+                  "id": "invention",
+                  "word": "invention",
+                  "ipa": "/ɪnˈvenʃn/",
+                  "pos": "n.",
+                  "cn": "n. 发明；创造",
+                  "exampleEn": "The bicycle is a wonderful invention.",
+                  "exampleZh": "自行车是一项奇妙的发明。",
+                  "emoji": "💡",
+                  "phrase": "a great invention",
+                  "phraseZh": "一项伟大的发明"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cet4",
+      "level": "L2",
+      "levelLabel": "考试",
+      "category": "考试",
+      "title": "CET-4 体验词书",
+      "subtitle": "108 个高频词，6 章 × 3 关，分阶段练习语境、搭配、拼写与句子理解。",
+      "description": "从开源四级词库分两批抽样 108 个常用词，按 6 章 × 3 关组织。新增语境填空、搭配选择与句子理解；体验词书不代表完整四级考纲。",
+      "badge": "体验 · 108 词",
+      "wordCount": 108,
+      "lessonCount": 18,
+      "chapterCount": 6,
+      "tts": true,
+      "source": {
+        "name": "KyleBing/english-vocabulary · 四级",
+        "url": "https://github.com/KyleBing/english-vocabulary",
+        "license": "BSD-3-Clause",
+        "version": "master @ 2026-12-25",
+        "note": "来源数据为 full_line_jsonl/sentence/正序/四级.jsonl；已抽样并清理。"
+      },
+      "chapters": [
+        {
+          "id": "cet4-c1",
+          "title": "第一章 · 学习与成长",
+          "subtitle": "从“能做”到“会做”，先认识动词与名词",
+          "reward": {
+            "points": 20,
+            "items": {
+              "tulip": 2,
+              "cat": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "cet4-c1-l1",
+              "title": "小试身手",
+              "words": [
+                {
+                  "id": "abandon",
+                  "word": "abandon",
+                  "ipa": "/əˈbændən/",
+                  "pos": "vt",
+                  "cn": "vt. 离弃，丢弃；遗弃，抛弃；放弃",
+                  "exampleEn": "We should not abandon our plan too early.",
+                  "exampleZh": "我们不应该太早放弃计划。",
+                  "phrase": "with abandon",
+                  "phraseZh": "恣意地，放纵地"
+                },
+                {
+                  "id": "ability",
+                  "word": "ability",
+                  "ipa": "/əˈbɪləti/",
+                  "pos": "n",
+                  "cn": "n. 能力， 本领； 才能， 才智",
+                  "exampleEn": "The test measures your mathematical ability.",
+                  "exampleZh": "这种测试考查的是数学能力。",
+                  "phrase": "innovation ability",
+                  "phraseZh": "创新能力"
+                },
+                {
+                  "id": "absorb",
+                  "word": "absorb",
+                  "ipa": "/əbˈsɔːb; əbˈzɔːb/",
+                  "pos": "vt",
+                  "cn": "vt. 吸收； 吸引…的注意， 使全神贯注； 把…并入， 同化",
+                  "exampleEn": "Plants absorb nutrients from the soil.",
+                  "exampleZh": "植物从土壤中吸收养分。",
+                  "phrase": "absorb in",
+                  "phraseZh": "集中精力做某事；全神贯注于"
+                },
+                {
+                  "id": "academic",
+                  "word": "academic",
+                  "ipa": "/ˌækəˈdemɪk/",
+                  "pos": "adj",
+                  "cn": "adj. 学院的； 学术的； 纯理论的， 不切实际的",
+                  "exampleEn": "Our school has a strong academic program.",
+                  "exampleZh": "我们学校有很强的学术课程。",
+                  "phrase": "academic research",
+                  "phraseZh": "学术研究"
+                },
+                {
+                  "id": "access",
+                  "word": "access",
+                  "ipa": "/ˈækses/",
+                  "pos": "n",
+                  "cn": "n. 接近；通道，入口；接近的机会",
+                  "exampleEn": "Access is by means of a small door on the right.",
+                  "exampleZh": "入口是右边的一扇小门。",
+                  "phrase": "access control",
+                  "phraseZh": "访问控制"
+                },
+                {
+                  "id": "accompany",
+                  "word": "accompany",
+                  "ipa": "/əˈkʌmpəni/",
+                  "pos": "vt",
+                  "cn": "vt. 陪伴， 陪同， 伴随； 为…伴奏",
+                  "exampleEn": "A parent will accompany the class on the trip.",
+                  "exampleZh": "一位家长会陪同班级去旅行。",
+                  "phrase": "accompany with",
+                  "phraseZh": "伴随着，兼带着；陪…同行"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c1-l2",
+              "title": "渐入佳境",
+              "words": [
+                {
+                  "id": "accurate",
+                  "word": "accurate",
+                  "ipa": "/ˈækjərət/",
+                  "pos": "adj",
+                  "cn": "adj. 准确的， 正确无误的",
+                  "exampleEn": "The brochure tries to give a fair and accurate description of each hotel.",
+                  "exampleZh": "该手册尽量公正、准确地介绍每一家酒店。",
+                  "phrase": "accurate measurement",
+                  "phraseZh": "精确测量"
+                },
+                {
+                  "id": "achieve",
+                  "word": "achieve",
+                  "ipa": "/əˈtʃiːv/",
+                  "pos": "v",
+                  "cn": "v. 完成，实现；达到",
+                  "exampleEn": "You can achieve your goal with daily practice.",
+                  "exampleZh": "每天练习，你就能实现目标。",
+                  "phrase": "achieve success",
+                  "phraseZh": "取得成功；获得成功"
+                },
+                {
+                  "id": "acquire",
+                  "word": "acquire",
+                  "ipa": "/əˈkwaɪə/",
+                  "pos": "vt",
+                  "cn": "vt. 取得， 获得， 学到",
+                  "exampleEn": "We acquire new words by reading every day.",
+                  "exampleZh": "我们通过每天阅读来获得新词。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "adapt",
+                  "word": "adapt",
+                  "ipa": "/əˈdæpt/",
+                  "pos": "vt",
+                  "cn": "vt. 使适应； 改编",
+                  "exampleEn": "Animals adapt to changes in their homes.",
+                  "exampleZh": "动物会适应家园的变化。",
+                  "phrase": "adapt to something",
+                  "phraseZh": "（使）适合；（使）适应"
+                },
+                {
+                  "id": "advocate",
+                  "word": "advocate",
+                  "ipa": "/ˈædvəkeɪt；-ət/",
+                  "pos": "vt",
+                  "cn": "vt. 拥护， 提倡， 主张",
+                  "exampleEn": "Many teachers advocate reading every day.",
+                  "exampleZh": "许多老师提倡每天阅读。",
+                  "phrase": "devil's advocate",
+                  "phraseZh": "故意持相反意见的人；故意唱反调的人"
+                },
+                {
+                  "id": "affect",
+                  "word": "affect",
+                  "ipa": "/əˈfekt/",
+                  "pos": "vt",
+                  "cn": "vt. 影响； 感动",
+                  "exampleEn": "decisions which affect our lives",
+                  "exampleZh": "影响我们生活的决定",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            },
+            {
+              "id": "cet4-c1-l3",
+              "title": "融会贯通",
+              "words": [
+                {
+                  "id": "alternative",
+                  "word": "alternative",
+                  "ipa": "/ɔːlˈtɜːnətɪv/",
+                  "pos": "adj",
+                  "cn": "adj. 两者选一的， 供选择的； 另类的",
+                  "exampleEn": "We can take an alternative path to the park.",
+                  "exampleZh": "我们可以走另一条路去公园。",
+                  "phrase": "alternative energy",
+                  "phraseZh": "替代能源；新能源"
+                },
+                {
+                  "id": "analyze",
+                  "word": "analyze",
+                  "ipa": "/ˈænə,laɪz/",
+                  "pos": "v",
+                  "cn": "v. 分析",
+                  "exampleEn": "Scientists analyze the data to find patterns.",
+                  "exampleZh": "科学家分析数据来寻找规律。",
+                  "phrase": "analyze data",
+                  "phraseZh": "分析数据；分析资料"
+                },
+                {
+                  "id": "ancient",
+                  "word": "ancient",
+                  "ipa": "/ˈeɪnʃənt/",
+                  "pos": "adj",
+                  "cn": "adj. 古代的， 古老的； 年老的， 看上去很老的",
+                  "exampleEn": "the ancient civilizations of Asia",
+                  "exampleZh": "亚洲的古代文明",
+                  "phrase": "ancient chinese",
+                  "phraseZh": "n. 古代汉语"
+                },
+                {
+                  "id": "anticipate",
+                  "word": "anticipate",
+                  "ipa": "/ænˈtɪsɪpeɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 预料， 预期， 期望； 先于…行动； 提前使用",
+                  "exampleEn": "A good speaker is able to anticipate an audience’s needs and concerns.",
+                  "exampleZh": "好的演讲者能够预先考虑到听众需要什么、关注什么。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "apparent",
+                  "word": "apparent",
+                  "ipa": "/əˈpærənt/",
+                  "pos": "adj",
+                  "cn": "adj. 表面上的， 明显的",
+                  "exampleEn": "The difference in quality was immediately apparent .",
+                  "exampleZh": "质量的差异显而易见。",
+                  "phrase": "apparent viscosity",
+                  "phraseZh": "表观粘度"
+                },
+                {
+                  "id": "appreciate",
+                  "word": "appreciate",
+                  "ipa": "/əˈpriːʃieɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 重视， 赏识； 领会， 体会； 感谢； 增值",
+                  "exampleEn": "Thanks ever so much for your help, I really appreciate it.",
+                  "exampleZh": "多谢你的帮助，我真的很感激。",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cet4-c2",
+          "title": "第二章 · 思考与表达",
+          "subtitle": "进入更复杂的语义场：评估、论证与影响",
+          "reward": {
+            "points": 20,
+            "items": {
+              "sunflower": 2,
+              "lantern": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "cet4-c2-l1",
+              "title": "小试身手",
+              "words": [
+                {
+                  "id": "approach",
+                  "word": "approach",
+                  "ipa": "/əˈprəutʃ/",
+                  "pos": "vt",
+                  "cn": "vt. 向…靠近",
+                  "exampleEn": "We need a new approach to this problem.",
+                  "exampleZh": "我们需要用新方法解决这个问题。",
+                  "phrase": "new approach",
+                  "phraseZh": "新方案；新做法"
+                },
+                {
+                  "id": "appropriate",
+                  "word": "appropriate",
+                  "ipa": "/əˈprəupriət/",
+                  "pos": "adj",
+                  "cn": "adj. 适当的， 恰当的",
+                  "exampleEn": "The timing of the announcement was particularly appropriate .",
+                  "exampleZh": "通告发布的时机很合适。",
+                  "phrase": "as appropriate",
+                  "phraseZh": "酌情；[拉丁语]视情况而定"
+                },
+                {
+                  "id": "assess",
+                  "word": "assess",
+                  "ipa": "/əˈses/",
+                  "pos": "vt",
+                  "cn": "vt. 对估价； 评价， 评论",
+                  "exampleEn": "The test was to assess aptitude rather than academic achievement.",
+                  "exampleZh": "该测试将评估能力而不是学业成绩。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "assume",
+                  "word": "assume",
+                  "ipa": "/əˈsjuːm/",
+                  "pos": "vt",
+                  "cn": "vt. 假定， 假设， 臆断； 承担， 担任； 呈现",
+                  "exampleEn": "I assume the library opens at nine.",
+                  "exampleZh": "我猜图书馆九点开门。",
+                  "phrase": "assume responsibility",
+                  "phraseZh": "承担责任"
+                },
+                {
+                  "id": "benefit",
+                  "word": "benefit",
+                  "ipa": "/ˈbenɪfɪt/",
+                  "pos": "v",
+                  "cn": "v. 有益于； 得益",
+                  "exampleEn": "They are working together to benefit the whole community.",
+                  "exampleZh": "他们在为整个社区的利益共同努力。",
+                  "phrase": "economic benefit",
+                  "phraseZh": "经济效益"
+                },
+                {
+                  "id": "cancel",
+                  "word": "cancel",
+                  "ipa": "/ˈkænsl/",
+                  "pos": "vt",
+                  "cn": "vt. 取消， 撤销； 删去",
+                  "exampleEn": "I’m afraid I’ll have to cancel our meeting tomorrow.",
+                  "exampleZh": "恐怕我得取消我们明天的会议。",
+                  "phrase": "cancel button",
+                  "phraseZh": "取消按钮"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c2-l2",
+              "title": "渐入佳境",
+              "words": [
+                {
+                  "id": "capable",
+                  "word": "capable",
+                  "ipa": "/ˈkeɪpəbl/",
+                  "pos": "adj",
+                  "cn": "adj. 有能力的， 有才能的",
+                  "exampleEn": "She is capable of solving this puzzle.",
+                  "exampleZh": "她有能力解开这个谜题。",
+                  "phrase": "capable of",
+                  "phraseZh": "有…能力的；可…的"
+                },
+                {
+                  "id": "challenge",
+                  "word": "challenge",
+                  "ipa": "/ˈtʃælɪndʒ/",
+                  "pos": "n",
+                  "cn": "n. 挑战；邀请比赛；艰巨的任务；怀疑，质问",
+                  "exampleEn": "Learning new words is a fun challenge.",
+                  "exampleZh": "学习新单词是一项有趣的挑战。",
+                  "phrase": "meet the challenge",
+                  "phraseZh": "迎接挑战；满足要求"
+                },
+                {
+                  "id": "circumstance",
+                  "word": "circumstance",
+                  "ipa": "/ˈsɜːkəmstəns/",
+                  "pos": "n",
+                  "cn": "n. 情况， 条件； 境遇， 境况； 经济情况",
+                  "exampleEn": "In this circumstance, we should ask for help.",
+                  "exampleZh": "在这种情况下，我们应该寻求帮助。",
+                  "phrase": "under the circumstance",
+                  "phraseZh": "在这种情况下"
+                },
+                {
+                  "id": "commit",
+                  "word": "commit",
+                  "ipa": "/kəˈmɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 犯， 干； 使承诺； 把…托付给； 调拨…供使用， 拨出",
+                  "exampleEn": "She can commit ten new words to memory today.",
+                  "exampleZh": "她今天能记住十个新单词。",
+                  "phrase": "commit oneself",
+                  "phraseZh": "承诺，答应负责"
+                },
+                {
+                  "id": "community",
+                  "word": "community",
+                  "ipa": "/kəˈmjuːnəti/",
+                  "pos": "n",
+                  "cn": "n. 社区， 社会， 公社； 团体， 界； 群落",
+                  "exampleEn": "The new arts centre will serve the whole community.",
+                  "exampleZh": "这座新的艺术中心将为整个社区服务。",
+                  "phrase": "international community",
+                  "phraseZh": "国际社会；国际共同体"
+                },
+                {
+                  "id": "complex",
+                  "word": "complex",
+                  "ipa": "/ˈkɒmpleks/",
+                  "pos": "adj",
+                  "cn": "adj. 由许多部分组成的， 复合的； 复杂的， 难懂的",
+                  "exampleEn": "a complex system of highways",
+                  "exampleZh": "复杂的公路网",
+                  "phrase": "complex system",
+                  "phraseZh": "复杂系统"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c2-l3",
+              "title": "融会贯通",
+              "words": [
+                {
+                  "id": "concentrate",
+                  "word": "concentrate",
+                  "ipa": "/ˈkɒnsntreɪt/",
+                  "pos": "v",
+                  "cn": "v. 全神贯注，全力以赴；集中，聚集；浓缩",
+                  "exampleEn": "Please concentrate on your homework.",
+                  "exampleZh": "请专心写作业。",
+                  "phrase": "concentrate on",
+                  "phraseZh": "集中精力于；全神贯注于"
+                },
+                {
+                  "id": "conduct",
+                  "word": "conduct",
+                  "ipa": "/ˈkɒndʌkt/",
+                  "pos": "n",
+                  "cn": "n. 举止， 行为； 指导； 管理； 实施",
+                  "exampleEn": "The students conduct a survey in the park.",
+                  "exampleZh": "学生们在公园开展一项调查。",
+                  "phrase": "conduct oneself",
+                  "phraseZh": "（行为）表现"
+                },
+                {
+                  "id": "confirm",
+                  "word": "confirm",
+                  "ipa": "/kənˈfɜːm/",
+                  "pos": "vt",
+                  "cn": "vt. 证实， 肯定； 确认； 批准",
+                  "exampleEn": "Can you confirm the time of the meeting?",
+                  "exampleZh": "你能确认会议时间吗？",
+                  "phrase": "confirm in",
+                  "phraseZh": "v. 使更坚定"
+                },
+                {
+                  "id": "consequence",
+                  "word": "consequence",
+                  "ipa": "/ˈkɒnsɪkwəns/",
+                  "pos": "n",
+                  "cn": "n. 结果， 后果； 重要， 重大",
+                  "exampleEn": "Missing the bus was a consequence of leaving late.",
+                  "exampleZh": "错过公交车是出门太晚的结果。",
+                  "phrase": "as a consequence",
+                  "phraseZh": "因此，结果"
+                },
+                {
+                  "id": "consider",
+                  "word": "consider",
+                  "ipa": "/kənˈsɪdə/",
+                  "pos": "v",
+                  "cn": "v. 认为；考虑；关心",
+                  "exampleEn": "We will have to consider your offer carefully .",
+                  "exampleZh": "我们得仔细考虑你的提议。",
+                  "phrase": "consider as",
+                  "phraseZh": "vt. 认为（把...看作）"
+                },
+                {
+                  "id": "consume",
+                  "word": "consume",
+                  "ipa": "/kənˈsjuːm/",
+                  "pos": "vt",
+                  "cn": "vt. 消费， 吃完， 喝光； 毁灭； 使着迷， 充满",
+                  "exampleEn": "Modern homes consume less energy than before.",
+                  "exampleZh": "现代家庭消耗的能源比以前少。",
+                  "phrase": "propensity to consume",
+                  "phraseZh": "消费倾向"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cet4-c3",
+          "title": "第三章 · 社会与探索",
+          "subtitle": "在更大的世界里理解变化与联系",
+          "reward": {
+            "points": 20,
+            "items": {
+              "rose": 2,
+              "butterfly_house": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "cet4-c3-l1",
+              "title": "小试身手",
+              "words": [
+                {
+                  "id": "contribute",
+                  "word": "contribute",
+                  "ipa": "/kənˈtrɪbjuːt/",
+                  "pos": "v",
+                  "cn": "v. 捐献， 捐款； 投稿",
+                  "exampleEn": "Everyone can contribute an idea to the project.",
+                  "exampleZh": "每个人都可以为这个项目贡献一个想法。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "convince",
+                  "word": "convince",
+                  "ipa": "/kənˈvɪns/",
+                  "pos": "vt",
+                  "cn": "vt. 使确信， 使信服， 说服",
+                  "exampleEn": "Her arguments didn’t convince everyone, but changes were made.",
+                  "exampleZh": "她的论点不能说服每个人，但还是引起了一些变化。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "cooperate",
+                  "word": "cooperate",
+                  "ipa": "/kəuˈɒpəreɪt/",
+                  "pos": "vi",
+                  "cn": "vi. 合作， 协作； 配合",
+                  "exampleEn": "The two classes cooperate to clean the park.",
+                  "exampleZh": "两个班级合作打扫公园。",
+                  "phrase": "cooperate with",
+                  "phraseZh": "与…合作"
+                },
+                {
+                  "id": "crucial",
+                  "word": "crucial",
+                  "ipa": "/ˈkruːʃl/",
+                  "pos": "adj",
+                  "cn": "adj. 至关重要的， 决定性的",
+                  "exampleEn": "The conservation of tropical forests is of crucial importance .",
+                  "exampleZh": "保护热带雨林至关重要。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "decline",
+                  "word": "decline",
+                  "ipa": "/dɪˈklaɪn/",
+                  "pos": "v",
+                  "cn": "v. 下降， 减少； 衰退， 衰落； 谢绝， 拒绝",
+                  "exampleEn": "The number of birds began to decline.",
+                  "exampleZh": "鸟的数量开始下降。",
+                  "phrase": "on the decline",
+                  "phraseZh": "在走下坡路；在衰退中"
+                },
+                {
+                  "id": "define",
+                  "word": "define",
+                  "ipa": "/dɪˈfaɪn/",
+                  "pos": "vt",
+                  "cn": "vt. 给…下定义， 限定",
+                  "exampleEn": "Can you define this word in English?",
+                  "exampleZh": "你能用英文给这个单词下定义吗？",
+                  "phrase": "define as",
+                  "phraseZh": "vt. 解释为"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c3-l2",
+              "title": "渐入佳境",
+              "words": [
+                {
+                  "id": "demonstrate",
+                  "word": "demonstrate",
+                  "ipa": "/ˈdemənstreɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 说明； 论证； 表露",
+                  "exampleEn": "She will demonstrate how the experiment works.",
+                  "exampleZh": "她会演示这个实验怎么做。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "determine",
+                  "word": "determine",
+                  "ipa": "/dɪˈtɜːmɪn/",
+                  "pos": "vi",
+                  "cn": "vi. 决意",
+                  "exampleEn": "The test will determine your level.",
+                  "exampleZh": "这次测试会决定你的水平。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "distinguish",
+                  "word": "distinguish",
+                  "ipa": "/dɪˈstɪŋgwɪʃ/",
+                  "pos": "vt",
+                  "cn": "vt. 区别， 辨别， 识别； 使显出特色， 使杰出",
+                  "exampleEn": "The light was too dim for me to distinguish anything clearly.",
+                  "exampleZh": "光线太暗，我什么也看不清。",
+                  "phrase": "distinguish oneself",
+                  "phraseZh": "使扬名；使杰出"
+                },
+                {
+                  "id": "efficient",
+                  "word": "efficient",
+                  "ipa": "/ɪˈfɪʃnt/",
+                  "pos": "adj",
+                  "cn": "adj. 效率高的； 有能力的",
+                  "exampleEn": "a very efficient secretary",
+                  "exampleZh": "效率高的秘书",
+                  "phrase": "energy efficient",
+                  "phraseZh": "节能"
+                },
+                {
+                  "id": "emerge",
+                  "word": "emerge",
+                  "ipa": "/iˈmɜːdʒ/",
+                  "pos": "vi",
+                  "cn": "vi. 出现， 涌现， 冒出",
+                  "exampleEn": "The flowers emerge in the spring.",
+                  "exampleZh": "花儿在春天开放。",
+                  "phrase": "emerge from",
+                  "phraseZh": "自…出现；从…显露出来"
+                },
+                {
+                  "id": "emphasize",
+                  "word": "emphasize",
+                  "ipa": "/ˈemfəsaɪz/",
+                  "pos": "vt",
+                  "cn": "vt. 强调， 着重",
+                  "exampleEn": "Teachers emphasize the importance of reading.",
+                  "exampleZh": "老师们强调阅读的重要性。",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            },
+            {
+              "id": "cet4-c3-l3",
+              "title": "融会贯通",
+              "words": [
+                {
+                  "id": "encounter",
+                  "word": "encounter",
+                  "ipa": "/ɪnˈkauntə/",
+                  "pos": "vt",
+                  "cn": "vt. 遭遇，遇到",
+                  "exampleEn": "We may encounter new words in every story.",
+                  "exampleZh": "我们会在每个故事里遇到新单词。",
+                  "phrase": "encounter with",
+                  "phraseZh": "遭遇，遇到"
+                },
+                {
+                  "id": "environment",
+                  "word": "environment",
+                  "ipa": "/ɪnˈvaɪərənmənt/",
+                  "pos": "n",
+                  "cn": "n. 环境， 外界； 围绕",
+                  "exampleEn": "Some of these chemicals are very damaging to the environment.",
+                  "exampleZh": "这些化学品中有些对环境非常有害。",
+                  "phrase": "ecological environment",
+                  "phraseZh": "生态环境"
+                },
+                {
+                  "id": "establish",
+                  "word": "establish",
+                  "ipa": "/ɪˈstæblɪʃ/",
+                  "pos": "vt",
+                  "cn": "vt. 建立， 设立； 确立； 证实",
+                  "exampleEn": "Our goal is to establish a new research centre in the North.",
+                  "exampleZh": "我们的目标是在北方建立一个新的研究中心。",
+                  "phrase": "establish oneself in",
+                  "phraseZh": "在…落户，定居在"
+                },
+                {
+                  "id": "evaluate",
+                  "word": "evaluate",
+                  "ipa": "/ɪˈvæljueɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 评价； 估…的价",
+                  "exampleEn": "You should be able to evaluate your own work.",
+                  "exampleZh": "你应该能够评估自己的工作。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "evidence",
+                  "word": "evidence",
+                  "ipa": "/ˈevɪdəns/",
+                  "pos": "n",
+                  "cn": "n. 根据， 证据； 证人",
+                  "exampleEn": "The teacher asked us to find evidence in the text.",
+                  "exampleZh": "老师让我们在文中找出证据。",
+                  "phrase": "in evidence",
+                  "phraseZh": "明显的；[法]作为证据"
+                },
+                {
+                  "id": "expand",
+                  "word": "expand",
+                  "ipa": "/ɪkˈspænd/",
+                  "pos": "vt",
+                  "cn": "vt. 扩大， 使膨胀",
+                  "exampleEn": "Reading widely can expand your vocabulary.",
+                  "exampleZh": "广泛阅读可以扩大你的词汇量。",
+                  "phrase": "expand market",
+                  "phraseZh": "开拓市场"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cet4-c4",
+          "title": "第四章 · 观察与描述",
+          "subtitle": "用更丰富的动词和名词描述身边的世界",
+          "reward": {
+            "points": 20,
+            "items": {
+              "grape": 2,
+              "calf": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "cet4-c4-l1",
+              "title": "新的开始",
+              "words": [
+                {
+                  "id": "advertise",
+                  "word": "advertise",
+                  "ipa": "/ˈædvətaɪz/",
+                  "pos": "vt",
+                  "cn": "vt. 为…做广告， 宣传； 公告； 登广告",
+                  "exampleEn": "We can advertise our book sale with a colorful poster.",
+                  "exampleZh": "我们可以用一张彩色海报宣传图书义卖。",
+                  "phrase": "advertise a product",
+                  "phraseZh": "宣传产品"
+                },
+                {
+                  "id": "afford",
+                  "word": "afford",
+                  "ipa": "/əˈfɔːd/",
+                  "pos": "vt",
+                  "cn": "vt. 担负得起； 提供",
+                  "exampleEn": "I can afford to buy one new book with my pocket money.",
+                  "exampleZh": "我的零花钱够买一本新书。",
+                  "phrase": "can afford",
+                  "phraseZh": "买得起；负担得起"
+                },
+                {
+                  "id": "aim",
+                  "word": "aim",
+                  "ipa": "/eɪm/",
+                  "pos": "v",
+                  "cn": "v. 瞄准，针对；致力",
+                  "exampleEn": "Our aim is to read one story every day.",
+                  "exampleZh": "我们的目标是每天读一个故事。",
+                  "phrase": "aim at",
+                  "phraseZh": "瞄准；目标是"
+                },
+                {
+                  "id": "apply",
+                  "word": "apply",
+                  "ipa": "/əˈplaɪ/",
+                  "pos": "vi",
+                  "cn": "vi. 适用； 申请， 请求； 涂， 敷， 施",
+                  "exampleEn": "You can apply for a library card at the front desk.",
+                  "exampleZh": "你可以在前台申请一张图书馆借书证。",
+                  "phrase": "apply for",
+                  "phraseZh": "申请"
+                },
+                {
+                  "id": "arrange",
+                  "word": "arrange",
+                  "ipa": "/əˈreɪndʒ/",
+                  "pos": "v",
+                  "cn": "v. 安排， 准备， 整理",
+                  "exampleEn": "Please arrange the books by colour on the shelf.",
+                  "exampleZh": "请按颜色把书架上的书整理好。",
+                  "phrase": "arrange a trip",
+                  "phraseZh": "安排一次旅行"
+                },
+                {
+                  "id": "attach",
+                  "word": "attach",
+                  "ipa": "/əˈtætʃ/",
+                  "pos": "vt",
+                  "cn": "vt. 缚， 系， 贴； 附加； 使依恋， 使喜爱； 使附属； 认为有",
+                  "exampleEn": "Please attach your name tag to your schoolbag.",
+                  "exampleZh": "请把你的姓名牌挂到书包上。",
+                  "phrase": "attach a photo",
+                  "phraseZh": "贴上一张照片"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c4-l2",
+              "title": "看见变化",
+              "words": [
+                {
+                  "id": "attract",
+                  "word": "attract",
+                  "ipa": "/əˈtrækt/",
+                  "pos": "vt",
+                  "cn": "vt. 吸引， 引起…注意",
+                  "exampleEn": "Bright flowers attract many bees.",
+                  "exampleZh": "鲜艳的花朵吸引了许多蜜蜂。",
+                  "phrase": "attract attention",
+                  "phraseZh": "吸引注意"
+                },
+                {
+                  "id": "average",
+                  "word": "average",
+                  "ipa": "/ˈævərɪdʒ/",
+                  "pos": "adj",
+                  "cn": "adj. 平均的；平常的",
+                  "exampleEn": "The average score of our class in the spelling game was 90.",
+                  "exampleZh": "我们班拼写游戏的平均分是 90 分。",
+                  "phrase": "on average",
+                  "phraseZh": "平均来说"
+                },
+                {
+                  "id": "balance",
+                  "word": "balance",
+                  "ipa": "/ˈbæləns/",
+                  "pos": "vt",
+                  "cn": "vt. 使平衡；称；权衡，比较",
+                  "exampleEn": "Try to keep your balance on the narrow bridge.",
+                  "exampleZh": "试着在小桥上保持平衡。",
+                  "phrase": "keep balance",
+                  "phraseZh": "保持平衡"
+                },
+                {
+                  "id": "behave",
+                  "word": "behave",
+                  "ipa": "/bɪˈheɪv/",
+                  "pos": "v",
+                  "cn": "v. 表现， 举止； 运转， 作出反应",
+                  "exampleEn": "The children behave politely in the library.",
+                  "exampleZh": "孩子们在图书馆里举止有礼。",
+                  "phrase": "behave well",
+                  "phraseZh": "举止得体"
+                },
+                {
+                  "id": "belong",
+                  "word": "belong",
+                  "ipa": "/bɪˈlɒŋ/",
+                  "pos": "v",
+                  "cn": "v. 属于，附属",
+                  "exampleEn": "These books belong to the school library.",
+                  "exampleZh": "这些书属于学校图书馆。",
+                  "phrase": "belong to",
+                  "phraseZh": "属于"
+                },
+                {
+                  "id": "compare",
+                  "word": "compare",
+                  "ipa": "/kəmˈpeə/",
+                  "pos": "vt",
+                  "cn": "vt. 比较， 对照； 把…比作",
+                  "exampleEn": "Let us compare the two pictures carefully.",
+                  "exampleZh": "让我们仔细比较这两幅图。",
+                  "phrase": "compare with",
+                  "phraseZh": "与……比较"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c4-l3",
+              "title": "创造与连接",
+              "words": [
+                {
+                  "id": "complete",
+                  "word": "complete",
+                  "ipa": "/kəmˈpliːt/",
+                  "pos": "adj",
+                  "cn": "adj. 完整的；完成的",
+                  "exampleEn": "I will complete my reading log after school.",
+                  "exampleZh": "放学后我会把阅读记录完成。",
+                  "phrase": "complete the task",
+                  "phraseZh": "完成任务"
+                },
+                {
+                  "id": "connect",
+                  "word": "connect",
+                  "ipa": "/kəˈnekt/",
+                  "pos": "vt",
+                  "cn": "vt. 连接， 结合， 联系； 给…接通电话",
+                  "exampleEn": "Please connect the two dots with a line.",
+                  "exampleZh": "请用一条线把这两个点连起来。",
+                  "phrase": "connect to",
+                  "phraseZh": "连接到"
+                },
+                {
+                  "id": "contain",
+                  "word": "contain",
+                  "ipa": "/kənˈteɪn/",
+                  "pos": "v",
+                  "cn": "v. 包含，容纳；等于",
+                  "exampleEn": "The box can contain many colorful pencils.",
+                  "exampleZh": "这个盒子能装下许多彩色铅笔。",
+                  "phrase": "contain water",
+                  "phraseZh": "含有水分"
+                },
+                {
+                  "id": "continue",
+                  "word": "continue",
+                  "ipa": "/kənˈtɪnjuː/",
+                  "pos": "v",
+                  "cn": "v. 继续，连续；延伸",
+                  "exampleEn": "Let us continue the story from page ten.",
+                  "exampleZh": "让我们从第十页继续读这个故事。",
+                  "phrase": "continue reading",
+                  "phraseZh": "继续阅读"
+                },
+                {
+                  "id": "control",
+                  "word": "control",
+                  "ipa": "/kənˈtrəʊl/",
+                  "pos": "v",
+                  "cn": "v. 控制，克制",
+                  "exampleEn": "The remote control can control the toy car.",
+                  "exampleZh": "这个遥控器可以控制玩具车。",
+                  "phrase": "control the speed",
+                  "phraseZh": "控制速度"
+                },
+                {
+                  "id": "create",
+                  "word": "create",
+                  "ipa": "/kriˈeɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 创造； 引起， 产生",
+                  "exampleEn": "We use clay to create a small island.",
+                  "exampleZh": "我们用黏土创作一座小岛。",
+                  "phrase": "create a picture",
+                  "phraseZh": "创作一幅画"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cet4-c5",
+          "title": "第五章 · 交流与行动",
+          "subtitle": "表达想法、推动行动，让语言更有力量",
+          "reward": {
+            "points": 20,
+            "items": {
+              "berry_bush": 2,
+              "fawn": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "cet4-c5-l1",
+              "title": "发现与讨论",
+              "words": [
+                {
+                  "id": "culture",
+                  "word": "culture",
+                  "ipa": "/ˈkʌltʃə/",
+                  "pos": "n",
+                  "cn": "n. 文化， 文明； 教养； 培养； 培养菌",
+                  "exampleEn": "Food is an important part of every culture.",
+                  "exampleZh": "食物是每种文化的重要组成部分。",
+                  "phrase": "school culture",
+                  "phraseZh": "校园文化"
+                },
+                {
+                  "id": "decide",
+                  "word": "decide",
+                  "ipa": "/dɪˈsaɪd/",
+                  "pos": "v",
+                  "cn": "v. 决定，决心；解决",
+                  "exampleEn": "We need to decide which game to play at the party.",
+                  "exampleZh": "我们需要决定在聚会上玩哪个游戏。",
+                  "phrase": "decide to do",
+                  "phraseZh": "决定做某事"
+                },
+                {
+                  "id": "describe",
+                  "word": "describe",
+                  "ipa": "/dɪˈskraɪb/",
+                  "pos": "vt",
+                  "cn": "vt. 形容； 描写； 画出",
+                  "exampleEn": "Can you describe your favourite animal in three sentences?",
+                  "exampleZh": "你能用三句话描述你最喜欢的动物吗？",
+                  "phrase": "describe a picture",
+                  "phraseZh": "描述一幅图"
+                },
+                {
+                  "id": "develop",
+                  "word": "develop",
+                  "ipa": "/dɪˈveləp/",
+                  "pos": "v",
+                  "cn": "v. 发展；形成；开发",
+                  "exampleEn": "Reading every day helps us develop our imagination.",
+                  "exampleZh": "每天阅读有助于我们培养想象力。",
+                  "phrase": "develop a habit",
+                  "phraseZh": "养成习惯"
+                },
+                {
+                  "id": "discover",
+                  "word": "discover",
+                  "ipa": "/dɪˈskʌvə/",
+                  "pos": "v",
+                  "cn": "v. 发现；暴露，显示",
+                  "exampleEn": "We discover a small bird nest in the tree.",
+                  "exampleZh": "我们在树上发现了一个小鸟窝。",
+                  "phrase": "discover a secret",
+                  "phraseZh": "发现一个秘密"
+                },
+                {
+                  "id": "discuss",
+                  "word": "discuss",
+                  "ipa": "/dɪˈskʌs/",
+                  "pos": "v",
+                  "cn": "v. 讨论，谈论；论述",
+                  "exampleEn": "Let us discuss the story in pairs.",
+                  "exampleZh": "让我们两人一组讨论这个故事。",
+                  "phrase": "discuss a plan",
+                  "phraseZh": "讨论一个计划"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c5-l2",
+              "title": "专注与鼓励",
+              "words": [
+                {
+                  "id": "divide",
+                  "word": "divide",
+                  "ipa": "/dɪˈvaɪd/",
+                  "pos": "v",
+                  "cn": "v. 分，分开；分配，分享；除；产生分歧",
+                  "exampleEn": "Please divide the cake into six equal pieces.",
+                  "exampleZh": "请把蛋糕分成六等份。",
+                  "phrase": "divide into",
+                  "phraseZh": "把……分成"
+                },
+                {
+                  "id": "effort",
+                  "word": "effort",
+                  "ipa": "/ˈefət/",
+                  "pos": "n",
+                  "cn": "n. 努力， 努力的成果",
+                  "exampleEn": "With a little effort, you can draw a beautiful kite.",
+                  "exampleZh": "只要付出一点努力，你就能画出一只漂亮的风筝。",
+                  "phrase": "make an effort",
+                  "phraseZh": "作出努力"
+                },
+                {
+                  "id": "enable",
+                  "word": "enable",
+                  "ipa": "/ɪˈneɪbl/",
+                  "pos": "vt",
+                  "cn": "vt. 使能够， 使可能",
+                  "exampleEn": "A good plan will enable us to finish on time.",
+                  "exampleZh": "好的计划能让我们按时完成。",
+                  "phrase": "enable people to",
+                  "phraseZh": "使人们能够"
+                },
+                {
+                  "id": "encourage",
+                  "word": "encourage",
+                  "ipa": "/ɪnˈkʌrɪdʒ/",
+                  "pos": "vt",
+                  "cn": "vt. 鼓励， 怂恿； 促进， 助长， 激发",
+                  "exampleEn": "Teachers encourage us to ask questions.",
+                  "exampleZh": "老师鼓励我们提问。",
+                  "phrase": "encourage students",
+                  "phraseZh": "鼓励学生"
+                },
+                {
+                  "id": "enter",
+                  "word": "enter",
+                  "ipa": "/ˈentə/",
+                  "pos": "v",
+                  "cn": "v. 走进，进入；参加",
+                  "exampleEn": "Please knock before you enter the art room.",
+                  "exampleZh": "进入美术教室前请先敲门。",
+                  "phrase": "enter the room",
+                  "phraseZh": "进入房间"
+                },
+                {
+                  "id": "express",
+                  "word": "express",
+                  "ipa": "/ɪkˈspres; ek-/",
+                  "pos": "v",
+                  "cn": "v. 表示",
+                  "exampleEn": "Drawing is a great way to express your feelings.",
+                  "exampleZh": "画画是表达感受的好方法。",
+                  "phrase": "express ideas",
+                  "phraseZh": "表达想法"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c5-l3",
+              "title": "影响与介绍",
+              "words": [
+                {
+                  "id": "focus",
+                  "word": "focus",
+                  "ipa": "/ˈfəukəs/",
+                  "pos": "v",
+                  "cn": "v. 聚焦；集中",
+                  "exampleEn": "Please focus on the picture for one minute.",
+                  "exampleZh": "请专注看这张图片一分钟。",
+                  "phrase": "focus on",
+                  "phraseZh": "专注于"
+                },
+                {
+                  "id": "improve",
+                  "word": "improve",
+                  "ipa": "/ɪmˈpruːv/",
+                  "pos": "v",
+                  "cn": "v. 变得更好； 改善； 提高",
+                  "exampleEn": "I want to improve my handwriting this term.",
+                  "exampleZh": "这学期我想把字写得更好。",
+                  "phrase": "improve skills",
+                  "phraseZh": "提高技能"
+                },
+                {
+                  "id": "include",
+                  "word": "include",
+                  "ipa": "/ɪnˈkluːd/",
+                  "pos": "vt",
+                  "cn": "vt. 包括， 包含",
+                  "exampleEn": "The breakfast box will include an apple and a bottle of milk.",
+                  "exampleZh": "早餐盒里会有一个苹果和一瓶牛奶。",
+                  "phrase": "include in",
+                  "phraseZh": "包括在……中"
+                },
+                {
+                  "id": "increase",
+                  "word": "increase",
+                  "ipa": "/ɪnˈkriːs/",
+                  "pos": "vt&vi&n",
+                  "cn": "vt&vi&n. 增加",
+                  "exampleEn": "Practice every day to increase your reading speed.",
+                  "exampleZh": "每天练习来提高你的阅读速度。",
+                  "phrase": "increase speed",
+                  "phraseZh": "提高速度"
+                },
+                {
+                  "id": "influence",
+                  "word": "influence",
+                  "ipa": "/ˈɪnfluəns/",
+                  "pos": "n",
+                  "cn": "n. 影响，作用；影响力，势力；产生影响力的人",
+                  "exampleEn": "Our friends can have a good influence on us.",
+                  "exampleZh": "朋友可以对我们产生好的影响。",
+                  "phrase": "a good influence",
+                  "phraseZh": "好的影响"
+                },
+                {
+                  "id": "introduce",
+                  "word": "introduce",
+                  "ipa": "/ɪntrəˈdjuːs/",
+                  "pos": "v",
+                  "cn": "v. 介绍；引进，传入",
+                  "exampleEn": "Let me introduce my new friend to you.",
+                  "exampleZh": "让我把我的新朋友介绍给你。",
+                  "phrase": "introduce myself",
+                  "phraseZh": "自我介绍"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cet4-c6",
+          "title": "第六章 · 选择与坚持",
+          "subtitle": "在学习与生活中做出选择，并坚持下去",
+          "reward": {
+            "points": 20,
+            "items": {
+              "coral": 2,
+              "turtle": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "cet4-c6-l1",
+              "title": "安排与参与",
+              "words": [
+                {
+                  "id": "manage",
+                  "word": "manage",
+                  "ipa": "/ˈmænɪdʒ/",
+                  "pos": "v",
+                  "cn": "v. 管理；设法；对付",
+                  "exampleEn": "Can you manage to finish the puzzle in ten minutes?",
+                  "exampleZh": "你能在十分钟内完成这个拼图吗？",
+                  "phrase": "manage time",
+                  "phraseZh": "管理时间"
+                },
+                {
+                  "id": "measure",
+                  "word": "measure",
+                  "ipa": "/ˈmeʒə/",
+                  "pos": "vt",
+                  "cn": "vt. 测量，度量；衡量",
+                  "exampleEn": "We use a ruler to measure the line.",
+                  "exampleZh": "我们用尺子测量这条线。",
+                  "phrase": "measure the length",
+                  "phraseZh": "测量长度"
+                },
+                {
+                  "id": "offer",
+                  "word": "offer",
+                  "ipa": "/ˈɒfə/",
+                  "pos": "v",
+                  "cn": "v. 提供；提出",
+                  "exampleEn": "My friend will offer to carry the water for the class.",
+                  "exampleZh": "我的朋友会主动帮全班提水。",
+                  "phrase": "offer help",
+                  "phraseZh": "提供帮助"
+                },
+                {
+                  "id": "organize",
+                  "word": "organize",
+                  "ipa": "/ˈɔːgənaɪz/",
+                  "pos": "vt",
+                  "cn": "vt. 组织， 把…编组； 使有条理",
+                  "exampleEn": "We organize a book corner in our classroom.",
+                  "exampleZh": "我们在教室里整理了一个图书角。",
+                  "phrase": "organize a trip",
+                  "phraseZh": "组织一次旅行"
+                },
+                {
+                  "id": "participate",
+                  "word": "participate",
+                  "ipa": "/pɑːˈtɪsɪpeɪt/",
+                  "pos": "vi",
+                  "cn": "vi. 参与， 参加； 分享",
+                  "exampleEn": "All students can participate in the sports day.",
+                  "exampleZh": "所有学生都可以参加运动会。",
+                  "phrase": "participate in",
+                  "phraseZh": "参加"
+                },
+                {
+                  "id": "perform",
+                  "word": "perform",
+                  "ipa": "/pəˈfɔːm/",
+                  "pos": "vt",
+                  "cn": "vt. 做， 履行， 完成； 表演， 演出； 工作情况， 表现",
+                  "exampleEn": "Our class will perform a short play at the school show.",
+                  "exampleZh": "我们班将在学校演出上表演一个小短剧。",
+                  "phrase": "perform on stage",
+                  "phraseZh": "在台上表演"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c6-l2",
+              "title": "选择与提供",
+              "words": [
+                {
+                  "id": "prefer",
+                  "word": "prefer",
+                  "ipa": "/prɪˈfɜː/",
+                  "pos": "v",
+                  "cn": "v. 宁可，宁愿",
+                  "exampleEn": "I prefer apples to candy.",
+                  "exampleZh": "比起糖果，我更喜欢苹果。",
+                  "phrase": "prefer doing",
+                  "phraseZh": "更喜欢做某事"
+                },
+                {
+                  "id": "prevent",
+                  "word": "prevent",
+                  "ipa": "/prɪˈvent/",
+                  "pos": "v",
+                  "cn": "v. 预防，防止；阻止",
+                  "exampleEn": "Washing your hands can prevent germs from spreading.",
+                  "exampleZh": "洗手可以防止细菌传播。",
+                  "phrase": "prevent from",
+                  "phraseZh": "阻止；防止"
+                },
+                {
+                  "id": "provide",
+                  "word": "provide",
+                  "ipa": "/prəˈvaɪd/",
+                  "pos": "vt",
+                  "cn": "vt. 提供， 供给",
+                  "exampleEn": "The library will provide books for every class.",
+                  "exampleZh": "图书馆会为每个班级提供图书。",
+                  "phrase": "provide books",
+                  "phraseZh": "提供图书"
+                },
+                {
+                  "id": "realize",
+                  "word": "realize",
+                  "ipa": "/ˈriːəlaɪz/",
+                  "pos": "v",
+                  "cn": "v. 实现；认识到",
+                  "exampleEn": "I realize that I left my library book at home.",
+                  "exampleZh": "我意识到把我的图书馆书忘在家了。",
+                  "phrase": "realize a dream",
+                  "phraseZh": "实现梦想"
+                },
+                {
+                  "id": "reduce",
+                  "word": "reduce",
+                  "ipa": "/rɪˈdjuːs/",
+                  "pos": "v",
+                  "cn": "v. 减少，减小；简化",
+                  "exampleEn": "We can reduce plastic waste by using a reusable bottle.",
+                  "exampleZh": "我们可以用可重复使用的水瓶来减少塑料垃圾。",
+                  "phrase": "reduce waste",
+                  "phraseZh": "减少浪费"
+                },
+                {
+                  "id": "relate",
+                  "word": "relate",
+                  "ipa": "/rɪˈleɪt/",
+                  "pos": "vi",
+                  "cn": "vi. 有关， 涉及； 符合； 相处",
+                  "exampleEn": "The story can relate to our own school life.",
+                  "exampleZh": "这个故事能与我们的校园生活联系起来。",
+                  "phrase": "relate to",
+                  "phraseZh": "与……相关"
+                }
+              ]
+            },
+            {
+              "id": "cet4-c6-l3",
+              "title": "坚持与珍惜",
+              "words": [
+                {
+                  "id": "require",
+                  "word": "require",
+                  "ipa": "/rɪˈkwaɪə/",
+                  "pos": "vt",
+                  "cn": "vt. 需要； 要求； 命令",
+                  "exampleEn": "This craft activity will require patience.",
+                  "exampleZh": "这个手工活动需要耐心。",
+                  "phrase": "require effort",
+                  "phraseZh": "需要努力"
+                },
+                {
+                  "id": "respond",
+                  "word": "respond",
+                  "ipa": "/rɪˈspɒnd/",
+                  "pos": "vi",
+                  "cn": "vi. 回答， 答复； 作出反应， 响应",
+                  "exampleEn": "Please respond to the teacher's question with a full sentence.",
+                  "exampleZh": "请用完整的句子回应老师的问题。",
+                  "phrase": "respond to",
+                  "phraseZh": "回应"
+                },
+                {
+                  "id": "select",
+                  "word": "select",
+                  "ipa": "/sɪˈlekt/",
+                  "pos": "adj",
+                  "cn": "adj. 精选的， 挑选出来的； 优等的， 第一流的",
+                  "exampleEn": "You may select two books to take home.",
+                  "exampleZh": "你可以挑选两本书带回家。",
+                  "phrase": "select a book",
+                  "phraseZh": "挑选一本书"
+                },
+                {
+                  "id": "support",
+                  "word": "support",
+                  "ipa": "/səˈpɔːt/",
+                  "pos": "vt",
+                  "cn": "vt. 支撑；支持；供养；证实",
+                  "exampleEn": "We will support our teammates by cheering for them.",
+                  "exampleZh": "我们会为队友加油来支持他们。",
+                  "phrase": "support each other",
+                  "phraseZh": "互相支持"
+                },
+                {
+                  "id": "survive",
+                  "word": "survive",
+                  "ipa": "/səˈvaɪv/",
+                  "pos": "vi",
+                  "cn": "vi. 活下来， 幸存",
+                  "exampleEn": "Some desert plants can survive with very little water.",
+                  "exampleZh": "一些沙漠植物可以靠很少的水生存。",
+                  "phrase": "survive in the wild",
+                  "phraseZh": "在野外生存"
+                },
+                {
+                  "id": "value",
+                  "word": "value",
+                  "ipa": "/ˈvæljuː/",
+                  "pos": "n",
+                  "cn": "n. 价值；价格",
+                  "exampleEn": "We learn the value of water when we visit a dry village.",
+                  "exampleZh": "我们访问缺水的村庄时，懂得了水的价值。",
+                  "phrase": "value of time",
+                  "phraseZh": "时间的价值"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts",
+      "level": "L3",
+      "levelLabel": "学术",
+      "category": "学术",
+      "title": "IELTS 学术体验词书",
+      "subtitle": "108 个高频词，6 章 × 3 关，分阶段练习语境、搭配、拼写与句子理解。",
+      "description": "从开源雅思词库分两批抽样 108 个学术阅读常见词，按 6 章 × 3 关组织。侧重语境理解、搭配、句子理解与同义替换；体验词书不代表完整雅思词汇。",
+      "badge": "体验 · 108 词",
+      "wordCount": 108,
+      "lessonCount": 18,
+      "chapterCount": 6,
+      "tts": true,
+      "source": {
+        "name": "KyleBing/english-vocabulary · 雅思",
+        "url": "https://github.com/KyleBing/english-vocabulary",
+        "license": "BSD-3-Clause",
+        "version": "master @ 2026-12-25",
+        "note": "来源数据为 full_line_jsonl/sentence/正序/雅思.jsonl；已抽样并清理。"
+      },
+      "chapters": [
+        {
+          "id": "ielts-c1",
+          "title": "第一章 · 学术入门",
+          "subtitle": "研究、证据与论证的基础词汇",
+          "reward": {
+            "points": 20,
+            "items": {
+              "tulip": 2,
+              "bunny": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "ielts-c1-l1",
+              "title": "小试身手",
+              "words": [
+                {
+                  "id": "adapt",
+                  "word": "adapt",
+                  "ipa": "/əˈdæpt/",
+                  "pos": "v",
+                  "cn": "v. 使适合； 改编； 适应",
+                  "exampleEn": "Animals adapt to changes in their homes.",
+                  "exampleZh": "动物会适应家园的变化。",
+                  "phrase": "adapt to something",
+                  "phraseZh": "（使）适合；（使）适应"
+                },
+                {
+                  "id": "advocate",
+                  "word": "advocate",
+                  "ipa": "/ˈædvəkeɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 拥护，支持；提倡['ædvəkət]",
+                  "exampleEn": "Many teachers advocate reading every day.",
+                  "exampleZh": "许多老师提倡每天阅读。",
+                  "phrase": "devil's advocate",
+                  "phraseZh": "故意持相反意见的人；故意唱反调的人"
+                },
+                {
+                  "id": "allocate",
+                  "word": "allocate",
+                  "ipa": "/ˈæləkeɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 分配； 分派",
+                  "exampleEn": "The teacher will allocate one book to each student.",
+                  "exampleZh": "老师会给每位学生分配一本书。",
+                  "phrase": "allocate funds",
+                  "phraseZh": "拨款；分配资金"
+                },
+                {
+                  "id": "alternative",
+                  "word": "alternative",
+                  "ipa": "/ɔːlˈtɜːnətɪv/",
+                  "pos": "adj",
+                  "cn": "adj. 可供替代的；非传统的，",
+                  "exampleEn": "We can take an alternative path to the park.",
+                  "exampleZh": "我们可以走另一条路去公园。",
+                  "phrase": "alternative energy",
+                  "phraseZh": "替代能源；新能源"
+                },
+                {
+                  "id": "analyze",
+                  "word": "analyze",
+                  "ipa": "/ˈænəlaɪz/",
+                  "pos": "v",
+                  "cn": "v. 分析",
+                  "exampleEn": "Scientists analyze the data to find patterns.",
+                  "exampleZh": "科学家分析数据来寻找规律。",
+                  "phrase": "analyze data",
+                  "phraseZh": "分析数据"
+                },
+                {
+                  "id": "assess",
+                  "word": "assess",
+                  "ipa": "/əˈses/",
+                  "pos": "vt",
+                  "cn": "vt. 评定； 估价",
+                  "exampleEn": "The test was to assess aptitude rather than academic achievement.",
+                  "exampleZh": "该测试将评估能力而不是学业成绩。",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            },
+            {
+              "id": "ielts-c1-l2",
+              "title": "渐入佳境",
+              "words": [
+                {
+                  "id": "assumption",
+                  "word": "assumption",
+                  "ipa": "/əˈsʌmpʃn/",
+                  "pos": "n",
+                  "cn": "n. 假定， 假设； 担任， 承担",
+                  "exampleEn": "You would be making an assumption that's not based on any fact that you could report.",
+                  "exampleZh": "你会做出不以你能报道的任何事实为依据的一种假设。",
+                  "phrase": "on the assumption that",
+                  "phraseZh": "假设"
+                },
+                {
+                  "id": "benefit",
+                  "word": "benefit",
+                  "ipa": "/ˈbenɪfɪt/",
+                  "pos": "v",
+                  "cn": "v. 使受益；有益于，",
+                  "exampleEn": "They are working together to benefit the whole community.",
+                  "exampleZh": "他们在为整个社区的利益共同努力。",
+                  "phrase": "economic benefit",
+                  "phraseZh": "经济效益"
+                },
+                {
+                  "id": "capacity",
+                  "word": "capacity",
+                  "ipa": "/kəˈpæsəti/",
+                  "pos": "n",
+                  "cn": "n. 容量， 容积； 能量， 能力",
+                  "exampleEn": "The room had seating capacity for about 80.",
+                  "exampleZh": "这房间能坐80个人左右。",
+                  "phrase": "production capacity",
+                  "phraseZh": "生产能力；生产力"
+                },
+                {
+                  "id": "cite",
+                  "word": "cite",
+                  "ipa": "/saɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 引用； 引证",
+                  "exampleEn": "Please cite the source when you use a fact.",
+                  "exampleZh": "使用事实时请注明来源。",
+                  "phrase": "cite an example",
+                  "phraseZh": "举例；引用一个例子"
+                },
+                {
+                  "id": "clarify",
+                  "word": "clarify",
+                  "ipa": "/ˈklærəfaɪ/",
+                  "pos": "vt",
+                  "cn": "vt. 澄清； 阐明",
+                  "exampleEn": "Reporters asked him to clarify his position (= say exactly what his beliefs are ) on welfare reform.",
+                  "exampleZh": "记者们要求他阐明他在福利改革问题上的立场。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "coherent",
+                  "word": "coherent",
+                  "ipa": "/kəuˈhɪərənt/",
+                  "pos": "adj",
+                  "cn": "adj. 条理清楚的， 连贯的； 一致的， 协调的",
+                  "exampleEn": "The three years of the course are planned as a coherent whole.",
+                  "exampleZh": "这三年的课程是作为连贯的整体来安排的。",
+                  "phrase": "coherent light",
+                  "phraseZh": "相干光，相干光线"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c1-l3",
+              "title": "融会贯通",
+              "words": [
+                {
+                  "id": "coincide",
+                  "word": "coincide",
+                  "ipa": "/ˌkəuɪnˈsaɪd/",
+                  "pos": "vi",
+                  "cn": "vi. 同时发生； 一致",
+                  "exampleEn": "Our holidays coincide this year, so we can travel together.",
+                  "exampleZh": "今年我们的假期碰巧重合，可以一起旅行。",
+                  "phrase": "coincide with",
+                  "phraseZh": "符合；与...相一致"
+                },
+                {
+                  "id": "collaborate",
+                  "word": "collaborate",
+                  "ipa": "/kəˈlæbəreɪt/",
+                  "pos": "v",
+                  "cn": "v. 合作；协作",
+                  "exampleEn": "The two schools collaborate on a science project.",
+                  "exampleZh": "两所学校合作开展一个科学项目。",
+                  "phrase": "collaborate on",
+                  "phraseZh": "在…方面合作"
+                },
+                {
+                  "id": "commence",
+                  "word": "commence",
+                  "ipa": "/kəˈmens/",
+                  "pos": "v",
+                  "cn": "v. 开始， 着手",
+                  "exampleEn": "Work will commence on the new building immediately.",
+                  "exampleZh": "新大楼即将破土动工。",
+                  "phrase": "commence business",
+                  "phraseZh": "开始营业"
+                },
+                {
+                  "id": "compensate",
+                  "word": "compensate",
+                  "ipa": "/ˈkɒmpenseɪt/",
+                  "pos": "v",
+                  "cn": "v. 补偿， 赔偿； 弥补",
+                  "exampleEn": "Because my left eye is so weak, my right eye has to work harder to compensate.",
+                  "exampleZh": "因为我左眼视力差，右眼就要辛苦点来弥补一下。",
+                  "phrase": "compensate for",
+                  "phraseZh": "赔偿，补偿"
+                },
+                {
+                  "id": "compile",
+                  "word": "compile",
+                  "ipa": "/kəmˈpaɪl/",
+                  "pos": "vt",
+                  "cn": "vt. 汇编； 编纂",
+                  "exampleEn": "We compile the results into a short report.",
+                  "exampleZh": "我们把结果汇编成一份简短报告。",
+                  "phrase": "compile time",
+                  "phraseZh": "编译时间"
+                },
+                {
+                  "id": "comprise",
+                  "word": "comprise",
+                  "ipa": "/kəmˈpraɪz/",
+                  "pos": "vt",
+                  "cn": "vt. 包含； 由…组成",
+                  "exampleEn": "The chapters comprise six short lessons each.",
+                  "exampleZh": "每章由六节短课组成。",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts-c2",
+          "title": "第二章 · 论证与变化",
+          "subtitle": "比较、推论与跨学科表达",
+          "reward": {
+            "points": 20,
+            "items": {
+              "sunflower": 2,
+              "lantern": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "ielts-c2-l1",
+              "title": "小试身手",
+              "words": [
+                {
+                  "id": "concentrate",
+                  "word": "concentrate",
+                  "ipa": "/ˈkɒnsntreɪt/",
+                  "pos": "v",
+                  "cn": "v. 全神贯注，全力以赴；集中，聚集；浓缩",
+                  "exampleEn": "Please concentrate on your homework.",
+                  "exampleZh": "请专心写作业。",
+                  "phrase": "concentrate on",
+                  "phraseZh": "集中精力于；全神贯注于"
+                },
+                {
+                  "id": "conduct",
+                  "word": "conduct",
+                  "ipa": "/ˈkɒndʌkt/",
+                  "pos": "v",
+                  "cn": "v. 指导； 管理， 实施； 指挥",
+                  "exampleEn": "The students conduct a survey in the park.",
+                  "exampleZh": "学生们在公园开展一项调查。",
+                  "phrase": "conduct oneself",
+                  "phraseZh": "（行为）表现"
+                },
+                {
+                  "id": "consequent",
+                  "word": "consequent",
+                  "ipa": "/ˈkɒnsɪkwənt/",
+                  "pos": "adj",
+                  "cn": "adj. 作为结果的； 随之发生的",
+                  "exampleEn": "the rise in inflation and consequent fall in demand",
+                  "exampleZh": "通货膨胀的加剧和随之而来的需求下降",
+                  "phrase": "consequent on",
+                  "phraseZh": "随之而来；跟着…发生的"
+                },
+                {
+                  "id": "considerable",
+                  "word": "considerable",
+                  "ipa": "/kənˈsɪdərəbl/",
+                  "pos": "adj",
+                  "cn": "adj. 相当大的， 可观的； 值得考虑的， 重要的",
+                  "exampleEn": "Michael has already spent considerable time in Barcelona.",
+                  "exampleZh": "迈克尔在巴塞罗那已经待了相当长的时间了。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "consist",
+                  "word": "consist",
+                  "ipa": "/kənˈsɪst/",
+                  "pos": "vi",
+                  "cn": "vi. 由…组成， 由…构成； 在于， 存在于",
+                  "exampleEn": "The five groups consist of eight students each.",
+                  "exampleZh": "这五个小组各由八名学生组成。",
+                  "phrase": "consist of",
+                  "phraseZh": "由…构成"
+                },
+                {
+                  "id": "constitute",
+                  "word": "constitute",
+                  "ipa": "/ˈkɒnstɪtjuːt/",
+                  "pos": "v",
+                  "cn": "v. 组成； 构成； 设立， 成立",
+                  "exampleEn": "These small habits constitute a healthy routine.",
+                  "exampleZh": "这些小习惯构成了一种健康的日常。",
+                  "phrase": "constitute a crime",
+                  "phraseZh": "构成犯罪；进行犯罪"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c2-l2",
+              "title": "渐入佳境",
+              "words": [
+                {
+                  "id": "constrain",
+                  "word": "constrain",
+                  "ipa": "/kənˈstreɪn/",
+                  "pos": "vt",
+                  "cn": "vt. 迫使； 约束",
+                  "exampleEn": "Lack of time can constrain our research.",
+                  "exampleZh": "时间不足会限制我们的研究。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "construct",
+                  "word": "construct",
+                  "ipa": "/kənˈstrʌkt/",
+                  "pos": "vt",
+                  "cn": "vt. 建造；构思，构筑；创立['kɒnstrʌkt]",
+                  "exampleEn": "There are plans to construct a new road bridge across the river.",
+                  "exampleZh": "有计划要建造一条新的跨河公路桥。",
+                  "phrase": "construct validity",
+                  "phraseZh": "结构效度；建构效度"
+                },
+                {
+                  "id": "consume",
+                  "word": "consume",
+                  "ipa": "/kənˈsuːm/",
+                  "pos": "v",
+                  "cn": "v. 消耗；消费",
+                  "exampleEn": "Modern homes consume less energy than before.",
+                  "exampleZh": "现代家庭消耗的能源比以前少。",
+                  "phrase": "consume energy",
+                  "phraseZh": "消耗能源"
+                },
+                {
+                  "id": "contemporary",
+                  "word": "contemporary",
+                  "ipa": "/kənˈtempərəri/",
+                  "pos": "adj",
+                  "cn": "adj. 当代的；同时代的",
+                  "exampleEn": "The museum shows contemporary art.",
+                  "exampleZh": "这家博物馆展出当代艺术。",
+                  "phrase": "contemporary art",
+                  "phraseZh": "当代艺术"
+                },
+                {
+                  "id": "contradict",
+                  "word": "contradict",
+                  "ipa": "/ˌkɒntrəˈdɪkt/",
+                  "pos": "v",
+                  "cn": "v. 反驳， 驳斥； 与…发生矛盾； 相抵触",
+                  "exampleEn": "The new data contradict our first idea.",
+                  "exampleZh": "新数据与我们的第一个想法相矛盾。",
+                  "phrase": "contradict oneself",
+                  "phraseZh": "自相矛盾"
+                },
+                {
+                  "id": "controversial",
+                  "word": "controversial",
+                  "ipa": "/ˌkɒntrəˈvɜːʃl/",
+                  "pos": "adj",
+                  "cn": "adj. 争论的",
+                  "exampleEn": "The new school rule was controversial at first.",
+                  "exampleZh": "新校规一开始颇有争议。",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            },
+            {
+              "id": "ielts-c2-l3",
+              "title": "融会贯通",
+              "words": [
+                {
+                  "id": "convert",
+                  "word": "convert",
+                  "ipa": "/kənˈvɜːt/",
+                  "pos": "v",
+                  "cn": "v. 改变信仰， 皈依； 转变， 转化； 改装",
+                  "exampleEn": "We convert the notes into a clear chart.",
+                  "exampleZh": "我们把笔记转换成清晰的图表。",
+                  "phrase": "convert into",
+                  "phraseZh": "使转变；把…转化成；折合"
+                },
+                {
+                  "id": "crucial",
+                  "word": "crucial",
+                  "ipa": "/ˈkruːʃl/",
+                  "pos": "adj",
+                  "cn": "adj. 决定性的； 至关重要的",
+                  "exampleEn": "The conservation of tropical forests is of crucial importance .",
+                  "exampleZh": "保护热带雨林至关重要。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "decline",
+                  "word": "decline",
+                  "ipa": "/dɪˈklaɪn/",
+                  "pos": "n&v",
+                  "cn": "n&v. 下降， 减少； 衰退， 衰落",
+                  "exampleEn": "The number of birds began to decline.",
+                  "exampleZh": "鸟的数量开始下降。",
+                  "phrase": "on the decline",
+                  "phraseZh": "在走下坡路；在衰退中"
+                },
+                {
+                  "id": "deduce",
+                  "word": "deduce",
+                  "ipa": "/dɪˈdjuːs/",
+                  "pos": "v",
+                  "cn": "v. 演绎， 推断",
+                  "exampleEn": "From the results, we can deduce the cause.",
+                  "exampleZh": "从结果中，我们可以推断出原因。",
+                  "phrase": "deduce from",
+                  "phraseZh": "推断；从…得出结论"
+                },
+                {
+                  "id": "define",
+                  "word": "define",
+                  "ipa": "/dɪˈfaɪn/",
+                  "pos": "vt",
+                  "cn": "vt. 下定义； 限定",
+                  "exampleEn": "Can you define this word in English?",
+                  "exampleZh": "你能用英文给这个单词下定义吗？",
+                  "phrase": "define as",
+                  "phraseZh": "vt. 解释为"
+                },
+                {
+                  "id": "demonstrate",
+                  "word": "demonstrate",
+                  "ipa": "/ˈdemənstreɪt/",
+                  "pos": "v",
+                  "cn": "v. 论证， 证实； 演示， 说明； 举行示威游行",
+                  "exampleEn": "She will demonstrate how the experiment works.",
+                  "exampleZh": "她会演示这个实验怎么做。",
+                  "phrase": "",
+                  "phraseZh": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts-c3",
+          "title": "第三章 · 研究与社会",
+          "subtitle": "在复杂文本里辨认观点与证据",
+          "reward": {
+            "points": 20,
+            "items": {
+              "rose": 2,
+              "cat": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "ielts-c3-l1",
+              "title": "小试身手",
+              "words": [
+                {
+                  "id": "derive",
+                  "word": "derive",
+                  "ipa": "/dɪˈraɪv/",
+                  "pos": "v",
+                  "cn": "v. 取得； 起源",
+                  "exampleEn": "Mr. Ying is one of those happy people who derive pleasure from helping others.",
+                  "exampleZh": "英先生是那种助人为乐的快活人。",
+                  "phrase": "derive from",
+                  "phraseZh": "源出，来自，得自；衍生于"
+                },
+                {
+                  "id": "deviate",
+                  "word": "deviate",
+                  "ipa": "/ˈdiːvɪeɪt/",
+                  "pos": "v",
+                  "cn": "v. 背离，偏离",
+                  "exampleEn": "Do not deviate from the plan without a good reason.",
+                  "exampleZh": "没有充分理由，不要偏离计划。",
+                  "phrase": "deviate from",
+                  "phraseZh": "偏离；脱离"
+                },
+                {
+                  "id": "diminish",
+                  "word": "diminish",
+                  "ipa": "/dɪˈmɪnɪʃ/",
+                  "pos": "v",
+                  "cn": "v. 减少； 降低； 贬低， 轻视",
+                  "exampleEn": "The noise began to diminish after sunset.",
+                  "exampleZh": "日落后噪音开始减弱。",
+                  "phrase": "diminish inflammation",
+                  "phraseZh": "消炎"
+                },
+                {
+                  "id": "discriminate",
+                  "word": "discriminate",
+                  "ipa": "/dɪsˈkrɪmɪn3ɪt/",
+                  "pos": "v",
+                  "cn": "v. 区别； 歧视",
+                  "exampleEn": "Young children learn to discriminate between shapes and colors.",
+                  "exampleZh": "幼儿学习区分形状和颜色。",
+                  "phrase": "discriminate against",
+                  "phraseZh": "歧视；排斥"
+                },
+                {
+                  "id": "diverse",
+                  "word": "diverse",
+                  "ipa": "/daɪˈvɜːs/",
+                  "pos": "adj",
+                  "cn": "adj. 不同的， 多样的",
+                  "exampleEn": "subjects as diverse as pop music and archaeology",
+                  "exampleZh": "像流行音乐和考古学这样各不相同的学科",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "dominate",
+                  "word": "dominate",
+                  "ipa": "/ˈdɒmɪneɪt/",
+                  "pos": "v",
+                  "cn": "v. 支配， 统治； 耸立于",
+                  "exampleEn": "A few large trees dominate the forest canopy.",
+                  "exampleZh": "几棵大树主导了森林的树冠层。",
+                  "phrase": "dominate the market",
+                  "phraseZh": "欺行霸市"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c3-l2",
+              "title": "渐入佳境",
+              "words": [
+                {
+                  "id": "eliminate",
+                  "word": "eliminate",
+                  "ipa": "/ɪˈlɪmɪneɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 消灭， 消除； 淘汰",
+                  "exampleEn": "We need to eliminate errors before sharing the report.",
+                  "exampleZh": "分享报告前，我们需要消除错误。",
+                  "phrase": "eliminate poverty",
+                  "phraseZh": "消除贫困"
+                },
+                {
+                  "id": "emerge",
+                  "word": "emerge",
+                  "ipa": "/iˈmɜːdʒ/",
+                  "pos": "vi",
+                  "cn": "vi. 出现； 显露， 暴露",
+                  "exampleEn": "The flowers emerge in the spring.",
+                  "exampleZh": "花儿在春天开放。",
+                  "phrase": "emerge from",
+                  "phraseZh": "自…出现；从…显露出来"
+                },
+                {
+                  "id": "empirical",
+                  "word": "empirical",
+                  "ipa": "/ɪmˈpɪrɪkl/",
+                  "pos": "adj",
+                  "cn": "adj. 经验主义的， 以经验为依据的",
+                  "exampleEn": "The study provides empirical evidence for the idea.",
+                  "exampleZh": "这项研究为这个想法提供了实证证据。",
+                  "phrase": "empirical study",
+                  "phraseZh": "实证研究；经验研究"
+                },
+                {
+                  "id": "encounter",
+                  "word": "encounter",
+                  "ipa": "/ɪnˈkauntə(r)/",
+                  "pos": "vt&n",
+                  "cn": "vt&n. 遭遇， 遇到",
+                  "exampleEn": "We may encounter new words in every story.",
+                  "exampleZh": "我们会在每个故事里遇到新单词。",
+                  "phrase": "encounter with",
+                  "phraseZh": "遭遇，遇到"
+                },
+                {
+                  "id": "enhance",
+                  "word": "enhance",
+                  "ipa": "/ɪnˈhɑːns/",
+                  "pos": "vt",
+                  "cn": "vt. 提高， 增强， 增进",
+                  "exampleEn": "Good lighting will enhance any room.",
+                  "exampleZh": "良好的照明能给房间增色不少。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "ensure",
+                  "word": "ensure",
+                  "ipa": "/ɪnˈʃuə(r)/",
+                  "pos": "vt",
+                  "cn": "vt. 确保， 保证； 担保； 赋予",
+                  "exampleEn": "facilities to ensure the safety of cyclists",
+                  "exampleZh": "确保骑车人安全的设施",
+                  "phrase": "ensure public security",
+                  "phraseZh": "保安"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c3-l3",
+              "title": "融会贯通",
+              "words": [
+                {
+                  "id": "evaluate",
+                  "word": "evaluate",
+                  "ipa": "/ɪˈvæljʊeɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 评价， 估价",
+                  "exampleEn": "You should be able to evaluate your own work.",
+                  "exampleZh": "你应该能够评估自己的工作。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "evident",
+                  "word": "evident",
+                  "ipa": "/ˈevɪdənt/",
+                  "pos": "adj",
+                  "cn": "adj. 明显的；清楚的",
+                  "exampleEn": "It is evident from the data that the idea works.",
+                  "exampleZh": "从数据可以明显看出这个想法有效。",
+                  "phrase": "it is evident that",
+                  "phraseZh": "很明显…"
+                },
+                {
+                  "id": "evolve",
+                  "word": "evolve",
+                  "ipa": "/iˈvɒlv/",
+                  "pos": "v",
+                  "cn": "v. 逐渐形成； 演变， 进化",
+                  "exampleEn": "Languages evolve as people use them.",
+                  "exampleZh": "语言会随着人们的使用而演变。",
+                  "phrase": "evolve into",
+                  "phraseZh": "vt. 发展成，进化成"
+                },
+                {
+                  "id": "exceed",
+                  "word": "exceed",
+                  "ipa": "/ɪkˈsiːd/",
+                  "pos": "v",
+                  "cn": "v. 超过， 胜过",
+                  "exampleEn": "Working hours must not exceed 42 hours a week.",
+                  "exampleZh": "工作时间每周不得超过42小时。",
+                  "phrase": "exceed in",
+                  "phraseZh": "在…方面超过"
+                },
+                {
+                  "id": "exclude",
+                  "word": "exclude",
+                  "ipa": "/ɪkˈskluːd/",
+                  "pos": "vt",
+                  "cn": "vt. 把…排斥在外； 将排除， 不包括",
+                  "exampleEn": "The judges decided to exclude evidence which had been unfairly attained.",
+                  "exampleZh": "法官裁决不接纳以不正当手段获取的证据。",
+                  "phrase": "",
+                  "phraseZh": ""
+                },
+                {
+                  "id": "expand",
+                  "word": "expand",
+                  "ipa": "/ɪkˈspænd/",
+                  "pos": "v",
+                  "cn": "v. 膨胀， 扩张； 张开， 展开； 详述",
+                  "exampleEn": "Reading widely can expand your vocabulary.",
+                  "exampleZh": "广泛阅读可以扩大你的词汇量。",
+                  "phrase": "expand market",
+                  "phraseZh": "开拓市场"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts-c4",
+          "title": "第四章 · 概念与分析",
+          "subtitle": "从抽象概念到具体分析，扩展学术表达",
+          "reward": {
+            "points": 20,
+            "items": {
+              "kelp": 2,
+              "turtle": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "ielts-c4-l1",
+              "title": "范围与程度",
+              "words": [
+                {
+                  "id": "abstract",
+                  "word": "abstract",
+                  "ipa": "/ˈæbstrækt/",
+                  "pos": "adj",
+                  "cn": "adj. 抽象的；",
+                  "exampleEn": "The idea of time is abstract, so we use a clock to picture it.",
+                  "exampleZh": "时间的概念很抽象，所以我们用钟表来把它画出来。",
+                  "phrase": "abstract idea",
+                  "phraseZh": "抽象的想法"
+                },
+                {
+                  "id": "accumulate",
+                  "word": "accumulate",
+                  "ipa": "/əˈkjuːmjəleɪt/",
+                  "pos": "v",
+                  "cn": "v. 积累； 堆积",
+                  "exampleEn": "Small daily habits accumulate into big progress.",
+                  "exampleZh": "每天的小习惯会积累成大进步。",
+                  "phrase": "accumulate knowledge",
+                  "phraseZh": "积累知识"
+                },
+                {
+                  "id": "acknowledge",
+                  "word": "acknowledge",
+                  "ipa": "/əkˈnɒlɪdʒ/",
+                  "pos": "v",
+                  "cn": "v. 承认， 确认； 致意； 感谢",
+                  "exampleEn": "We should acknowledge our mistakes and try again.",
+                  "exampleZh": "我们应该承认错误，然后重新尝试。",
+                  "phrase": "acknowledge a fact",
+                  "phraseZh": "承认事实"
+                },
+                {
+                  "id": "adequate",
+                  "word": "adequate",
+                  "ipa": "/ˈædɪkwət/",
+                  "pos": "adj",
+                  "cn": "adj. 充足的； 合适的， 合格的",
+                  "exampleEn": "The school garden has adequate water for all the flowers.",
+                  "exampleZh": "学校花园有充足的水来浇所有花。",
+                  "phrase": "adequate food",
+                  "phraseZh": "充足的食物"
+                },
+                {
+                  "id": "alter",
+                  "word": "alter",
+                  "ipa": "/ˈɔːltə(r)/",
+                  "pos": "vt",
+                  "cn": "vt. 改变； 变动",
+                  "exampleEn": "Adding more trees can alter the climate of a school yard.",
+                  "exampleZh": "种更多树可以改变校园小气候。",
+                  "phrase": "alter a plan",
+                  "phraseZh": "改变计划"
+                },
+                {
+                  "id": "apparent",
+                  "word": "apparent",
+                  "ipa": "/əˈpærənt/",
+                  "pos": "adj",
+                  "cn": "adj. 显然的； 表面上的",
+                  "exampleEn": "It was apparent from the dark clouds that rain was coming.",
+                  "exampleZh": "从乌云可以明显看出要下雨了。",
+                  "phrase": "apparent reason",
+                  "phraseZh": "明显的原因"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c4-l2",
+              "title": "观点与证据",
+              "words": [
+                {
+                  "id": "approximate",
+                  "word": "approximate",
+                  "ipa": "/əˈprɒksɪmət/",
+                  "pos": "adj",
+                  "cn": "adj. 近似的[ə'prɒksɪm3ɪt]",
+                  "exampleEn": "The approximate number of students in the hall is two hundred.",
+                  "exampleZh": "大厅里的学生人数大约有两百人。",
+                  "phrase": "approximate number",
+                  "phraseZh": "大约的数量"
+                },
+                {
+                  "id": "aspect",
+                  "word": "aspect",
+                  "ipa": "/ˈæspekt/",
+                  "pos": "n",
+                  "cn": "n. 方面； 朝向， 方向； 外貌， 外观样子",
+                  "exampleEn": "a south-facing aspect",
+                  "exampleZh": "朝南方向",
+                  "phrase": "every aspect of",
+                  "phraseZh": "……的各个方面"
+                },
+                {
+                  "id": "assert",
+                  "word": "assert",
+                  "ipa": "/əˈsɜːt/",
+                  "pos": "v",
+                  "cn": "v. 断言， 声称； 坚持",
+                  "exampleEn": "She can assert her idea clearly in class.",
+                  "exampleZh": "她能在课堂上清楚地表达自己的观点。",
+                  "phrase": "assert an opinion",
+                  "phraseZh": "表达观点"
+                },
+                {
+                  "id": "attribute",
+                  "word": "attribute",
+                  "ipa": "/əˈtrɪbjʊːt/",
+                  "pos": "vt",
+                  "cn": "vt. 把…归于['ætrIbjʊːt]",
+                  "exampleEn": "We attribute the good harvest to the careful work of the farmers.",
+                  "exampleZh": "我们把丰收归功于农民的细心劳作。",
+                  "phrase": "attribute to",
+                  "phraseZh": "归因于"
+                },
+                {
+                  "id": "authority",
+                  "word": "authority",
+                  "ipa": "/ɔːˈθɒrəti/",
+                  "pos": "n",
+                  "cn": "n. 权力，管辖权；",
+                  "exampleEn": "The local authority built a new park for families.",
+                  "exampleZh": "当地政府为家庭建了一座新公园。",
+                  "phrase": "local authority",
+                  "phraseZh": "地方当局"
+                },
+                {
+                  "id": "strategy",
+                  "word": "strategy",
+                  "ipa": "/ˈstrætədʒi/",
+                  "pos": "n",
+                  "cn": "n. 战略， 策略",
+                  "exampleEn": "Our strategy is to read the question twice.",
+                  "exampleZh": "我们的策略是把题目读两遍。",
+                  "phrase": "learning strategy",
+                  "phraseZh": "学习策略"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c4-l3",
+              "title": "特征与结构",
+              "words": [
+                {
+                  "id": "capable",
+                  "word": "capable",
+                  "ipa": "/ˈkeɪpəbl/",
+                  "pos": "adj",
+                  "cn": "adj. 有能力的； 能够的",
+                  "exampleEn": "Even a ten-year-old is capable of looking after a small plant.",
+                  "exampleZh": "即使是十岁的孩子也有能力照顾一株小植物。",
+                  "phrase": "be capable of",
+                  "phraseZh": "有能力做"
+                },
+                {
+                  "id": "category",
+                  "word": "category",
+                  "ipa": "/ˈkætəgəri/",
+                  "pos": "n",
+                  "cn": "n. 种类； 类别； 范畴",
+                  "exampleEn": "Which category does this book belong to, story or science?",
+                  "exampleZh": "这本书属于哪个类别，故事还是科学？",
+                  "phrase": "book category",
+                  "phraseZh": "图书类别"
+                },
+                {
+                  "id": "characteristic",
+                  "word": "characteristic",
+                  "ipa": "/ˌkærəktəˈrɪstɪk/",
+                  "pos": "adj",
+                  "cn": "adj. 特有的； 典型的",
+                  "exampleEn": "Long ears are a characteristic of rabbits.",
+                  "exampleZh": "长耳朵是兔子的一个特征。",
+                  "phrase": "key characteristic",
+                  "phraseZh": "主要特征"
+                },
+                {
+                  "id": "circumstance",
+                  "word": "circumstance",
+                  "ipa": "/ˈsɜːkəmstəns/",
+                  "pos": "n",
+                  "cn": "n. 环境；",
+                  "exampleEn": "Under this circumstance, we should wait for the teacher.",
+                  "exampleZh": "在这种情况下，我们应该等老师来。",
+                  "phrase": "in this circumstance",
+                  "phraseZh": "在这种情况下"
+                },
+                {
+                  "id": "collapse",
+                  "word": "collapse",
+                  "ipa": "/kəˈlæps/",
+                  "pos": "v&n",
+                  "cn": "v&n. 坍塌， 崩溃； 晕倒",
+                  "exampleEn": "The paper tower may collapse if we add more blocks.",
+                  "exampleZh": "如果我们再加积木，纸塔可能会倒塌。",
+                  "phrase": "collapse suddenly",
+                  "phraseZh": "突然倒塌"
+                },
+                {
+                  "id": "complex",
+                  "word": "complex",
+                  "ipa": "/ˈkɒmpleks/",
+                  "pos": "n",
+                  "cn": "n. 综合体，集合体；建筑群；",
+                  "exampleEn": "A forest is a complex system of plants, animals, and weather.",
+                  "exampleZh": "森林是一个由植物、动物和天气组成的复杂系统。",
+                  "phrase": "complex problem",
+                  "phraseZh": "复杂的问题"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts-c5",
+          "title": "第五章 · 证据与论证",
+          "subtitle": "用数据、标准与多种角度支持观点",
+          "reward": {
+            "points": 20,
+            "items": {
+              "morning_glory": 2,
+              "foal": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "ielts-c5-l1",
+              "title": "整体与结论",
+              "words": [
+                {
+                  "id": "component",
+                  "word": "component",
+                  "ipa": "/kəmˈpəunənt/",
+                  "pos": "n",
+                  "cn": "n. 成分；",
+                  "exampleEn": "Water is an important component of every living thing.",
+                  "exampleZh": "水是每个生物的重要组成部分。",
+                  "phrase": "a key component",
+                  "phraseZh": "关键组成部分"
+                },
+                {
+                  "id": "comprehensive",
+                  "word": "comprehensive",
+                  "ipa": "/ˌkɒmprɪˈhensɪv/",
+                  "pos": "adj",
+                  "cn": "adj. 全面的， 广泛的； 综合的； 包容的",
+                  "exampleEn": "Our teacher made a comprehensive list of books for the reading month.",
+                  "exampleZh": "老师为读书月列了一份全面的书单。",
+                  "phrase": "comprehensive plan",
+                  "phraseZh": "全面的计划"
+                },
+                {
+                  "id": "conclude",
+                  "word": "conclude",
+                  "ipa": "/kənˈkluːd/",
+                  "pos": "v",
+                  "cn": "v. 推断出； 作结论",
+                  "exampleEn": "We can conclude from the experiment that plants need light.",
+                  "exampleZh": "我们可以从实验得出结论：植物需要光。",
+                  "phrase": "conclude with",
+                  "phraseZh": "以……结束"
+                },
+                {
+                  "id": "conventional",
+                  "word": "conventional",
+                  "ipa": "/kənˈvenʃənl/",
+                  "pos": "adj",
+                  "cn": "adj. 普通的， 习惯的； 常规的， 因循守旧的， 传统的",
+                  "exampleEn": "A bicycle is a conventional way to travel around our town.",
+                  "exampleZh": "自行车是在我们镇上出行的一种传统方式。",
+                  "phrase": "conventional method",
+                  "phraseZh": "传统方法"
+                },
+                {
+                  "id": "coordinate",
+                  "word": "coordinate",
+                  "ipa": "/kəuˈɔːdɪneɪt/",
+                  "pos": "v",
+                  "cn": "v. 调整，协调[kəʊ'ɔːdɪnət]",
+                  "exampleEn": "We coordinate our actions to finish the group project.",
+                  "exampleZh": "我们协调行动来完成小组项目。",
+                  "phrase": "coordinate with others",
+                  "phraseZh": "与他人协调"
+                },
+                {
+                  "id": "core",
+                  "word": "core",
+                  "ipa": "/kɔː(r)/",
+                  "pos": "n",
+                  "cn": "n. 果心，果核；中心部分；核心，要点，精髓",
+                  "exampleEn": "Reading and thinking are at the core of learning.",
+                  "exampleZh": "阅读和思考是学习的核心。",
+                  "phrase": "at the core of",
+                  "phraseZh": "是……的核心"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c5-l2",
+              "title": "数据与检测",
+              "words": [
+                {
+                  "id": "correspond",
+                  "word": "correspond",
+                  "ipa": "/ˌkɒrəˈspɒnd/",
+                  "pos": "vi",
+                  "cn": "vi. 相一致， 符合； 通信； 相当于， 相应",
+                  "exampleEn": "The number of chairs should correspond with the number of students.",
+                  "exampleZh": "椅子的数量应该与学生人数一致。",
+                  "phrase": "correspond with",
+                  "phraseZh": "与……一致"
+                },
+                {
+                  "id": "criterion",
+                  "word": "criterion",
+                  "ipa": "/kraɪˈtɪəriən/",
+                  "pos": "n",
+                  "cn": "n. 标准， 准则",
+                  "exampleEn": "Clear handwriting is one criterion for the poster contest.",
+                  "exampleZh": "字迹工整是海报比赛的一条标准。",
+                  "phrase": "meet the criterion",
+                  "phraseZh": "达到标准"
+                },
+                {
+                  "id": "data",
+                  "word": "data",
+                  "ipa": "/ˈdeɪtə/",
+                  "pos": "n",
+                  "cn": "n. 数据； 资料",
+                  "exampleEn": "We record the temperature data in a small notebook every day.",
+                  "exampleZh": "我们每天在小本子上记录温度数据。",
+                  "phrase": "collect data",
+                  "phraseZh": "收集数据"
+                },
+                {
+                  "id": "debate",
+                  "word": "debate",
+                  "ipa": "/dɪˈbeɪt/",
+                  "pos": "n&v",
+                  "cn": "n&v. 争论， 辩论",
+                  "exampleEn": "Our class will have a debate about whether homework is helpful.",
+                  "exampleZh": "我们班将就家庭作业是否有帮助进行辩论。",
+                  "phrase": "debate on",
+                  "phraseZh": "关于……进行辩论"
+                },
+                {
+                  "id": "detect",
+                  "word": "detect",
+                  "ipa": "/dɪˈtekt/",
+                  "pos": "vt",
+                  "cn": "vt. 发现， 察觉； 侦查， 探测",
+                  "exampleEn": "Dogs can detect many different smells.",
+                  "exampleZh": "狗能察觉许多不同的气味。",
+                  "phrase": "detect a change",
+                  "phraseZh": "察觉变化"
+                },
+                {
+                  "id": "dimension",
+                  "word": "dimension",
+                  "ipa": "/daɪˈmenʃn;dɪˈmenʃn/",
+                  "pos": "n",
+                  "cn": "n. 尺寸，度；方面，特点；维，元；",
+                  "exampleEn": "The new garden added another dimension to our school.",
+                  "exampleZh": "新花园为我们的学校增添了新的层面。",
+                  "phrase": "new dimension",
+                  "phraseZh": "新的层面"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c5-l3",
+              "title": "分布与估计",
+              "words": [
+                {
+                  "id": "distinct",
+                  "word": "distinct",
+                  "ipa": "/dɪsˈtɪŋkt/",
+                  "pos": "adj",
+                  "cn": "adj. 清楚的， 明显的； 有区别的， 不同的",
+                  "exampleEn": "The two sounds are distinct, so we can tell them apart.",
+                  "exampleZh": "这两个声音明显不同，所以我们可以分辨它们。",
+                  "phrase": "distinct from",
+                  "phraseZh": "与……不同"
+                },
+                {
+                  "id": "distribute",
+                  "word": "distribute",
+                  "ipa": "/dɪˈstrɪbjuːt;ˈdɪstrɪbjuːt/",
+                  "pos": "vt",
+                  "cn": "vt. 分发， 分配， 分送； 散布， 分布； 分类， 分区",
+                  "exampleEn": "The teacher will distribute the notebooks to the class.",
+                  "exampleZh": "老师会把笔记本分发给全班。",
+                  "phrase": "distribute books",
+                  "phraseZh": "分发书本"
+                },
+                {
+                  "id": "economy",
+                  "word": "economy",
+                  "ipa": "/ɪˈkɒnəmɪ/",
+                  "pos": "n",
+                  "cn": "n. 经济；节约",
+                  "exampleEn": "Learning to save energy is good for the local economy.",
+                  "exampleZh": "学会节约能源对当地经济有好处。",
+                  "phrase": "local economy",
+                  "phraseZh": "当地经济"
+                },
+                {
+                  "id": "element",
+                  "word": "element",
+                  "ipa": "/ˈelɪmənt/",
+                  "pos": "n",
+                  "cn": "n. 要素； 元素； [the -s] 基本原理",
+                  "exampleEn": "Water is a key element of life.",
+                  "exampleZh": "水是生命的关键元素。",
+                  "phrase": "a basic element",
+                  "phraseZh": "基本元素"
+                },
+                {
+                  "id": "estimate",
+                  "word": "estimate",
+                  "ipa": "/ˈestɪmeɪt/",
+                  "pos": "v",
+                  "cn": "v. 估计，估量；估价；评价['estImət]",
+                  "exampleEn": "Can you estimate how many books are on the shelf?",
+                  "exampleZh": "你能估计书架上有多少本书吗？",
+                  "phrase": "rough estimate",
+                  "phraseZh": "粗略估计"
+                },
+                {
+                  "id": "ethnic",
+                  "word": "ethnic",
+                  "ipa": "/ˈeθnɪk/",
+                  "pos": "adj",
+                  "cn": "adj. 种族的；人种学的",
+                  "exampleEn": "Our school welcomes children from many ethnic groups.",
+                  "exampleZh": "我们学校欢迎来自许多民族的孩子们。",
+                  "phrase": "ethnic food",
+                  "phraseZh": "民族风味餐"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ielts-c6",
+          "title": "第六章 · 方法与推演",
+          "subtitle": "研究、解释与验证，走进更完整的学术世界",
+          "reward": {
+            "points": 20,
+            "items": {
+              "fruit_tree": 2,
+              "fox": 1
+            }
+          },
+          "lessons": [
+            {
+              "id": "ielts-c6-l1",
+              "title": "框架与生成",
+              "words": [
+                {
+                  "id": "framework",
+                  "word": "framework",
+                  "ipa": "/ˈfreɪmwɜːk/",
+                  "pos": "n",
+                  "cn": "n. 构架，框架",
+                  "exampleEn": "The toy bridge has a strong framework of wooden sticks.",
+                  "exampleZh": "这座玩具桥有一个坚固的木棍框架。",
+                  "phrase": "a clear framework",
+                  "phraseZh": "清晰的框架"
+                },
+                {
+                  "id": "function",
+                  "word": "function",
+                  "ipa": "/ˈfʌŋkʃn/",
+                  "pos": "vi",
+                  "cn": "vi. 运行，起作用",
+                  "exampleEn": "The main function of a schoolbag is to carry books.",
+                  "exampleZh": "书包的主要功能是装书。",
+                  "phrase": "main function",
+                  "phraseZh": "主要功能"
+                },
+                {
+                  "id": "fundamental",
+                  "word": "fundamental",
+                  "ipa": "/ˌfʌndəˈmentl/",
+                  "pos": "adj",
+                  "cn": "adj. 基础的，基本的",
+                  "exampleEn": "Water is fundamental to all living things.",
+                  "exampleZh": "水对所有生物都至关重要。",
+                  "phrase": "fundamental change",
+                  "phraseZh": "根本变化"
+                },
+                {
+                  "id": "generate",
+                  "word": "generate",
+                  "ipa": "/ˈdʒenəreɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 发生， 产生； 引起， 导致",
+                  "exampleEn": "Many small windmills generate electricity for the village.",
+                  "exampleZh": "许多小风车为村庄发电。",
+                  "phrase": "generate electricity",
+                  "phraseZh": "发电"
+                },
+                {
+                  "id": "hypothesis",
+                  "word": "hypothesis",
+                  "ipa": "/haɪˈpɒθəsɪs/",
+                  "pos": "n",
+                  "cn": "n. 假设， 假定； 假说； 猜想",
+                  "exampleEn": "Our hypothesis is that plants grow faster with music.",
+                  "exampleZh": "我们的假设是植物听音乐会长得更快。",
+                  "phrase": "test a hypothesis",
+                  "phraseZh": "检验假设"
+                },
+                {
+                  "id": "identical",
+                  "word": "identical",
+                  "ipa": "/aɪˈdentɪkl/",
+                  "pos": "adj",
+                  "cn": "adj. 完全相同的， 同一的",
+                  "exampleEn": "The two twins wore identical blue jackets.",
+                  "exampleZh": "这对双胞胎穿着一模一样的蓝色外套。",
+                  "phrase": "identical with",
+                  "phraseZh": "与……相同"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c6-l2",
+              "title": "解释与整合",
+              "words": [
+                {
+                  "id": "illustrate",
+                  "word": "illustrate",
+                  "ipa": "/ˈɪləstreɪt/",
+                  "pos": "v",
+                  "cn": "v. 说明， 举例说明， 阐明； 给…作插图说明",
+                  "exampleEn": "The teacher used a drawing to illustrate how a seed grows.",
+                  "exampleZh": "老师用一幅画来说明种子如何生长。",
+                  "phrase": "illustrate a point",
+                  "phraseZh": "说明观点"
+                },
+                {
+                  "id": "trend",
+                  "word": "trend",
+                  "ipa": "/trend/",
+                  "pos": "vi",
+                  "cn": "vi. 伸向； 倾向",
+                  "exampleEn": "The trend shows more children reading every year.",
+                  "exampleZh": "这个趋势显示每年阅读的孩子越来越多。",
+                  "phrase": "a growing trend",
+                  "phraseZh": "一种增长的趋势"
+                },
+                {
+                  "id": "initial",
+                  "word": "initial",
+                  "ipa": "/ɪˈnɪʃl/",
+                  "pos": "adj",
+                  "cn": "adj. 最初的，开始的；词首的",
+                  "exampleEn": "My initial idea was to paint a cat, but I changed my mind.",
+                  "exampleZh": "我最初的想法是画一只猫，但后来改变了主意。",
+                  "phrase": "initial idea",
+                  "phraseZh": "最初的想法"
+                },
+                {
+                  "id": "integrate",
+                  "word": "integrate",
+                  "ipa": "/ˈɪntɪgreɪt/",
+                  "pos": "v",
+                  "cn": "v. 合并， 成为一体",
+                  "exampleEn": "The new library will integrate reading and art activities.",
+                  "exampleZh": "新图书馆将把阅读和艺术活动整合在一起。",
+                  "phrase": "integrate into",
+                  "phraseZh": "融入；整合到"
+                },
+                {
+                  "id": "interpret",
+                  "word": "interpret",
+                  "ipa": "/ɪnˈtɜːprɪt/",
+                  "pos": "v",
+                  "cn": "v. 解释， 说明； 口译， 翻译",
+                  "exampleEn": "We can interpret the picture as a story about friendship.",
+                  "exampleZh": "我们可以把这幅画解读为一个关于友谊的故事。",
+                  "phrase": "interpret data",
+                  "phraseZh": "解读数据"
+                },
+                {
+                  "id": "isolate",
+                  "word": "isolate",
+                  "ipa": "/ˈaɪsəleɪt/",
+                  "pos": "vt",
+                  "cn": "vt. 使隔离， 使孤立",
+                  "exampleEn": "Please isolate the broken toy from the other toys.",
+                  "exampleZh": "请把坏掉的玩具和其他玩具分开。",
+                  "phrase": "isolate from",
+                  "phraseZh": "与……隔离"
+                }
+              ]
+            },
+            {
+              "id": "ielts-c6-l3",
+              "title": "坚持与稳定",
+              "words": [
+                {
+                  "id": "justify",
+                  "word": "justify",
+                  "ipa": "/ˈdʒʌstɪfaɪ/",
+                  "pos": "v",
+                  "cn": "v. 证明…为正当的； 为…辩护",
+                  "exampleEn": "Please justify your answer with a reason from the story.",
+                  "exampleZh": "请用故事里的理由说明你的答案。",
+                  "phrase": "justify an answer",
+                  "phraseZh": "说明答案的理由"
+                },
+                {
+                  "id": "maintain",
+                  "word": "maintain",
+                  "ipa": "/meɪnˈteɪn/",
+                  "pos": "vt",
+                  "cn": "vt. 维持， 保持； 维修， 保养； 坚持， 主张； 赡养， 负担",
+                  "exampleEn": "We maintain our classroom garden by watering it every day.",
+                  "exampleZh": "我们每天给教室花园浇水来维护它。",
+                  "phrase": "maintain order",
+                  "phraseZh": "维持秩序"
+                },
+                {
+                  "id": "mechanism",
+                  "word": "mechanism",
+                  "ipa": "/ˈmekənɪzəm/",
+                  "pos": "n",
+                  "cn": "n. 机械装置； 机制， 机理； 办法",
+                  "exampleEn": "The lock has a simple mechanism that kids can understand.",
+                  "exampleZh": "这把锁有一个孩子们能理解的简单机械装置。",
+                  "phrase": "basic mechanism",
+                  "phraseZh": "基本机制"
+                },
+                {
+                  "id": "stable",
+                  "word": "stable",
+                  "ipa": "/ˈsteɪbl/",
+                  "pos": "adj",
+                  "cn": "adj. 稳定的，稳固的，安定的；沉稳的，持重的",
+                  "exampleEn": "The tower stays stable after we add a wide base.",
+                  "exampleZh": "我们在底部加宽后，塔变得稳固了。",
+                  "phrase": "remain stable",
+                  "phraseZh": "保持稳定"
+                },
+                {
+                  "id": "mutual",
+                  "word": "mutual",
+                  "ipa": "/ˈmjuːtʃuəl/",
+                  "pos": "adj",
+                  "cn": "adj. 相互的； 共同的",
+                  "exampleEn": "Good friends build mutual trust by listening to each other.",
+                  "exampleZh": "好朋友通过互相倾听建立彼此的信任。",
+                  "phrase": "mutual help",
+                  "phraseZh": "互相帮助"
+                },
+                {
+                  "id": "notion",
+                  "word": "notion",
+                  "ipa": "/ˈnəuʃn/",
+                  "pos": "n",
+                  "cn": "n. 概念， 观念； 想法",
+                  "exampleEn": "The old notion that the earth was flat is wrong.",
+                  "exampleZh": "地球是平的旧观念是错误的。",
+                  "phrase": "a common notion",
+                  "phraseZh": "一个普遍观念"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
