@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
 const css = read('src/stage1.css');
+const core = read('src/core.js');
 const app = read('src/app.js');
 const books = JSON.parse(read('src/wordbooks.json'));
 const mapSvg = read('src/map.svg');
@@ -32,6 +33,9 @@ ${css}
 <script>
 const BOOK_DATA = ${safeJson(books)};
 const MAP_SVG = ${safeJson(mapSvg)};
+</script>
+<script>
+${safeScript(core)}
 </script>
 <script>
 ${safeScript(app)}
