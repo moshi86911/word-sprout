@@ -2,16 +2,26 @@
 'use strict';
 
 /* ============================================================
-   芽芽岛：魔法生态岛 · 阶段 1–3
+   芽芽岛：魔法生态岛 · 儿童版
    - 地图首页、藏书馆、魔法学校、工坊、仓库、玩家之家、花园区、草地区、森林区、海洋区、保留区
-   - 四本词书：芽芽启蒙 18 词 / 校园生活体验 54 词 / CET-4 体验 108 词 / IELTS 学术体验 108 词
-   - 星叶积分、学识徽章、生态星、学业试炼、全岛点亮、实时保存
+   - 四本原创适龄词书：芽芽启蒙 18 词 / 校园生活体验 54 词 / 生活小达人 72 词 / 身边的世界 72 词（共 216 词）
+   - 星叶积分、学识徽章、生态星、间隔复习、学业试炼、全岛点亮、实时保存与存档导入导出
    ============================================================ */
 
+const Core = (typeof window !== 'undefined' && window.WordSproutCore) ? window.WordSproutCore : null;
+if(!Core) throw new Error('WordSproutCore 未加载');
+
+const {
+  DAILY_CAP, DAILY_GOAL, REPLAY_DAILY_CAP, REWARD, TRIAL_TOTAL, TRIAL_PASS,
+  GARDEN_MISSIONS, ZONE_MISSIONS, EMPTY_MISSIONS,
+  dateStr, todayStr, prevDayStr,
+  awardPoints, pointsForCorrect, pointsForComplete,
+  normalizeWordRec, answerCorrect, answerWrong, isWordDue,
+  defaultZoneState, defaultReserveState, ensureReserveState,
+  buildSaveFile, parseSaveFile
+} = Core;
+
 const BOOKS = BOOK_DATA.books;
-const SOURCES = BOOK_DATA.sources || [];
-const DAILY_CAP = 160;
-const DAILY_GOAL = 10;
 const STORE_KEY = 'wordsprout.state.v2';
 const V1_KEY = 'wordsprout.state.v1';
 const REST_MS = 20 * 60 * 1000;
@@ -92,40 +102,7 @@ const HABITAT_ZONES = ['garden','grassland','forest','ocean'];
 function itemZone(id){ const it = ITEMS[id]; return (it && it.zone) || 'garden'; }
 function itemName(id){ const it = ITEMS[id]; return it ? it.short || it.name : id; }
 function itemEmoji(id){ const it = ITEMS[id]; return it ? it.emoji : '🌱'; }
-function bookGlyph(id){ return ({ starter:'🌱', campus:'🎒', cet4:'🎓', ielts:'🌍' })[id] || '📘'; }
-
-const GARDEN_MISSIONS = [
-  { key:'plant2',     label:'种下 2 株植物' },
-  { key:'twoSpecies', label:'收集 2 种不同的花' },
-  { key:'bloom3',     label:'让 3 朵花开放' },
-  { key:'adopt1',     label:'领养 1 只小动物' },
-  { key:'decorate',   label:'放置 1 件花园装饰' }
-];
-const ZONE_MISSIONS = {
-  garden: GARDEN_MISSIONS,
-  grassland: [
-    { key:'vine1',     label:'搭好 1 个藤架' },
-    { key:'vine2',     label:'搭好 2 个藤架' },
-    { key:'grow1',     label:'养大 1 只家畜' },
-    { key:'twoSpecies', label:'收集 2 种家畜' },
-    { key:'fullRanch', label:'完成牧场全景（2 藤架 + 3 畜栏）' }
-  ],
-  forest: [
-    { key:'shrub2',    label:'种下 2 株灌木' },
-    { key:'tall1',     label:'种下 1 棵高树' },
-    { key:'animals2',  label:'收集 2 种森林动物' },
-    { key:'logs3',     label:'完成 3 条观察日志' },
-    { key:'fullLayers', label:'形成完整林层（6 个林位）' }
-  ],
-  ocean: [
-    { key:'seaweed2',  label:'种下 2 丛海藻' },
-    { key:'coral1',    label:'修复 1 处珊瑚' },
-    { key:'clean3',    label:'清理潮池 3 次' },
-    { key:'buddyGrow', label:'陪伴 1 位海洋伙伴长大' },
-    { key:'bayLog',    label:'完成海湾观察记录（3 条）' }
-  ]
-};
-const EMPTY_MISSIONS = (zone) => { const out = {}; (ZONE_MISSIONS[zone || 'garden'] || []).forEach(m => { out[m.key] = false; }); return out; };
+function bookGlyph(id){ return ({ starter:'🌱', campus:'🎒', life:'🏡', world:'🌍' })[id] || '📘'; }
 
 const RESERVE_OBSERVATIONS = [
   { key:'ancient_tree', name:'千年古树', emoji:'🌳', tone:'#E8F5E4', desc:'树冠像一把大伞，为整片原始森林遮雨。' },
@@ -139,8 +116,6 @@ const RESERVE_SITES = [
   { key:'amber', name:'远古琥珀', emoji:'🔶', tone:'#FFF3CC', steps:['擦亮表面','记录纹理'], desc:'透亮的琥珀里，封存着远古森林的一小块时光。' }
 ];
 const RESERVE_FERN_COUNT = 3;
-const TRIAL_TOTAL = 12;
-const TRIAL_PASS = 0.8;
 
 const ZONE_INFO = {
   school: {
@@ -195,11 +170,6 @@ const ZONE_INFO = {
 };
 
 /* ---------- tiny utilities ---------- */
-function dateStr(d){
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
-function todayStr(){ return dateStr(new Date()); }
-function prevDayStr(n){ const d = new Date(); d.setDate(d.getDate()-n); return dateStr(d); }
 function formatTime(ts){
   try{ return new Date(ts).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}); }
   catch(e){ return ''; }
@@ -269,178 +239,11 @@ let audioCtx = null;
 let chipTimer = null;
 let nextReminderAt = Date.now() + REST_MS;
 
-function fitArr(arr, len){
-  const out = Array.isArray(arr) ? arr.slice(0, len) : [];
-  while(out.length < len) out.push(null);
-  return out;
-}
-function defaultZoneState(zone){
-  if(zone === 'garden') return { unlocked:false, stars:0, plots:fitArr([], 6), pets:[], missions:EMPTY_MISSIONS('garden') };
-  if(zone === 'grassland') return { stars:0, beds:fitArr([], 2), animals:[], logs:[], missions:EMPTY_MISSIONS('grassland') };
-  if(zone === 'forest') return { stars:0, beds:fitArr([], 6), animals:[], logs:[], missions:EMPTY_MISSIONS('forest') };
-  return { stars:0, beds:fitArr([], 4), animals:[], logs:[], tidalCleans:0, missions:EMPTY_MISSIONS('ocean') };
-}
-function defaultReserveState(){
-  return {
-    observed:{}, sites:{}, ancientSeeds:0, ferns:fitArr([], RESERVE_FERN_COUNT), logs:[],
-    trial:{ passed:false, bestCorrect:0, attempts:0 }, lit:false, guardianBadge:false
-  };
-}
-function ensureReserveState(r){
-  const base = defaultReserveState();
-  const out = Object.assign({}, base, r || {});
-  out.observed = (out.observed && typeof out.observed === 'object') ? out.observed : {};
-  out.sites = (out.sites && typeof out.sites === 'object') ? out.sites : {};
-  out.ancientSeeds = Math.max(0, Number(out.ancientSeeds) || 0);
-  out.ferns = fitArr(out.ferns, RESERVE_FERN_COUNT);
-  out.logs = Array.isArray(out.logs) ? out.logs : [];
-  out.trial = Object.assign({ passed:false, bestCorrect:0, attempts:0 }, out.trial || {});
-  out.trial.passed = !!out.trial.passed;
-  out.trial.bestCorrect = Math.max(0, Number(out.trial.bestCorrect) || 0);
-  out.trial.attempts = Math.max(0, Number(out.trial.attempts) || 0);
-  out.lit = !!out.lit;
-  out.guardianBadge = !!out.guardianBadge;
-  return out;
-}
-function freshState(){
-  return {
-    version:2,
-    activeBookId:'starter',
-    wallet:{ starleaf:0, dailyEarned:0, dailyDate:todayStr() },
-    badges:{ total:0, lessonFirstClears:[] },
-    daily:{ date:todayStr(), goal:DAILY_GOAL, words:[], goalAwarded:false },
-    streak:{ count:0, lastGoalDate:null },
-    books:{},
-    zones:{
-      garden:defaultZoneState('garden'),
-      grassland:defaultZoneState('grassland'),
-      forest:defaultZoneState('forest'),
-      ocean:defaultZoneState('ocean'),
-      reserve:defaultReserveState()
-    },
-    inventory:{ seeds:{ daisy:1 }, tools:{ watering_can:1 }, cubs:{}, decor:{}, feed:{} },
-    collection:{ plants:[], animals:[], meta:{} },
-    companion:null,
-    session:null,
-    settings:{ sound:true, restReminder:true },
-    meta:{ createdAt:Date.now(), savedAt:null, migratedFromV1:false }
-  };
-}
-function ensureBooks(s){
-  BOOKS.forEach(book => {
-    if(!s.books[book.id]) s.books[book.id] = { words:{}, clearedLessons:[], chapters:{} };
-    const bp = s.books[book.id];
-    if(!bp.words) bp.words = {};
-    if(!Array.isArray(bp.clearedLessons)) bp.clearedLessons = [];
-    if(!bp.chapters) bp.chapters = {};
-    book.chapters.forEach(chapter => {
-      if(!bp.chapters[chapter.id]) bp.chapters[chapter.id] = { rewardClaimed:false };
-      chapter.lessons.forEach(lesson => {
-        lesson.words.forEach(w => {
-          const old = bp.words[w.id];
-          bp.words[w.id] = old ? Object.assign({ status:'new', correct:0, wrong:0, lastSeen:null }, old) : { status:'new', correct:0, wrong:0, lastSeen:null };
-        });
-      });
-    });
-  });
-}
-function normalizeState(saved){
-  const base = freshState();
-  const s = Object.assign(base, saved || {});
-  s.version = 2;
-  s.wallet = Object.assign({}, base.wallet, saved.wallet || {});
-  s.badges = Object.assign({}, base.badges, saved.badges || {});
-  if(!Array.isArray(s.badges.lessonFirstClears)) s.badges.lessonFirstClears = [];
-  s.daily = Object.assign({}, base.daily, saved.daily || {});
-  if(!Array.isArray(s.daily.words)) s.daily.words = [];
-  s.streak = Object.assign({}, base.streak, saved.streak || {});
-  const savedZones = (saved && saved.zones) || {};
-  const gz = Object.assign({}, defaultZoneState('garden'), savedZones.garden || {});
-  gz.plots = fitArr(gz.plots, 6);
-  gz.pets = Array.isArray(gz.pets) ? gz.pets.slice(0,4) : [];
-  gz.missions = Object.assign(EMPTY_MISSIONS('garden'), gz.missions || {});
-  const gs = Object.assign({}, defaultZoneState('grassland'), savedZones.grassland || {});
-  gs.beds = fitArr(gs.beds, 2);
-  gs.animals = Array.isArray(gs.animals) ? gs.animals.slice(0,3) : [];
-  gs.logs = Array.isArray(gs.logs) ? gs.logs : [];
-  gs.missions = Object.assign(EMPTY_MISSIONS('grassland'), gs.missions || {});
-  const fs = Object.assign({}, defaultZoneState('forest'), savedZones.forest || {});
-  fs.beds = fitArr(fs.beds, 6);
-  fs.animals = Array.isArray(fs.animals) ? fs.animals.slice(0,3) : [];
-  fs.logs = Array.isArray(fs.logs) ? fs.logs : [];
-  fs.missions = Object.assign(EMPTY_MISSIONS('forest'), fs.missions || {});
-  const oc = Object.assign({}, defaultZoneState('ocean'), savedZones.ocean || {});
-  oc.beds = fitArr(oc.beds, 4);
-  oc.animals = Array.isArray(oc.animals) ? oc.animals.slice(0,3) : [];
-  oc.logs = Array.isArray(oc.logs) ? oc.logs : [];
-  oc.tidalCleans = Number(oc.tidalCleans) || 0;
-  oc.missions = Object.assign(EMPTY_MISSIONS('ocean'), oc.missions || {});
-  const rv = ensureReserveState(savedZones.reserve);
-  s.zones = { garden:gz, grassland:gs, forest:fs, ocean:oc, reserve:rv };
-  s.inventory = { seeds:{}, tools:{}, cubs:{}, decor:{}, feed:{} };
-  ['seeds','tools','cubs','decor','feed'].forEach(k => {
-    s.inventory[k] = Object.assign({}, base.inventory[k], (saved.inventory && saved.inventory[k]) || {});
-  });
-  const coll = Object.assign({}, base.collection, saved.collection || {});
-  coll.plants = Array.isArray(coll.plants) ? coll.plants : [];
-  coll.animals = Array.isArray(coll.animals) ? coll.animals : [];
-  coll.meta = (coll.meta && typeof coll.meta === 'object') ? coll.meta : {};
-  s.collection = coll;
-  s.companion = (typeof s.companion === 'string' && s.companion) ? s.companion : null;
-  s.settings = Object.assign({}, base.settings, saved.settings || {});
-  s.meta = Object.assign({}, base.meta, saved.meta || {});
-  s.books = saved.books || {};
-  ensureBooks(s);
-  if(!BOOK_MAP[s.activeBookId]) s.activeBookId = 'starter';
-  if(s.session && (!Array.isArray(s.session.questions) || !s.session.questions.length || !s.session.step)) s.session = null;
-  return s;
-}
-function migrateV1(v1){
-  const s = freshState();
-  ensureBooks(s);
-  s.meta.migratedFromV1 = true;
-  s.wallet.starleaf = Math.min(DAILY_CAP, Math.max(0, Number(v1.xp) || 0));
-  s.settings.sound = !(v1.settings && v1.settings.sound === false);
-  if(v1.streak){
-    s.streak = { count:Number(v1.streak.count) || 0, lastGoalDate:v1.streak.lastGoalDate || null };
-  }
-  if(v1.daily && v1.daily.date === todayStr()){
-    const words = (v1.daily.words || []).filter(id => WORD_MAP.starter[id]).map(id => 'starter:' + id);
-    s.daily = { date:todayStr(), goal:DAILY_GOAL, words, goalAwarded:false };
-  }
-  const starter = s.books.starter;
-  BOOK_MAP.starter.chapters[0].lessons.forEach(l => {
-    l.words.forEach(w => {
-      const old = v1.words && v1.words[w.id];
-      if(old){
-        starter.words[w.id] = {
-          status: old.status || 'new',
-          correct: Number(old.correct) || 0,
-          wrong: Number(old.wrong) || 0,
-          lastSeen: old.lastSeen || null
-        };
-      }
-    });
-    if(l.words.every(w => starter.words[w.id].status === 'mastered')){
-      starter.clearedLessons.push(l.id);
-      s.badges.lessonFirstClears.push(l.id);
-    }
-  });
-  s.badges.total = s.badges.lessonFirstClears.length;
-  if(starter.clearedLessons.length === 3) starter.chapters['starter-c1'].rewardClaimed = true;
-  s.zones.garden.unlocked = s.badges.total >= 1;
-  return s;
-}
-function normalizeDay(s){
-  const target = s || state;
-  const today = todayStr();
-  if(target.wallet.dailyDate !== today){ target.wallet.dailyDate = today; target.wallet.dailyEarned = 0; }
-  if(target.daily.date !== today){ target.daily = { date:today, goal:DAILY_GOAL, words:[], goalAwarded:false }; }
-  const yesterday = prevDayStr(1);
-  if(target.streak.lastGoalDate && target.streak.lastGoalDate !== today && target.streak.lastGoalDate !== yesterday){
-    target.streak.count = 0;
-  }
-}
+function freshState(){ return Core.freshState(todayStr()); }
+function ensureBooks(s){ return Core.ensureBooks(s, BOOKS); }
+function normalizeState(saved){ return Core.normalizeState(saved, BOOKS, todayStr()); }
+function migrateV1(v1){ return Core.migrateV1(v1, BOOKS, todayStr()); }
+function normalizeDay(target){ return Core.normalizeDay(target || state, todayStr()); }
 function loadState(){
   let saved = null, v1 = null;
   try{
@@ -451,7 +254,7 @@ function loadState(){
       if(raw1) v1 = JSON.parse(raw1);
     }
   }catch(e){ storageOk = false; }
-  if(saved && saved.version === 2) return normalizeState(saved);
+  if(saved && (saved.version === 2 || saved.version === 3)) return normalizeState(saved);
   if(v1 && v1.version === 1){ setTimeout(() => toast('已把旧版学习进度迁移到新岛，欢迎回来！','success'), 500); return migrateV1(v1); }
   return freshState();
 }
@@ -577,19 +380,13 @@ function toast(message, tone){
 }
 
 /* ---------- economy & progress ---------- */
-function normalizeWalletDate(){
-  const today = todayStr();
-  if(state.wallet.dailyDate !== today){ state.wallet.dailyDate = today; state.wallet.dailyEarned = 0; }
-}
-function addPoints(amount){
-  normalizeWalletDate();
-  const remain = Math.max(0, DAILY_CAP - state.wallet.dailyEarned);
-  const got = Math.min(amount, remain);
-  state.wallet.starleaf += got;
-  state.wallet.dailyEarned += got;
+function normalizeWalletDate(){ Core.normalizeWallet(state.wallet, todayStr()); }
+function addPoints(amount, source){
+  const got = awardPoints(state.wallet, amount, source || 'first', todayStr());
   if(state.session && state.session.step !== 'result'){
     state.session.earnedPoints = (state.session.earnedPoints || 0) + got;
-    if(got < amount) state.session.capped = true;
+    if(got < amount && state.wallet.dailyEarned >= DAILY_CAP) state.session.capped = true;
+    if(source === 'replay' && got < amount) state.session.replayCapped = true;
   }
   return got;
 }
@@ -612,95 +409,46 @@ function maxFor(id){ const it = ITEMS[id]; return (it && it.max) ? it.max : 99; 
 function getBookProgress(bookId){ return state.books[bookId]; }
 function getWordRec(bookId, wordId){
   const bp = state.books[bookId];
-  if(!bp.words[wordId]) bp.words[wordId] = { status:'new', correct:0, wrong:0, lastSeen:null };
+  if(!bp.words[wordId]) bp.words[wordId] = normalizeWordRec(null);
   return bp.words[wordId];
 }
 function getWord(bookId, wordId){ return WORD_MAP[bookId] && WORD_MAP[bookId][wordId]; }
 function allWordsOfBook(book){ return book.chapters.flatMap(c => c.lessons.flatMap(l => l.words)); }
 function bookStats(bookId){
   const book = BOOK_MAP[bookId], bp = state.books[bookId];
-  let mastered = 0, reviews = 0, total = 0;
+  const now = Date.now();
+  let mastered = 0, reviews = 0, learning = 0, due = 0, total = 0;
   allWordsOfBook(book).forEach(w => {
     total++;
-    const st = getWordRec(bookId, w.id).status;
-    if(st === 'mastered') mastered++;
-    if(st === 'review') reviews++;
+    const rec = getWordRec(bookId, w.id);
+    if(rec.status === 'mastered') mastered++;
+    else if(rec.status === 'review') reviews++;
+    else if(rec.status === 'learning') learning++;
+    if(isWordDue(rec, now)) due++;
   });
-  return { cleared: bp.clearedLessons.length, lessons: book.lessonCount, chapters: book.chapterCount, mastered, reviews, total, words: total };
+  return { cleared: bp.clearedLessons.length, lessons: book.lessonCount, chapters: book.chapterCount, mastered, reviews, learning, due, total, words: total };
 }
 function findNextLesson(bookId){
   const book = BOOK_MAP[bookId], bp = state.books[bookId];
   for(const c of book.chapters) for(const l of c.lessons) if(!bp.clearedLessons.includes(l.id)) return { chapter:c, lesson:l };
   return null;
 }
-function reviewWordsForBook(bookId){
+function dueWordsForBook(bookId){
   const book = BOOK_MAP[bookId];
-  return allWordsOfBook(book).filter(w => getWordRec(bookId, w.id).status === 'review');
+  const now = Date.now();
+  return allWordsOfBook(book).filter(w => isWordDue(getWordRec(bookId, w.id), now));
 }
 function gardenUnlocked(){ return state.zones.garden.unlocked || state.badges.total >= 1; }
 function homeUnlocked(){ return state.badges.total >= 1; }
-function chapterCompleteCount(){
-  let n = 0;
-  BOOKS.forEach(book => {
-    const bp = state.books[book.id];
-    if(!bp) return;
-    book.chapters.forEach(ch => {
-      if(ch.lessons.every(l => bp.clearedLessons.includes(l.id))) n++;
-    });
-  });
-  return n;
-}
+function chapterCompleteCount(){ return Core.chapterCompleteCount(state, BOOKS); }
 function zonePets(zone){
   return zone === 'garden' ? state.zones.garden.pets : (state.zones[zone] ? state.zones[zone].animals : []);
 }
-function reserveBaseReady(){
-  return HABITAT_ZONES.every(z => (state.zones[z].stars || 0) >= 4) && chapterCompleteCount() >= 3;
-}
-function trialPassed(){ return !!(state.zones.reserve && state.zones.reserve.trial.passed); }
-function zoneUnlocked(zone){
-  if(zone === 'school') return true;
-  if(zone === 'home' || zone === 'garden') return state.badges.total >= 1;
-  if(zone === 'grassland') return state.zones.garden.stars >= 1 && state.badges.total >= 2;
-  if(zone === 'forest') return state.zones.grassland.stars >= 1 && state.badges.total >= 3;
-  if(zone === 'ocean') return state.zones.forest.stars >= 1 && chapterCompleteCount() >= 1;
-  if(zone === 'reserve') return reserveBaseReady() && trialPassed();
-  return false;
-}
-function unlockChecklist(zone){
-  if(zone === 'school') return [{ label:'默认开放', done:true }];
-  if(zone === 'home' || zone === 'garden'){
-    return [{ label:'学识徽章 ≥ 1（当前 ' + state.badges.total + '）', done:state.badges.total >= 1 }];
-  }
-  if(zone === 'grassland'){
-    return [
-      { label:'花园区生态星 ≥ 1（当前 ' + state.zones.garden.stars + '）', done:state.zones.garden.stars >= 1 },
-      { label:'学识徽章 ≥ 2（当前 ' + state.badges.total + '）', done:state.badges.total >= 2 }
-    ];
-  }
-  if(zone === 'forest'){
-    return [
-      { label:'草地区生态星 ≥ 1（当前 ' + state.zones.grassland.stars + '）', done:state.zones.grassland.stars >= 1 },
-      { label:'学识徽章 ≥ 3（当前 ' + state.badges.total + '）', done:state.badges.total >= 3 }
-    ];
-  }
-  if(zone === 'ocean'){
-    return [
-      { label:'森林区生态星 ≥ 1（当前 ' + state.zones.forest.stars + '）', done:state.zones.forest.stars >= 1 },
-      { label:'完成任意 1 个章节（当前 ' + chapterCompleteCount() + ' / 3）', done:chapterCompleteCount() >= 1 }
-    ];
-  }
-  const fourStar = HABITAT_ZONES.filter(z => state.zones[z].stars >= 4).length;
-  const trial = state.zones.reserve.trial;
-  const trialNote = trial.passed ? '，已通过' : (trial.attempts ? '，最佳 ' + trial.bestCorrect + ' / ' + TRIAL_TOTAL : '');
-  return [
-    { label:'四个主分区各 ≥ 4 星（当前 ' + fourStar + ' / 4）', done:fourStar >= 4 },
-    { label:'完成任意 3 个章节（当前 ' + chapterCompleteCount() + ' / 3）', done:chapterCompleteCount() >= 3 },
-    { label:'通过学业试炼（12 题，正确率 ≥ 80%' + trialNote + '）', done:!!trial.passed }
-  ];
-}
-function totalStars(){
-  return HABITAT_ZONES.reduce((sum, z) => sum + (state.zones[z].stars || 0), 0);
-}
+function reserveBaseReady(){ return Core.reserveBaseReady(state, BOOKS, HABITAT_ZONES); }
+function trialPassed(){ return Core.trialPassed(state); }
+function zoneUnlocked(zone){ return Core.zoneUnlocked(state, zone, BOOKS, HABITAT_ZONES); }
+function unlockChecklist(zone){ return Core.unlockChecklist(state, zone, BOOKS, HABITAT_ZONES); }
+function totalStars(){ return Core.totalStars(state, HABITAT_ZONES); }
 function recordCollection(kind, species, zone){
   if(!kind || !species) return;
   const arr = state.collection[kind];
@@ -994,7 +742,7 @@ function schoolView(){
   const st = bookStats(state.activeBookId);
   const pct = st.lessons ? Math.round(st.cleared / st.lessons * 100) : 0;
   const next = findNextLesson(state.activeBookId);
-  const reviewCount = st.reviews;
+  const reviewCount = st.due;
   const s = state.session;
   let ctaLabel = '开始学习';
   let ctaAction = 'start-next';
@@ -1007,7 +755,7 @@ function schoolView(){
     ctaLabel = '复习本词书第一关';
     ctaAction = 'start-next';
   }
-  const sessionBanner = s ? '<div class="session-banner"><span>📌 你有一节小关还没完成：' + esc(s.mode === 'review' ? '错词复习' : s.title) + (s.paused ? '（已暂停）' : '') + '</span><button class="btn btn-sun" type="button" data-action="resume-session">继续</button></div>' : '';
+  const sessionBanner = s ? '<div class="session-banner"><span>📌 你有一节小关还没完成：' + esc(s.mode === 'review' ? '复习盒子' : s.title) + (s.paused ? '（已暂停）' : '') + '</span><button class="btn btn-sun" type="button" data-action="resume-session">继续</button></div>' : '';
   const chapters = book.chapters.map((chapter, ci) => {
     const rec = bp.chapters[chapter.id] || { rewardClaimed:false };
     const rewardItems = Object.entries(chapter.reward.items || {}).map(([id, qty]) => ITEMS[id] ? ITEMS[id].emoji + ' ' + ITEMS[id].short + ' ×' + qty : '').filter(Boolean).join(' · ');
@@ -1019,7 +767,7 @@ function schoolView(){
         '<div class="lesson-dot">' + (cleared ? '✓' : (lesson.emoji || (li + 1))) + '</div>' +
         '<div class="lesson-info"><b>' + esc(lesson.title) + '</b><span>' + esc(wordsPreview) + '</span></div>' +
         '<span class="lesson-state">' + (cleared ? '已学成' : '可学习') + '</span>' +
-        '<button class="btn ' + (cleared ? 'btn-secondary' : 'btn-primary') + ' btn-sm" type="button" data-action="start-lesson" data-lesson="' + lesson.id + '">' + (cleared ? '再练一次' : '开始') + '</button>' +
+        '<button class="btn ' + (cleared ? 'btn-secondary' : 'btn-primary') + ' btn-sm" type="button" data-action="start-lesson" data-lesson="' + lesson.id + '">' + (cleared ? '复习一次' : '开始') + '</button>' +
       '</div>';
     }).join('');
     return '<section class="chapter-card">' +
@@ -1028,14 +776,14 @@ function schoolView(){
       lessons +
     '</section>';
   }).join('');
-  return '<div class="page-head"><div><p class="kicker">MAGIC SCHOOL</p><h1>魔法学校</h1><p>每一节 6 题小关结束后，都能带走星叶积分；第一次完成还会得到学识徽章。</p></div>' +
-    '<div class="page-actions"><button class="btn btn-secondary btn-sm" type="button" data-action="open-library">📚 藏书馆</button><button class="btn btn-secondary btn-sm" type="button" data-action="start-review"' + (reviewCount ? '' : ' disabled') + '>🔁 错词复习' + (reviewCount ? ' · ' + reviewCount : '') + '</button></div></div>' +
+  return '<div class="page-head"><div><p class="kicker">MAGIC SCHOOL</p><h1>魔法学校</h1><p>每节 6 题小关都能带走星叶积分；新词答对后会在 1 / 3 / 7 天后来复习盒回访，答错立即进复习盒。</p></div>' +
+    '<div class="page-actions"><button class="btn btn-secondary btn-sm" type="button" data-action="open-library">📚 藏书馆</button><button class="btn btn-secondary btn-sm" type="button" data-action="start-review"' + (reviewCount ? '' : ' disabled') + '>🔁 复习盒子' + (reviewCount ? ' · ' + reviewCount : '') + '</button></div></div>' +
     sessionBanner +
     '<section class="school-hero"><div class="school-hero-copy"><div class="school-hero-meta"><span class="chip coral">' + book.levelLabel + '</span><span class="chip">' + esc(book.title) + '</span><span class="chip ' + (st.cleared >= st.lessons ? 'green' : 'yellow') + '">' + (st.cleared >= st.lessons ? '本书已学完' : '进行中') + '</span></div>' +
       '<h2>' + (next ? '下一站：' + esc(next.lesson.title) : '这一本已经学完啦，再复习一遍吧') + '</h2>' +
       '<p>' + esc(book.description) + '</p>' +
       '<div class="school-hero-actions"><button class="btn btn-primary" type="button" data-action="' + ctaAction + '">' + esc(ctaLabel) + ' ' + icon('arrowRight',17) + '</button><button class="btn btn-secondary" type="button" data-action="go" data-view="workshop">🛠️ 去工坊</button></div></div>' +
-      '<div class="school-side"><div class="school-side-row"><span>已学小关</span><b>' + st.cleared + ' / ' + st.lessons + '</b></div><div class="bar"><i style="width:' + pct + '%"></i></div><div class="school-side-row"><span>已掌握单词</span><b>' + st.mastered + ' / ' + st.total + '</b></div><div class="school-side-row"><span>学识徽章</span><b>' + state.badges.total + ' 枚</b></div><div class="school-side-row"><span>星叶积分</span><b>' + state.wallet.starleaf + '</b></div></div>' +
+      '<div class="school-side"><div class="school-side-row"><span>已学小关</span><b>' + st.cleared + ' / ' + st.lessons + '</b></div><div class="bar"><i style="width:' + pct + '%"></i></div><div class="school-side-row"><span>已掌握单词</span><b>' + st.mastered + ' / ' + st.total + '</b></div><div class="school-side-row"><span>复习盒里待复习</span><b>' + st.due + '</b></div><div class="school-side-row"><span>学识徽章</span><b>' + state.badges.total + ' 枚</b></div><div class="school-side-row"><span>星叶积分</span><b>' + state.wallet.starleaf + '</b></div></div>' +
     '</section>' +
     '<div class="chapter-list">' + chapters + '</div>';
 }
@@ -1070,7 +818,7 @@ function libraryView(){
       '<div class="detail-block"><h3>这本词书会练什么</h3><p>' + (selected.level === 'L1' ? '看图选词、听音选词、拼写补全、词义辨认。' : '词义辨认、听音选词、拼写补全、语境填空、搭配选择。') + '</p></div>' +
       '<div class="detail-block"><h3>先看看 6 个词</h3><div class="chips">' + sample + '</div></div>' +
       '<div class="source-box"><div class="src-line"><span>内容来源</span><b>' + esc(src.name) + '</b><span class="lic">' + esc(src.license) + '</span></div><p>' + esc(src.note || '') + (src.version ? ' · 版本：' + esc(src.version) : '') + '</p>' + (sourceLink ? '<p>' + sourceLink + '</p>' : '') + '</div>' +
-      (selected.level === 'L1' ? '' : '<p class="zone-foot">体验词书仅为抽样内容，不代表完整考试大纲；不同考试请以官方要求为准。</p>') +
+      '<p class="zone-foot">四本词书均为项目自编的适龄童词，难度由 L1 到 L3 逐级递进；词书进度与复习排期分开保存。</p>' +
       '<div class="book-detail-actions">' + (selected.id === activeId ? '<button class="btn btn-primary" type="button" data-action="go" data-view="school">回到魔法学校 ' + icon('arrowRight',16) + '</button>' : '<button class="btn btn-primary" type="button" data-action="use-book" data-book="' + selected.id + '">设为当前词书</button>') + '</div>' +
     '</aside></div>';
 }
@@ -1097,7 +845,7 @@ function shopView(){
     '<div class="page-actions"><button class="btn btn-secondary btn-sm" type="button" data-action="go" data-view="warehouse">📦 打开仓库</button>' + (gardenUnlocked() ? '<button class="btn btn-secondary btn-sm" type="button" data-action="go" data-view="garden">🌷 去花园</button>' : '') + '</div></div>' +
     '<div class="shop-layout"><div><div class="shop-tabs" role="group" aria-label="商品分类">' + tabs.map(([k,label]) => '<button class="shop-tab' + (ui.shopTab === k ? ' is-active' : '') + '" type="button" data-action="shop-tab" data-tab="' + k + '">' + label + '</button>').join('') + '</div><div class="shop-grid">' + cards + '</div></div>' +
     '<aside class="shop-side"><div class="wallet-card"><div class="k">我的星叶积分</div><div class="big">' + state.wallet.starleaf + ' <span>星叶</span></div><div class="bar"><i style="width:' + pct + '%"></i></div><small>今日已通过学习获得 ' + state.wallet.dailyEarned + ' / ' + DAILY_CAP + ' 星叶。达到上限后仍可学习，但不再增加积分。</small></div>' +
-    '<div class="rule-card"><b>积分从哪里来？</b>答对 1 题 +2；完成小关 +12；章节首通 +20；每日 10 词目标 +15。积分只能通过学习获得，不能充值、交易或由花园产出。</div>' +
+    '<div class="rule-card"><b>积分从哪里来？</b>首次通关答对 1 题 +2；完成小关 +12；到期复习答对 +2、完成 +6；章节首通 +20；每日 10 词目标 +15。<br>重练已通关小关答对 +1、完成 +4，每天重练收益上限 24 星叶。积分只能通过学习获得，不能充值、交易或由花园产出。</div>' +
     '<div class="rule-card"><b>小提示</b>先完成 1 节小关拿到第 1 枚徽章，再回花园种下第一颗种子；拿到 1 星与 2 枚徽章后，草地区也会开放。</div></aside></div>';
 }
 
@@ -1670,10 +1418,10 @@ function createSession(opts){
   const book = BOOK_MAP[opts.bookId];
   let session;
   if(opts.mode === 'review'){
-    const due = reviewWordsForBook(book.id).slice(0,6);
+    const due = dueWordsForBook(book.id).slice(0,6);
     if(!due.length) return;
     session = {
-      mode:'review', bookId:book.id, chapterId:null, lessonId:null, title:'错词复习',
+      mode:'review', bookId:book.id, chapterId:null, lessonId:null, title:'复习盒子',
       wordIds: due.map(w => w.id), questions: buildReviewQuestions(book, due),
       index:0, answers:[], step:'quiz', paused:false, startedAt:Date.now(), earnedPoints:0, summary:null, returnView: 'school'
     };
@@ -1682,8 +1430,10 @@ function createSession(opts){
     if(!meta) return;
     const chapter = meta.chapter, lesson = meta.lesson;
     if(state.activeBookId !== meta.book.id) state.activeBookId = meta.book.id;
+    const isReplay = state.books[meta.book.id].clearedLessons.includes(lesson.id);
     session = {
       mode:'lesson', bookId:meta.book.id, chapterId:chapter.id, lessonId:lesson.id, title:lesson.title,
+      isReplay,
       wordIds: lesson.words.map(w => w.id), questions: buildQuestionsForLesson(meta.book, lesson),
       index:0, answers:[], step:'intro', paused:false, startedAt:Date.now(), earnedPoints:0, summary:null, returnView: ui.view === 'lesson' ? 'school' : ui.view
     };
@@ -1720,8 +1470,8 @@ function startNextLesson(){
   }
 }
 function startReview(){
-  const due = reviewWordsForBook(state.activeBookId);
-  if(!due.length){ toast('当前词书还没有错词，继续保持！','info'); return; }
+  const due = dueWordsForBook(state.activeBookId);
+  if(!due.length){ toast('当前词书还没有到期或答错的词，先继续学新词吧！','info'); return; }
   const s = activeSession();
   if(s){ ui.modal = { type:'conflict', pending:{ kind:'review' } }; render(); return; }
   createSession({ bookId:state.activeBookId, mode:'review' });
@@ -1775,10 +1525,15 @@ function registerDailyWord(bookId, wordId){
     const yesterday = prevDayStr(1);
     state.streak.count = state.streak.lastGoalDate === yesterday ? (state.streak.count || 0) + 1 : 1;
     state.streak.lastGoalDate = todayStr();
-    addPoints(15);
+    addPoints(15, 'goal');
     if(state.session) state.session.goalAwarded = true;
     setTimeout(() => toast('今日目标达成！连续学习 ' + state.streak.count + ' 天 🔥','success'), 500);
   }
+}
+function sessionKind(s){
+  if(s.mode === 'trial') return 'trial';
+  if(s.mode === 'review') return 'review';
+  return s.isReplay ? 'replay' : 'first';
 }
 function chooseOption(value){
   const s = state.session;
@@ -1792,14 +1547,22 @@ function chooseOption(value){
   const word = getWord(qBook, q.wordId);
   const rec = getWordRec(qBook, q.wordId);
   const isTrial = s.mode === 'trial';
+  const kind = sessionKind(s);
+  const now = Date.now();
   if(correct){
-    rec.status = 'mastered'; rec.correct = (rec.correct || 0) + 1; rec.lastSeen = Date.now();
-    if(!isTrial) addPoints(2);
+    if(isTrial){
+      rec.correct = (rec.correct || 0) + 1;
+      rec.lastSeen = now;
+    }else{
+      answerCorrect(rec, now);
+    }
+    const award = pointsForCorrect(kind);
+    if(award.amount) addPoints(award.amount, award.source);
     s.answers.push({ wordId:q.wordId, correct:true, chosen:choice.value });
     playSfx('correct');
     setTimeout(() => { if(state.settings.sound) speak(word.word, false); }, 230);
   }else{
-    rec.status = 'review'; rec.wrong = (rec.wrong || 0) + 1; rec.lastSeen = Date.now();
+    answerWrong(rec, now);
     s.answers.push({ wordId:q.wordId, correct:false, chosen:choice.value });
     playSfx('wrong');
     setTimeout(() => { if(state.settings.sound) speak(word.word, false); }, 250);
@@ -1822,9 +1585,11 @@ function finishSession(){
   const s = state.session;
   if(!s) return;
   const beforeUnlocked = new Set(HABITAT_ZONES.concat(['home','reserve']).filter(z => zoneUnlocked(z)));
-  const summary = { correct: s.answers.filter(a => a.correct).length, total: s.answers.length, newBadge:false, unlockedGarden:false, unlockedReserve:false, newZones:[], chapterReward:null, lessonBonus:0, chapterBonus:0, drops:[], trial:null };
+  const summary = { correct: s.answers.filter(a => a.correct).length, total: s.answers.length, newBadge:false, unlockedGarden:false, unlockedReserve:false, newZones:[], chapterReward:null, lessonBonus:0, chapterBonus:0, drops:[], trial:null, replay:!!s.isReplay, review:s.mode === 'review' };
   if(s.mode === 'lesson'){
-    summary.lessonBonus = addPoints(12);
+    const kind = s.isReplay ? 'replay' : 'first';
+    const comp = pointsForComplete(kind);
+    summary.lessonBonus = addPoints(comp.amount, comp.source);
     const bp = state.books[s.bookId];
     if(!bp.clearedLessons.includes(s.lessonId)){
       bp.clearedLessons.push(s.lessonId);
@@ -1842,7 +1607,7 @@ function finishSession(){
       const allDone = chapter.lessons.every(l => bp.clearedLessons.includes(l.id));
       if(allDone && !chapterRec.rewardClaimed){
         chapterRec.rewardClaimed = true;
-        summary.chapterBonus = addPoints(chapter.reward.points || 20);
+        summary.chapterBonus = addPoints(chapter.reward.points || 20, 'chapter');
         Object.entries(chapter.reward.items || {}).forEach(([id, qty]) => {
           addItem(id, qty);
           summary.drops.push({ id, qty });
@@ -1850,6 +1615,9 @@ function finishSession(){
         summary.chapterReward = { title: chapter.title, points: chapter.reward.points || 20 };
       }
     }
+  }else if(s.mode === 'review'){
+    const comp = pointsForComplete('review');
+    summary.lessonBonus = addPoints(comp.amount, comp.source);
   }else if(s.mode === 'trial'){
     const correct = s.answers.filter(a => a.correct).length;
     const total = s.answers.length || TRIAL_TOTAL;
@@ -1891,7 +1659,7 @@ function lessonTop(s){
     leave = '<button class="lesson-leave" type="button" data-action="lesson-leave">' + icon('arrowLeft',14) + ' 先离开</button>';
   }else if(s.step === 'quiz'){
     const total = s.questions.length;
-    title = (s.mode === 'trial' ? '学业试炼 · 混合复习' : (s.mode === 'review' ? '错词复习' : s.title) + ' · 单词闯关');
+    title = (s.mode === 'trial' ? '学业试炼 · 混合复习' : (s.mode === 'review' ? '复习盒子' : s.title) + ' · 单词闯关');
     percent = Math.round(s.index / total * 100);
     count = (s.index + 1) + ' / ' + total;
     leave = '<button class="lesson-leave" type="button" data-action="lesson-leave">' + icon('arrowLeft',14) + ' 先离开</button>';
@@ -2029,8 +1797,10 @@ function resultView(s){
   const sum = s.summary || { correct:0, total:s.answers.length, earnedPoints:0, newBadge:false, chapterReward:null, unlockedGarden:false, newZones:[], drops:[], lessonBonus:0, chapterBonus:0 };
   const newZones = Array.isArray(sum.newZones) ? sum.newZones : (sum.unlockedGarden ? ['garden','home'] : []);
   const pct = sum.total ? Math.round(sum.correct / sum.total * 100) : 0;
-  const title = pct === 100 ? '满分开花！' : pct >= 60 ? '闯关成功！' : '坚持完成啦！';
-  const sub = pct === 100 ? '每个单词都答对了，魔法学校今天特别热闹。' : pct >= 60 ? '大部分单词都记住啦，错过的词已经放进错词复习。' : '每一次尝试都算数。错过的词已经放进错词复习，下次一定更稳。';
+  const isReview = s.mode === 'review';
+  const isReplay = !!s.isReplay;
+  const title = isReview || isReplay ? '复习完成！' : (pct === 100 ? '满分开花！' : pct >= 60 ? '闯关成功！' : '坚持完成啦！');
+  const sub = isReview ? '到期词和错词又复习了一遍，记忆更牢固啦。' : isReplay ? '复习已通关的小关，每次答对 +1、完成 +4，每天复习收益最多 24 星叶。' : (pct === 100 ? '每个单词都答对了，魔法学校今天特别热闹。' : pct >= 60 ? '大部分单词都记住啦，错过的词已经放进复习盒子。' : '每一次尝试都算数。错过的词已经放进复习盒子，下次一定更稳。');
   const missed = s.answers.map((a, i) => a.correct ? null : getWord((s.questions[i] && s.questions[i].bookId) || s.bookId, a.wordId)).filter(Boolean);
   const daily = state.daily.words.length, goal = state.daily.goal || DAILY_GOAL;
   const pctGoal = Math.min(100, Math.round(daily / goal * 100));
@@ -2041,9 +1811,12 @@ function resultView(s){
   const zoneNews = newZones.filter(z => z === 'grassland' || z === 'forest' || z === 'ocean').map(z => '🎉 ' + ZONE_LABEL[z] + '已开放');
   zoneNews.forEach(n => notes.push(n));
   if(sum.chapterReward) notes.push('📦 章节首通：' + esc(sum.chapterReward.title) + ' +' + sum.chapterBonus + ' 星叶');
+  if(isReview) notes.push('📅 到期复习：答对 +2、完成 +6 星叶');
+  else if(isReplay) notes.push('🔁 复习已通关小关：答对 +1、完成 +4 星叶');
+  if(s.replayCapped) notes.push('今日重练收益已达 ' + REPLAY_DAILY_CAP + ' 星叶上限，学习记录照常保存');
   if(s.capped) notes.push('今日积分已达 ' + DAILY_CAP + ' 上限，学习仍照常记录');
   return '<div class="result-card"><div class="result-mascot" aria-hidden="true">' + mascotSVG('cheer') + '</div>' +
-    '<span class="result-eyebrow">' + (s.mode === 'review' ? 'REVIEW COMPLETE' : 'STAGE COMPLETE') + '</span>' +
+    '<span class="result-eyebrow">' + (isReview ? 'REVIEW COMPLETE' : (isReplay ? 'REPLAY COMPLETE' : 'STAGE COMPLETE')) + '</span>' +
     '<h1>' + title + '</h1><p class="result-sub">' + sub + '</p>' +
     '<div class="result-stats"><div class="stat-box"><strong>' + sum.correct + ' / ' + sum.total + '</strong><span>答对题目</span></div><div class="stat-box"><strong>+' + sum.earnedPoints + '</strong><span>获得星叶</span></div><div class="stat-box"><strong>' + (sum.newBadge ? '1 枚' : '—') + '</strong><span>新徽章</span></div><div class="stat-box"><strong>' + daily + ' / ' + goal + '</strong><span>今日单词</span></div></div>' +
     (drops ? '<div class="result-drops"><span class="chip yellow">章节首通掉落</span>' + drops + '</div>' : '') +
@@ -2073,19 +1846,22 @@ function modalView(){
     body = '<h2 id="modalTitle">小岛设置</h2>' +
       '<div class="setting-row"><div><strong>音效与自动发音</strong><span>开启后，听力题会自动朗读，答题有提示音；手动点小喇叭始终可以发音。</span></div><button class="switch" id="soundSwitch" type="button" role="switch" aria-checked="' + (state.settings.sound ? 'true' : 'false') + '" aria-label="音效与自动发音" data-action="toggle-sound"></button></div>' +
       '<div class="setting-row"><div><strong>休息提醒</strong><span>连续学习 20 分钟后，小岛会提醒你休息一下；不打断正在作答的题。</span></div><button class="switch" type="button" role="switch" aria-checked="' + (state.settings.restReminder ? 'true' : 'false') + '" aria-label="休息提醒" data-action="toggle-rest"></button></div>' +
+      '<div class="setting-row"><div><strong>导出存档</strong><span>把当前进度保存成一个 JSON 文件，可以备份或换一台设备导入恢复。</span></div><button class="btn btn-secondary btn-sm" type="button" data-action="export-save">导出存档</button></div>' +
+      '<div class="setting-row"><div><strong>导入存档</strong><span>选择之前导出的 JSON 存档文件。坏文件或不兼容版本不会覆盖当前进度。</span></div><button class="btn btn-secondary btn-sm" type="button" data-action="import-save">导入存档</button></div>' +
+      '<input type="file" id="importFile" class="sr-only" accept="application/json,.json" data-role="import-file" tabindex="-1" aria-hidden="true">' +
       '<div class="modal-actions"><button class="btn btn-secondary" type="button" data-action="open-parent">给家长的一页</button><button class="btn btn-secondary" type="button" data-action="open-reset">重置全部进度</button><button class="btn btn-primary" type="button" data-action="close-modal">完成</button></div>' +
       '<p class="zone-foot" style="margin-top:12px">' + (storageOk ? '进度实时保存在这台设备的浏览器里，不上传任何数据。' : '当前环境不开放本地存储；把 HTML 文件直接打开即可长期保存。') + '</p>';
   }else if(m.type === 'parent'){
-    body = '<h2 id="modalTitle">给家长的一页</h2><p>芽芽岛把学习、积分与养成连接起来，同时守住几条边界：</p><ul class="parent-list"><li><b>积分只来自学习</b>：答对 +2 星叶、完成小关 +12、章节首通 +20、每日 10 词目标 +15；花园不产出可兑换积分。</li><li><b>每日学习积分上限 160</b>：达到上限后仍可学习并记录进度，但不再增加积分。</li><li><b>无付费、无广告、无社交</b>：不能充值、不能交易、没有排行榜和陌生聊天。</li><li><b>低压力养成</b>：植物与动物不会枯萎、不会死亡、不会饥饿逃跑；成长只靠照顾推进。</li><li><b>词库来源透明</b>：藏书馆每本词书都展示来源与许可；体验词书为抽样内容，不代表完整考纲。</li><li><b>休息提醒</b>：连续学习 20 分钟后提醒休息；可在设置中关闭。</li></ul><div class="modal-actions"><button class="btn btn-secondary" type="button" data-action="open-settings">返回设置</button><button class="btn btn-primary" type="button" data-action="close-modal">知道了</button></div>';
+    body = '<h2 id="modalTitle">给家长的一页</h2><p>芽芽岛是给 8–12 岁英语初学者设计的纯儿童单词闯关游戏，把学习、积分与养成连接起来，同时守住几条边界：</p><ul class="parent-list"><li><b>积分只来自学习</b>：第一次通关答对 +2 星叶、完成小关 +12；到期复习答对 +2、完成 +6；章节首通 +20；每日 10 词目标 +15；花园不产出可兑换积分。</li><li><b>重练收益递减</b>：重玩已通关的小关每次答对 +1、完成 +4，且每天重练收益最多 24 星叶，反复刷同一关不能拿满每日积分。</li><li><b>每日学习积分上限 160</b>：达到上限后仍可学习并记录进度，但不再增加积分。</li><li><b>间隔复习</b>：新词答对后不会一次就永久“已掌握”，会在 1 / 3 / 7 天后回到复习盒（学校页有入口）；答错立即进入复习盒并缩短间隔。</li><li><b>存档可备份</b>：设置里可以导出 JSON 存档，也可以在另一台设备导入恢复；坏文件或不兼容版本不会覆盖现有进度。</li><li><b>无付费、无广告、无社交</b>：不能充值、不能交易、没有排行榜和陌生聊天。</li><li><b>低压力养成</b>：植物与动物不会枯萎、不会死亡、不会饥饿逃跑；成长只靠照顾推进。</li><li><b>词库内容透明</b>：四本词书（216 词）均为项目原创的适龄童词，全部标注音标、中文、例句与搭配，不含考试词表。</li><li><b>休息提醒</b>：连续学习 20 分钟后提醒休息；可在设置中关闭。</li></ul><div class="modal-actions"><button class="btn btn-secondary" type="button" data-action="open-settings">返回设置</button><button class="btn btn-primary" type="button" data-action="close-modal">知道了</button></div>';
   }else if(m.type === 'reset'){
     body = '<h2 id="modalTitle">重置全部进度？</h2><p>所有词书的学习记录、星叶积分、徽章、四个生态分区、保留区、仓库、图鉴与随行伙伴都会清空，回到第一次打开小岛的状态。这个操作不能撤销。</p><div class="modal-actions"><button class="btn btn-secondary" type="button" data-action="close-modal">先不重置</button><button class="btn btn-primary" type="button" data-action="confirm-reset">确认重置</button></div>';
   }else if(m.type === 'conflict'){
     const s = state.session;
-    const cur = s ? (s.mode === 'review' ? '错词复习' : s.title) + (s.step === 'quiz' ? ' · 第 ' + (s.index + 1) + ' 题' : '') : '上一节小关';
+    const cur = s ? (s.mode === 'review' ? '复习盒子' : s.title) + (s.step === 'quiz' ? ' · 第 ' + (s.index + 1) + ' 题' : '') : '上一节小关';
     let next = '新的内容';
     if(m.pending){
       if(m.pending.kind === 'lesson' && LESSON_INDEX[m.pending.lessonId]) next = LESSON_INDEX[m.pending.lessonId].lesson.title;
-      else if(m.pending.kind === 'review') next = '错词复习';
+      else if(m.pending.kind === 'review') next = '复习盒子';
       else if(m.pending.kind === 'trial') next = '学业试炼';
       else if(m.pending.kind === 'switchBook' && BOOK_MAP[m.pending.bookId]) next = BOOK_MAP[m.pending.bookId].title;
     }
@@ -2477,6 +2253,42 @@ function resetAll(){
   saveState(true); render(); window.scrollTo(0,0);
   toast('进度已经重置，可以重新出发啦。','success');
 }
+function exportSave(){
+  let ok = true;
+  try{
+    const payload = JSON.stringify(buildSaveFile(state), null, 2);
+    const blob = new Blob([payload], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'wordsprout-save-' + todayStr() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => { try{ URL.revokeObjectURL(url); }catch(e){} }, 1200);
+  }catch(e){ ok = false; }
+  toast(ok ? '存档已导出，可以在设置里导入恢复。' : '导出失败：当前浏览器不支持下载文件。', ok ? 'success' : 'warn');
+}
+function applyImportText(text){
+  const res = parseSaveFile(text, BOOKS, todayStr());
+  if(!res.ok){
+    toast('导入失败：' + res.error + ' 当前进度没有改变。', 'warn');
+    return false;
+  }
+  state = res.state;
+  normalizeDay(state);
+  ensureBooks(state);
+  state.badges.total = Math.max(state.badges.total || 0, state.badges.lessonFirstClears.length);
+  if(state.badges.total >= 1) state.zones.garden.unlocked = true;
+  updateGardenMissions(true);
+  ['grassland','forest','ocean'].forEach(z => updateHabitatMissions(z, true));
+  updateReserveMissions(true);
+  if(state.companion && !findPet(state.companion)) state.companion = null;
+  ui.modal = null; ui.view = 'map'; ui.selectedZone = 'school';
+  saveState(true); render(); window.scrollTo(0, 0);
+  toast('存档已导入，进度已恢复。', 'success');
+  return true;
+}
 function handleAction(action, el){
   switch(action){
     case 'go': {
@@ -2524,6 +2336,12 @@ function handleAction(action, el){
     case 'clear-companion': clearCompanion(); break;
     case 'buy-item': buyItem(el.dataset.item); break;
     case 'open-settings': ui.modal = { type:'settings' }; ui.focusAfter = '#soundSwitch'; render(); break;
+    case 'export-save': exportSave(); break;
+    case 'import-save': {
+      const input = document.getElementById('importFile');
+      if(input) input.click();
+      break;
+    }
     case 'open-parent': ui.modal = { type:'parent' }; ui.focusAfter = '.modal .btn-primary'; render(); break;
     case 'open-reset': ui.modal = { type:'reset' }; ui.focusAfter = '.modal .btn-secondary'; render(); break;
     case 'confirm-reset': resetAll(); break;
@@ -2582,6 +2400,22 @@ function handleAction(action, el){
   }
 }
 
+document.addEventListener('change', function(e){
+  const el = e.target;
+  if(!el || el.dataset === undefined || el.dataset.role !== 'import-file') return;
+  const file = el.files && el.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    applyImportText(String(reader.result || ''));
+    try{ el.value = ''; }catch(err){}
+  };
+  reader.onerror = function(){
+    toast('读取存档文件失败，当前进度没有改变。', 'warn');
+    try{ el.value = ''; }catch(err){}
+  };
+  reader.readAsText(file);
+});
 document.addEventListener('click', function(e){
   if(e.target && e.target.classList && e.target.classList.contains('modal-backdrop')){
     ui.modal = null; render(); return;
